@@ -372,6 +372,24 @@ do
   check(panel and normal and panel ~= normal, 'the tree panel has its own background')
 end
 
+-- The status bar is blank in the file tree
+do
+  vim.cmd 'Neotree show'
+  vim.wait(1500, function()
+    return vim.bo.filetype == 'neo-tree'
+      or #vim.tbl_filter(function(w) return vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'neo-tree' end, vim.api.nvim_list_wins()) > 0
+  end, 50)
+  local found = false
+  for _, win in ipairs(vim.api.nvim_list_wins()) do
+    if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == 'neo-tree' then
+      found = true
+      check(vim.wo[win].statusline:find 'NeoTreeNormal' ~= nil, 'the tree window must have a blank status bar')
+    end
+  end
+  check(found, 'the tree must open for the status bar check')
+  vim.cmd 'Neotree close'
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
