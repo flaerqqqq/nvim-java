@@ -16,23 +16,22 @@ function M.results_width()
   return ok and width or math.min(vim.o.columns - 4, 76) - 2
 end
 
---- A directory path cut down only as far as the space needs: whole if it fits, else the first and last folder
---- (`src/../app`), else just the first (`src/..`). `src/main/java/com/acme/app` is an example of a long path.
+--- A directory path cut down only as far as the space needs. The first folder stays, the folders in the middle
+--- become `..`, and as many of the last folders as fit are kept: `src/../com/acme/app`, then `src/../app`, then `src/..`.
 ---@param dir string path relative to the project (or `~/...` / absolute)
 ---@param room integer columns available for the path
 ---@return string
 function M.fit(dir, room)
+  if vim.fn.strdisplaywidth(dir) <= room then return dir end
   local lead = dir:sub(1, 1) == '/' and '/' or ''
   local segments = vim.split(dir, '/', { plain = true, trimempty = true })
-  local candidates = { dir }
-  if #segments > 2 then
-    table.insert(candidates, lead .. segments[1] .. '/../' .. segments[#segments])
-    table.insert(candidates, lead .. segments[1] .. '/..')
-  end
-  for _, candidate in ipairs(candidates) do
+  local last = #segments
+  for keep = last - 2, 1, -1 do
+    local candidate = lead .. segments[1] .. '/../' .. table.concat(segments, '/', last - keep + 1, last)
     if vim.fn.strdisplaywidth(candidate) <= room then return candidate end
   end
-  return candidates[#candidates]
+  if last > 2 then return lead .. segments[1] .. '/..' end
+  return dir
 end
 
 --- Columns every result row spends before the text: selection bar, icon and a space

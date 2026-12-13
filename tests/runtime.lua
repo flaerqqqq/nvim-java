@@ -520,7 +520,10 @@ do
   local style = require 'util.finder_style'
   local deep = 'src/main/java/com/acme/App.java'
   check(style.path_display({ results_width = 80 }, deep) == 'App.java  src/main/java/com/acme/', 'a path that fits is shown whole')
-  check(style.path_display({ results_width = 30 }, deep) == 'App.java  src/../acme/', 'a path that does not fit keeps the first and last folder')
+  check(
+    style.path_display({ results_width = 30 }, deep) == 'App.java  src/../com/acme/',
+    'a path that does not fit keeps the first folder and as many last folders as fit'
+  )
   check(style.path_display({ results_width = 24 }, deep) == 'App.java  src/../', 'a narrower window keeps only the first folder')
   check(style.path_display({ results_width = 24 }, 'App.java') == 'App.java', 'a file in the root has no folder part')
   check(
@@ -532,6 +535,7 @@ do
     'a long outside path keeps the home marker and the last folder'
   )
   check(style.fit('src/main', 4) == 'src/main', 'two folders are never shortened')
+  check(style.fit('~/dev/projects/gym/src/main/java/com/gym/controller', 30) == '~/../java/com/gym/controller', 'the middle shrinks gradually, not all at once')
   local theme = require 'util.theme'
   local prompt = vim.api.nvim_get_hl(0, { name = 'TelescopePromptNormal', link = false }).bg
   local results = vim.api.nvim_get_hl(0, { name = 'TelescopeResultsNormal', link = false }).bg

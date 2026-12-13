@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (gradual path shortening)
+- A path that does not fit now loses its middle folders only as far as needed and keeps as many of the last folders as fit (`~/../java/com/gym/controller`), instead of jumping straight to `~/../controller`.
+
 ### Fixed (finder width fallback)
 - Rows built before the finder window exists (the directory finder) were measured against a fixed 60 columns; they now use the real dropdown width.
 
