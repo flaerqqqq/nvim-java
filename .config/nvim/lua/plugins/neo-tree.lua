@@ -17,8 +17,8 @@ require('neo-tree').setup {
     indent = {
       with_markers = false,
       with_expanders = true,
-      expander_collapsed = '▸',
-      expander_expanded = '▾',
+      expander_collapsed = glyph(0xf460, '>'),
+      expander_expanded = glyph(0xf47c, 'v'),
     },
     icon = {
       -- Hollow and open folder glyphs coloured per folder name, and per-type file icons, both from mini.icons
