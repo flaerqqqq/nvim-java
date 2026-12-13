@@ -13,7 +13,7 @@ require('neo-tree').setup {
   close_if_last_window = true,
   popup_border_style = 'rounded',
   default_component_configs = {
-    -- No guide lines; a chevron shows whether a folder is open
+    -- No guide lines; a chevron (dim grey, see below) shows whether a folder is open
     indent = {
       with_markers = false,
       with_expanders = true,
@@ -21,10 +21,62 @@ require('neo-tree').setup {
       expander_expanded = glyph(0xf107, 'v'),
     },
     icon = {
-      folder_closed = glyph(0xf024b, '+'),
-      folder_open = glyph(0xf0770, '-'),
-      folder_empty = glyph(0xf0256, '+'),
-      folder_empty_open = glyph(0xf0256, '-'),
+      -- Per-name folder icons and per-type file icons, with their colours, both from mini.icons
+      provider = function(icon, node)
+        local ok, mini = pcall(function() return _G.MiniIcons end)
+        if not (ok and mini) then return end
+        if node.type == 'directory' then
+          local glyph_text, hl, is_default = mini.get('directory', vim.fs.basename(node.name))
+          if is_default and node:is_expanded() then glyph_text = glyph(0xf0770, '-') end
+          icon.text, icon.highlight = glyph_text, hl
+        elseif node.type == 'file' then
+          icon.text, icon.highlight = mini.get('file', node.name)
+        end
+      end,
+    },
+    modified = { symbol = '●' },
+    name = { use_git_status_colors = true },
+    git_status = {
+      symbols = {
+        added = '+',
+        modified = '~',
+        deleted = '-',
+        renamed = 'r',
+        untracked = '?',
+        ignored = '',
+        unstaged = '',
+        staged = '',
+        conflict = '!',
+      },
+    },
+  },
+  -- Columns: name, diagnostics, git status, unsaved dot. No size or modified-time columns.
+  renderers = {
+    directory = {
+      { 'indent' },
+      { 'icon' },
+      { 'current_filter' },
+      {
+        'container',
+        content = {
+          { 'name', zindex = 10 },
+          { 'diagnostics', errors_only = true, zindex = 20, align = 'right' },
+          { 'git_status', zindex = 10, align = 'right' },
+        },
+      },
+    },
+    file = {
+      { 'indent' },
+      { 'icon' },
+      {
+        'container',
+        content = {
+          { 'name', zindex = 10 },
+          { 'modified', zindex = 20, align = 'right' },
+          { 'diagnostics', zindex = 20, align = 'right' },
+          { 'git_status', zindex = 10, align = 'right' },
+        },
+      },
     },
   },
   filesystem = {
@@ -61,3 +113,8 @@ require('neo-tree').setup {
 }
 
 vim.keymap.set('n', '<leader>e', '<cmd>Neotree toggle<CR>', { desc = 'Toggle file tree', silent = true })
+
+-- Chevrons are a quiet grey so the coloured folder icon stays the focus
+local function quiet_chevrons() vim.api.nvim_set_hl(0, 'NeoTreeExpander', { fg = '#7c6f64' }) end
+quiet_chevrons()
+vim.api.nvim_create_autocmd('ColorScheme', { group = vim.api.nvim_create_augroup('quiet-tree-chevrons', { clear = true }), callback = quiet_chevrons })
