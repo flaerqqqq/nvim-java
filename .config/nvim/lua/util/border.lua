@@ -8,19 +8,19 @@ M.chars = { '🭽', '▔', '🭾', '▕', '🭿', '▁', '🭼', '▏' }
 ---@return string[]|string border for plugins that take the same order as 'winborder'
 function M.nvim() return vim.g.have_nerd_font and M.chars or 'single' end
 
----@return string[]|boolean border for telescope's `borderchars` (top, right, bottom, left, then the corners)
-function M.telescope()
-  if not vim.g.have_nerd_font then return { '─', '│', '─', '│', '┌', '┐', '┘', '└' } end
-  local c = M.chars
-  return { c[2], c[4], c[6], c[8], c[1], c[3], c[5], c[7] }
-end
-
 ---@return string value for the 'winborder' option
 function M.winborder() return vim.g.have_nerd_font and table.concat(M.chars, ',') or 'single' end
 
 --- Quiet grey lines on the float's own background
 function M.highlights()
   local float = vim.api.nvim_get_hl(0, { name = 'NormalFloat', link = false })
+  -- Telescope keeps the theme's own border colour; every other float gets the quiet grey
+  local original = vim.api.nvim_get_hl(0, { name = 'FloatBorder', link = false })
+  if original.fg ~= 0x7c6f64 then
+    for _, name in ipairs { 'TelescopeBorder', 'TelescopePromptBorder', 'TelescopeResultsBorder', 'TelescopePreviewBorder' } do
+      vim.api.nvim_set_hl(0, name, original)
+    end
+  end
   vim.api.nvim_set_hl(0, 'FloatBorder', { fg = 0x7c6f64, bg = float.bg })
 end
 

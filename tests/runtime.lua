@@ -393,7 +393,7 @@ end
 -- Hairline borders on floating windows
 do
   check(vim.o.winborder:find('▏', 1, true) ~= nil, 'winborder must be the hairline set')
-  check(require('telescope.config').values.borderchars[4] == '▏', 'telescope must use hairline borders')
+  check(require('telescope.config').values.borderchars[4] ~= '▏', "finders keep telescope's own borders")
   check(vim.api.nvim_get_hl(0, { name = 'FloatBorder' }).fg == 0x7c6f64, 'float borders are a quiet grey')
   local buf = vim.api.nvim_create_buf(false, true)
   local win = vim.api.nvim_open_win(buf, false, { relative = 'editor', row = 1, col = 1, width = 10, height = 2 })
