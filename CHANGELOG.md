@@ -20,6 +20,10 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (New file flow)
+- `<leader>nj` new Java file, `<leader>nd` new directory, `<leader>nf` new file, each through the shared directory picker (context directory first). Dot notation creates sub-packages; the `package` line comes from the path under `src/main/java` or `src/test/java`; the cursor lands inside the type body. `N` in the tree does the same for the selected directory.
+- Twelve plain template files in `templates/java/`: class, interface, enum, record, abstract class, annotation, controller, service, component, repository, configuration, JUnit test.
+
 ### Added (editing helpers)
 - mini.pairs, nvim-ts-autotag, flash.nvim (`gs` jump, `gS` treesitter select), grug-far.nvim (`<leader>sr`, `<leader>sw`), nvim-treesitter-textobjects queries; text objects `af/if` function (Java `if` is the body), `ac/ic` class, `aB/iB` block, `as/is` sub-word. Java and XML parsers installed at start.
 

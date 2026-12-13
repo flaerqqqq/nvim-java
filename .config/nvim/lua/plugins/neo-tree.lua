@@ -22,8 +22,16 @@ require('neo-tree').setup {
       hide_dotfiles = false,
       hide_gitignored = false,
     },
+    commands = {
+      java_new_file = function(state)
+        local node = state.tree:get_node()
+        local dir = node.type == 'directory' and node.path or vim.fn.fnamemodify(node.path, ':h')
+        require('lang.java_new').create_interactive(dir)
+      end,
+    },
     window = {
       mappings = {
+        ['N'] = 'java_new_file',
         ['<bs>'] = 'navigate_up',
         ['.'] = 'set_root',
         ['h'] = 'close_node',

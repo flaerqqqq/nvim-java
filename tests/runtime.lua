@@ -166,6 +166,49 @@ if has_java_parser then
 end
 vim.cmd 'bwipeout!'
 
+-- New Java file flow (docs/ROADMAP.md feature 7), without UI
+local jnew = require 'lang.java_new'
+local keys = vim.tbl_map(function(t) return t.key end, jnew.list_templates())
+check(
+  vim.deep_equal(vim.list_slice(keys, 1, 6), { 'class', 'interface', 'enum', 'record', 'abstract_class', 'annotation' }),
+  'template order: ' .. table.concat(keys, ',')
+)
+check(#keys == 12 and vim.tbl_contains(keys, 'controller') and vim.tbl_contains(keys, 'junit_test'), 'all twelve templates must be present')
+check(jnew.package_from_path '/p/src/main/java/com/acme/app' == 'com.acme.app', 'package from main path')
+check(jnew.package_from_path '/p/src/test/java/com/acme' == 'com.acme', 'package from test path')
+check(jnew.package_from_path '/p/docs' == nil, 'no package outside src/*/java')
+check(jnew.parse_name 'dto.request.UserDto' == 'UserDto', 'dot notation name')
+check(jnew.parse_name '1Bad' == nil and jnew.parse_name 'a-b' == nil, 'invalid names are rejected')
+local proj = vim.fn.tempname()
+local base = proj .. '/src/main/java/com/acme'
+vim.fn.mkdir(base, 'p')
+for _, tpl in ipairs(jnew.list_templates()) do
+  local path, err = jnew.create(base, tpl, 'dto.Sample' .. tpl.key:gsub('_', ''))
+  check(path ~= nil, 'create ' .. tpl.key .. ': ' .. tostring(err))
+  if path then
+    local text = table.concat(vim.fn.readfile(path), '\n')
+    check(text:find('package com.acme.dto;', 1, true) ~= nil and not text:find('{{', 1, true), 'rendered ' .. tpl.key)
+    check(jnew.body_line(vim.fn.readfile(path)) ~= nil or tpl.key == 'annotation', 'body line for ' .. tpl.key)
+  end
+end
+local dup, dup_err = jnew.create(base, jnew.list_templates()[1], 'dto.Sampleclass')
+check(dup == nil and dup_err:find 'already exists', 'existing files are never overwritten')
+local bare, _ = jnew.create(vim.fn.tempname(), jnew.list_templates()[1], 'Plain')
+check(bare ~= nil and vim.fn.readfile(bare)[1] == 'public class Plain {', 'no package line outside src/main/java')
+
+-- Interactive flow with stubbed prompts: the new file opens with the cursor inside the type body
+do
+  local select_orig, input_orig = vim.ui.select, vim.ui.input
+  vim.ui.select = function(items, _, on_choice) on_choice(items[1]) end
+  vim.ui.input = function(_, on_confirm) on_confirm 'svc.Greeter' end
+  jnew.create_interactive(base)
+  vim.ui.select, vim.ui.input = select_orig, input_orig
+  check(vim.api.nvim_buf_get_name(0):find 'com/acme/svc/Greeter.java', 'the new file must be opened')
+  check(vim.api.nvim_win_get_cursor(0)[1] == 4, 'cursor must be inside the class body, got line ' .. vim.api.nvim_win_get_cursor(0)[1])
+  vim.cmd 'bwipeout!'
+end
+check(vim.fn.maparg('<Space>nj', 'n') ~= '' and vim.fn.maparg('<Space>nd', 'n') ~= '' and vim.fn.maparg('<Space>nf', 'n') ~= '', 'New keys must be mapped')
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
