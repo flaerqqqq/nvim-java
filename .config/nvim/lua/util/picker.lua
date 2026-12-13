@@ -127,8 +127,9 @@ function M.pick_directory(opts)
         results = results,
         entry_maker = function(dir)
           local full = dir == context and ('. ' .. vim.fn.fnamemodify(dir, ':~:.')) or (dir:sub(1, #cwd) == cwd and dir:sub(#cwd + 1) or dir)
-          -- Matching still sees the whole path; only the shown text is shortened
-          return { value = dir, display = require('util.finder_style').short_dir(full), ordinal = full }
+          -- Matching still sees the whole path; the shown text is shortened only when it would not fit the window
+          local finder_style = require 'util.finder_style'
+          return { value = dir, display = require('util.finder_style').fit(full, finder_style.results_width() - 4), ordinal = full }
         end,
       },
       sorter = conf.generic_sorter {},

@@ -518,13 +518,20 @@ do
   check(cfg.border and cfg.borderchars[1] == ' ', 'finder borders are blank, not drawn')
   check(require('telescope.config').pickers.live_grep.layout_strategy == 'horizontal', 'text search shows a preview beside the results')
   local style = require 'util.finder_style'
-  check(style.path_display({}, 'src/main/java/com/acme/App.java') == 'App.java  src/../', 'long folders collapse after the first one')
-  check(style.path_display({}, 'src/App.java') == 'App.java  src/', 'a single folder is shown whole')
+  local deep = 'src/main/java/com/acme/App.java'
+  check(style.path_display({ results_width = 80 }, deep) == 'App.java  src/main/java/com/acme/', 'a path that fits is shown whole')
+  check(style.path_display({ results_width = 30 }, deep) == 'App.java  src/../acme/', 'a path that does not fit keeps the first and last folder')
+  check(style.path_display({ results_width = 24 }, deep) == 'App.java  src/../', 'a narrower window keeps only the first folder')
+  check(style.path_display({ results_width = 24 }, 'App.java') == 'App.java', 'a file in the root has no folder part')
   check(
-    style.short_dir 'src/main/java/com/acme/app' == 'src/../app' and style.short_dir 'src/main' == 'src/main',
-    'directory rows keep the first and last folder'
+    style.path_display({ results_width = 80 }, vim.fn.expand '~/dev/projects/acme/App.java') == 'App.java  ~/dev/projects/acme/',
+    'a path outside the project is shown from the home folder'
   )
-  check(style.path_display({}, 'App.java') == 'App.java', 'a file in the root has no folder part')
+  check(
+    style.path_display({ results_width = 26 }, vim.fn.expand '~/dev/projects/acme/App.java') == 'App.java  ~/../acme/',
+    'a long outside path keeps the home marker and the last folder'
+  )
+  check(style.fit('src/main', 4) == 'src/main', 'two folders are never shortened')
   local theme = require 'util.theme'
   local prompt = vim.api.nvim_get_hl(0, { name = 'TelescopePromptNormal', link = false }).bg
   local results = vim.api.nvim_get_hl(0, { name = 'TelescopeResultsNormal', link = false }).bg

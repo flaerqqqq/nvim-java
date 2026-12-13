@@ -4,31 +4,54 @@ local M = {}
 
 local nerd = vim.g.have_nerd_font
 
---- File name first, then the folder, dim and shortened: everything after the first folder becomes `/../`
---- (`src/main/java/com/acme/App.java` shows as `App.java  src/../`)
+--- Width of the results list of the picker being filled, or a fallback while no picker is open
+---@return integer
+function M.results_width()
+  local ok, width = pcall(function()
+    local bufs = require('telescope.state').get_existing_prompt_bufnrs()
+    local picker = require('telescope.actions.state').get_current_picker(bufs[1])
+    return vim.api.nvim_win_get_width(picker.results_win)
+  end)
+  return ok and width or 60
+end
+
+--- A directory path cut down only as far as the space needs: whole if it fits, else the first and last folder
+--- (`src/../app`), else just the first (`src/..`). `src/main/java/com/acme/app` is an example of a long path.
+---@param dir string path relative to the project (or `~/...` / absolute)
+---@param room integer columns available for the path
+---@return string
+function M.fit(dir, room)
+  local lead = dir:sub(1, 1) == '/' and '/' or ''
+  local segments = vim.split(dir, '/', { plain = true, trimempty = true })
+  local candidates = { dir }
+  if #segments > 2 then
+    table.insert(candidates, lead .. segments[1] .. '/../' .. segments[#segments])
+    table.insert(candidates, lead .. segments[1] .. '/..')
+  end
+  for _, candidate in ipairs(candidates) do
+    if vim.fn.strdisplaywidth(candidate) <= room then return candidate end
+  end
+  return candidates[#candidates]
+end
+
+--- Columns every result row spends before the text: selection bar, icon and a space
+local ROW_PREFIX = 4
+
+--- File name first, then the folder, dim: whole when it fits the window, shortened only when it does not
+---@param opts table `results_width` overrides the measured width (used by tests)
 ---@param path string
 ---@return string text
 ---@return table highlights
-function M.path_display(_, path)
-  path = vim.fn.fnamemodify(path, ':.')
+function M.path_display(opts, path)
+  -- Inside the project the path is relative; outside it, relative to the home folder
+  path = vim.fn.fnamemodify(path, ':~:.')
   local tail = vim.fs.basename(path)
   local dir = vim.fs.dirname(path)
   if dir == '.' or dir == '' then return tail, {} end
-  local segments = vim.split(dir, '/', { plain = true, trimempty = true })
-  local lead = dir:sub(1, 1) == '/' and '/' or ''
-  local shown = lead .. segments[1] .. (#segments > 1 and '/../' or '/')
-  local text = tail .. '  ' .. shown
+  local width = (opts and opts.results_width) or M.results_width()
+  local room = width - ROW_PREFIX - vim.fn.strdisplaywidth(tail) - 3
+  local text = tail .. '  ' .. M.fit(dir, room) .. '/'
   return text, { { { #tail, #text }, 'TelescopeResultsComment' } }
-end
-
---- A directory path shortened to its first and last folder: `src/main/java/com/acme/app` shows as `src/../app`
----@param dir string path relative to the project (or `~/...` / absolute)
----@return string
-function M.short_dir(dir)
-  local lead = dir:sub(1, 1) == '/' and '/' or ''
-  local segments = vim.split(dir, '/', { plain = true, trimempty = true })
-  if #segments <= 2 then return dir end
-  return lead .. segments[1] .. '/../' .. segments[#segments]
 end
 
 --- Telescope defaults for the look: a compact dropdown without a preview

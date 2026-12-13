@@ -20,6 +20,12 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (finder path width)
+- A finder row shows the whole folder path when it fits the results window (window width minus the file name and the row's icon and bar), and shortens it only when it does not: first and last folder (`src/../acme`), then only the first (`src/..`). The directory finder works the same way. Outside paths start from `~`.
+
+### Fixed (finder paths outside the project)
+- Files outside the working directory showed as `/home/../`; they now show `~/../last-folder/`.
+
 ### Changed (finder paths)
 - Finder rows show the folder after the file name, dim, keeping only the first folder: `App.java  src/../` instead of the full path. The directory finder shows the first and last folder (`src/../app`) while still matching on the whole path.
 
