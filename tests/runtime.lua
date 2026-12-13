@@ -17,11 +17,70 @@ end
 check(vim.o.shiftwidth == 4 and vim.o.expandtab, 'indent must be four spaces')
 check(not vim.o.swapfile and vim.o.undofile, 'swap must be off and undofile on')
 check(vim.o.diffopt:find 'iwhiteall' ~= nil, 'diffopt must ignore whitespace')
-for _, key in ipairs { '<C-s>', '<S-l>', '<S-h>', '<M-j>', '<M-k>', '<Space>bd', '<Space>bo', '<Space>bb', '<Space>w|' } do
+for _, key in ipairs {
+  '<C-s>',
+  '<S-l>',
+  '<S-h>',
+  '<M-j>',
+  '<M-k>',
+  '<Space>bd',
+  '<Space>bo',
+  '<Space>bb',
+  '<Space>w|',
+  '<Space><Space>',
+  '<Space>/',
+  '<Space>,',
+  '<Space>ff',
+  '<Space>fd',
+  '<Space>fr',
+  '<Space>fp',
+} do
   local map = vim.fn.maparg(key, 'n', false, true)
   check(map.lhs ~= nil, ('missing normal-mode mapping %s'):format(key))
 end
 check(type(require('core.health').check) == 'function', 'core.health.check is required by :checkhealth')
+
+-- Pickers (docs/ROADMAP.md feature 3): ignore rules behave on a real directory tree, and the pickers open.
+local picker = require 'util.picker'
+local tmp = vim.fn.tempname()
+for _, rel in ipairs {
+  'src/main/java/A.java',
+  'target/classes/A.class',
+  'build/out.txt',
+  'node_modules/x/index.js',
+  '.github/ci.yml',
+  '.git/HEAD',
+  'src/B.class',
+} do
+  vim.fn.mkdir(vim.fs.dirname(tmp .. '/' .. rel), 'p')
+  vim.fn.writefile({ 'needle' }, tmp .. '/' .. rel)
+end
+local function rg_files(show_ignored)
+  local cmd = vim.list_extend({ 'rg', '--files', '--no-require-git', '--color=never' }, picker.rg_scope(show_ignored))
+  local result = vim.system(cmd, { cwd = tmp, text = true }):wait()
+  local files = vim.split(vim.trim(result.stdout), '\n', { trimempty = true })
+  table.sort(files)
+  return files
+end
+check(
+  vim.deep_equal(rg_files(false), { '.github/ci.yml', 'src/main/java/A.java' }),
+  'default scope must hide build output, .class files, and .git but show .github: ' .. vim.inspect(rg_files(false))
+)
+local all = rg_files(true)
+check(vim.tbl_contains(all, 'target/classes/A.class') and not vim.tbl_contains(all, '.git/HEAD'), 'show-ignored scope must include build output but never .git')
+vim.cmd('cd ' .. vim.fn.fnameescape(tmp))
+local dirs = vim.tbl_map(function(d) return d:sub(#tmp + 2) end, picker.list_dirs(false))
+check(
+  vim.tbl_contains(dirs, '.github') and vim.tbl_contains(dirs, 'src/main/java') and not vim.tbl_contains(dirs, 'target'),
+  'directory list must hide target but keep .github: ' .. vim.inspect(dirs)
+)
+picker.files()
+vim.wait(300)
+check(vim.bo.filetype == 'TelescopePrompt', 'files picker must open a Telescope prompt')
+vim.api.nvim_feedkeys(vim.keycode '<Esc>', 'x', false)
+vim.wait(100)
+check(vim.bo.filetype ~= 'TelescopePrompt', '<Esc> must close the picker in one press')
+vim.cmd 'cd -'
 
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.

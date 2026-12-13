@@ -20,6 +20,14 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (pickers)
+- Telescope pickers on the roadmap key scheme: `<leader><Space>` files, `<leader>/` grep, `<leader>,` buffers, `<leader>f*` for recent, symbols, problems, directories, words, help, keymaps, commands, config files. No preview by default (`<M-p>` toggles), `<Esc>` closes in one press, `<M-i>` toggles ignored files.
+- `lua/util/picker.lua`: ignore rules (`*.class`, `target`, `build`, `out`, `.gradle`, `node_modules`, `.git`; `.github` and `.env` stay visible) and a reusable directory picker for the New file flow.
+- `gd` goes to the LSP definition (decided exception, conventions section 7).
+
+### Changed (pickers)
+- Format key moved from `<leader>f` to `<leader>cf`; the `<leader>s*` Telescope keys and kickstart's `<leader><leader>` are gone.
+
 ### Added (file tree)
 - neo-tree 3.x as the single file tree on `<leader>e`: follows the current file, collapses `src/main/java` chains, shows hidden and ignored files, opens when started on a directory. ADRs 0002 to 0004 record the plugin choices for the roadmap.
 

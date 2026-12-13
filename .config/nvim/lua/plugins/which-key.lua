@@ -8,7 +8,8 @@ require('which-key').setup {
   icons = { mappings = vim.g.have_nerd_font },
   -- Document existing key chains
   spec = {
-    { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
+    { '<leader>f', group = '[F]ind', mode = { 'n', 'v' } },
+    { '<leader>c', group = '[C]ode', mode = { 'n', 'v' } },
     { '<leader>t', group = '[T]oggle' },
     { '<leader>b', group = '[B]uffer' },
     { '<leader>w', group = '[W]indow' },
