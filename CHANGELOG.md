@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (current location row)
+- The first row of the directory finder no longer starts with a `. ` marker; it shows the real location (`~/dev/projects/app` for the project folder itself, a relative path inside it).
+
 ### Changed (finder path width)
 - A finder row shows the whole folder path when it fits the results window (window width minus the file name and the row's icon and bar), and shortens it only when it does not: first and last folder (`src/../acme`), then only the first (`src/..`). The directory finder works the same way. Outside paths start from `~`.
 
