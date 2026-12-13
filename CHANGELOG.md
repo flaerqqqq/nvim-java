@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (editing helpers)
+- mini.pairs, nvim-ts-autotag, flash.nvim (`gs` jump, `gS` treesitter select), grug-far.nvim (`<leader>sr`, `<leader>sw`), nvim-treesitter-textobjects queries; text objects `af/if` function (Java `if` is the body), `ac/ic` class, `aB/iB` block, `as/is` sub-word. Java and XML parsers installed at start.
+
 ### Changed (completion)
 - Completion behaviour per the roadmap: nothing preselected, `<Tab>`/`<S-Tab>` cycle, `<CR>` accepts, `<C-n>`/`<C-p>` jump snippet placeholders, docs after 150 ms, buffer words as a low-priority source, command-line completion with `<A-Space>`.
 

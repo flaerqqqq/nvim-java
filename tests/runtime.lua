@@ -136,6 +136,36 @@ check(blink.keymap['<Tab>'][1] == 'select_next' and blink.keymap['<CR>'][1] == '
 check(blink.keymap['<C-n>'][1] == 'snippet_forward', '<C-n> jumps to the next snippet placeholder')
 check(vim.tbl_contains(blink.sources.default, 'buffer'), 'buffer words are a completion source')
 
+-- Editing helpers (docs/ROADMAP.md feature 6)
+vim.cmd 'enew'
+vim.api.nvim_feedkeys(vim.keycode 'i(', 'x', false)
+check(vim.api.nvim_get_current_line() == '()', 'mini.pairs must close brackets, got ' .. vim.api.nvim_get_current_line())
+vim.api.nvim_feedkeys(vim.keycode '<Esc>', 'x', false)
+vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'fooBarBaz' })
+vim.api.nvim_win_set_cursor(0, { 1, 4 })
+vim.api.nvim_feedkeys(vim.keycode 'dis', 'x', false)
+check(vim.api.nvim_get_current_line() == 'fooBaz', 'dis must delete a camelCase sub-word, got ' .. vim.api.nvim_get_current_line())
+for _, key in ipairs { 'gs', 'gS', '<Space>sr', '<Space>sw' } do
+  check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
+end
+check(vim.fn.maparg('<Space>sr', 'x') ~= '', 'missing visual <leader>sr')
+-- Java function-body text object: `dif` clears the body of a method, `daf` removes the method.
+local java_file = vim.fn.tempname() .. '.java'
+vim.fn.writefile({ 'class A {', '  void f() {', '    int x = 1;', '    int y = 2;', '  }', '}' }, java_file)
+vim.cmd('edit ' .. java_file)
+local has_java_parser = vim.wait(20000, function() return vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] ~= nil end, 200)
+check(has_java_parser, 'the java treesitter parser must be installed and active')
+if has_java_parser then
+  vim.api.nvim_win_set_cursor(0, { 3, 6 })
+  vim.api.nvim_feedkeys(vim.keycode 'dif', 'x', false)
+  check(table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '|') == 'class A {|  void f() {||  }|}', 'dif must clear the method body')
+  vim.cmd 'silent! undo'
+  vim.api.nvim_win_set_cursor(0, { 3, 6 })
+  vim.api.nvim_feedkeys(vim.keycode 'daf', 'x', false)
+  check(not table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '|'):find 'void f', 'daf must remove the method')
+end
+vim.cmd 'bwipeout!'
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

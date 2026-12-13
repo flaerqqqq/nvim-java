@@ -100,7 +100,7 @@ A change that needs a new external tool must update section 3 and the README in 
 | `<leader>w` | windows | `w-` split below, `w\|` split right, `wd` close |
 | `<leader>x` | problems | diagnostics list, quickfix and location lists |
 | `<leader>g` | git hunks (gitsigns) | stage, reset, preview, blame line, diff; `]g` and `[g` jump between hunks |
-| `<leader>s` | search and replace | project-wide replace |
+| `<leader>s` | search and replace | `sr` project-wide replace, `sw` replace current word |
 | `<leader>e` | file tree | toggle |
 | `<leader>q` | sessions | `qs` restore for this directory, `ql` restore last |
 | `<leader>u` | undo history | browse undo tree |
@@ -109,7 +109,7 @@ A change that needs a new external tool must update section 3 and the README in 
 | `<leader>d` | debug (reserved, deferred) | breakpoints, run, continue, step, stop |
 | `<leader>a` | AI (reserved, deferred) | not used until an assistant integration is added |
 
-- Non-leader keys: do not remap Neovim built-ins (`K`, `gr`, `[d`, `]d`, `<C-*>` window keys) unless the change is recorded in `CHANGELOG.md` and the reason is in the commit. Decided exceptions (owner, 2026-12-13): `gd` goes to the LSP definition (back with built-in `<C-o>`), `<S-h>`/`<S-l>` cycle buffers, `<C-s>` saves in normal and insert mode, `<M-j>`/`<M-k>` move lines, `<M-p>` toggles the picker preview. Neovim's built-in `grr`, `gra`, `grn`, `gri`, `grt` keep their meaning.
+- Non-leader keys: do not remap Neovim built-ins (`K`, `gr`, `[d`, `]d`, `<C-*>` window keys) unless the change is recorded in `CHANGELOG.md` and the reason is in the commit. Decided exceptions (owner, 2026-12-13): `gd` goes to the LSP definition (back with built-in `<C-o>`), `<S-h>`/`<S-l>` cycle buffers, `<C-s>` saves in normal and insert mode, `<M-j>`/`<M-k>` move lines, `<M-p>` toggles the picker preview, `gs`/`gS` jump with flash (`s` stays free for mini.surround). Neovim's built-in `grr`, `gra`, `grn`, `gri`, `grt` keep their meaning.
 - Alt (`<M-*>`) combinations are free for Neovim. This assumes the owner's tmux has no `Alt` bindings; document that assumption in `docs/SETUP.md`.
 - There is no `jk` or similar insert-mode escape. Use `<Esc>` or `<C-[>`.
 - The table is the target scheme. Existing mappings that differ (`<leader>s*` Telescope, `<leader>h*` hunks, `<leader>q` loclist) change when features 1 to 3 in `docs/ROADMAP.md` land.
