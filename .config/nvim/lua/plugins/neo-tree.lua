@@ -11,12 +11,14 @@ vim.pack.add {
 
 require('neo-tree').setup {
   close_if_last_window = true,
+  sort_function = require('util.tree').sort,
   popup_border_style = 'rounded',
   default_component_configs = {
     -- No guide lines; a chevron (dim grey, see below) shows whether a folder is open
     indent = {
       with_markers = false,
       with_expanders = true,
+      padding = 1,
       expander_collapsed = glyph(0xf460, '>'),
       expander_expanded = glyph(0xf47c, 'v'),
     },
@@ -36,7 +38,7 @@ require('neo-tree').setup {
       end,
     },
     modified = { symbol = '●' },
-    name = { use_git_status_colors = true },
+    name = { use_git_status_colors = true, highlight_opened_files = true },
     git_status = {
       symbols = {
         added = '+',
@@ -93,7 +95,11 @@ require('neo-tree').setup {
       hide_dotfiles = false,
       hide_gitignored = false,
     },
+    components = { name = require('util.tree').name_component },
     commands = {
+      delete = function(state) require('util.tree').delete(state) end,
+      copy_path = function(state) require('util.tree').copy_path(state) end,
+      system_open = function(state) vim.ui.open(state.tree:get_node().path) end,
       java_new_file = function(state)
         local node = state.tree:get_node()
         local dir = node.type == 'directory' and node.path or vim.fn.fnamemodify(node.path, ':h')
@@ -103,6 +109,11 @@ require('neo-tree').setup {
     window = {
       mappings = {
         ['N'] = 'java_new_file',
+        ['y'] = 'copy_path',
+        ['O'] = 'system_open',
+        ['s'] = 'open_split',
+        ['v'] = 'open_vsplit',
+        ['Z'] = 'close_all_nodes',
         ['<bs>'] = 'navigate_up',
         ['.'] = 'set_root',
         ['h'] = 'close_node',
@@ -115,7 +126,9 @@ require('neo-tree').setup {
 
 vim.keymap.set('n', '<leader>e', '<cmd>Neotree toggle<CR>', { desc = 'Toggle file tree', silent = true })
 
--- Chevrons are a quiet grey so the coloured folder icon stays the focus
-local function quiet_chevrons() vim.api.nvim_set_hl(0, 'NeoTreeExpander', { fg = '#7c6f64' }) end
-quiet_chevrons()
-vim.api.nvim_create_autocmd('ColorScheme', { group = vim.api.nvim_create_augroup('quiet-tree-chevrons', { clear = true }), callback = quiet_chevrons })
+-- Panel shade, quiet chevrons and dim names follow the active theme
+require('util.tree').highlights()
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('tree-highlights', { clear = true }),
+  callback = function() require('util.tree').highlights() end,
+})

@@ -20,6 +20,10 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (tree polish)
+- `lua/util/tree.lua`: a darker panel background and soft cursor bar; the root row shows the project name with the git branch; dotfiles, git-ignored paths and the leading segments of merged package rows are dim; folders first with case-insensitive natural sorting; opened files highlighted.
+- Tree keys: `y` copy name or path, `O` open with the system app, `s`/`v` split, `Z` collapse all, plus neo-tree's `P` preview and `?` help. `d` moves to the system trash (`trash-put`, `trash` or `gio trash`) after a confirmation, and says so when it has to delete permanently.
+
 ### Changed (tree style)
 - Folders use a hollow glyph when closed and an open-folder glyph when open, coloured per folder name (`.git`, `docs`, `test`, ...); files get per-type icons and colours from mini.icons. Chevrons are the small octicon chevrons (U+F460, U+F47C) in dim grey. Columns: name, diagnostics, git status, unsaved dot (no size or time).
 

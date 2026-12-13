@@ -360,6 +360,18 @@ do
   check(lombok.path():match 'lombok%-%d+%.%d+%.%d+%.jar$' ~= nil, 'lombok jar path carries its version')
 end
 
+-- File tree polish
+do
+  local tree = require 'util.tree'
+  check(tree.sort({ type = 'file', name = 'File2' }, { type = 'file', name = 'File10' }), 'natural sort: File2 before File10')
+  check(tree.sort({ type = 'directory', name = 'z' }, { type = 'file', name = 'a' }), 'folders sort before files')
+  check(tree.sort({ type = 'file', name = 'alpha' }, { type = 'file', name = 'Zeta' }), 'sort ignores case')
+  check(type(tree.sort({ type = 'dir', path = 'foo' }, { type = 'dir', path = 'baz' })) == 'boolean', 'sort survives neo-tree validity probe')
+  local panel = vim.api.nvim_get_hl(0, { name = 'NeoTreeNormal' }).bg
+  local normal = vim.api.nvim_get_hl(0, { name = 'Normal' }).bg
+  check(panel and normal and panel ~= normal, 'the tree panel has its own background')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
