@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (paths start at the project)
+- Finder paths outside the working directory, and the project row of the directory finder, now start at the project's name (`gym-app/../controller`) instead of `~`. Outside any git project they still start at `~`.
+
 ### Changed (gradual path shortening)
 - A path that does not fit now loses its middle folders only as far as needed and keeps as many of the last folders as fit (`~/../java/com/gym/controller`), instead of jumping straight to `~/../controller`.
 

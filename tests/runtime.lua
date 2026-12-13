@@ -527,12 +527,13 @@ do
   check(style.path_display({ results_width = 24 }, deep) == 'App.java  src/../', 'a narrower window keeps only the first folder')
   check(style.path_display({ results_width = 24 }, 'App.java') == 'App.java', 'a file in the root has no folder part')
   check(
-    style.path_display({ results_width = 80 }, vim.fn.expand '~/dev/projects/acme/App.java') == 'App.java  ~/dev/projects/acme/',
-    'a path outside the project is shown from the home folder'
+    style.path_display({ results_width = 80 }, vim.fn.expand '~/nonexistent-dir/acme/App.java') == 'App.java  ~/nonexistent-dir/acme/',
+    'a path outside any project is shown from the home folder'
   )
+  local root = vim.fs.root(vim.uv.cwd(), '.git')
   check(
-    style.path_display({ results_width = 26 }, vim.fn.expand '~/dev/projects/acme/App.java') == 'App.java  ~/../acme/',
-    'a long outside path keeps the home marker and the last folder'
+    style.project_path(root .. '/.config/nvim') == vim.fs.basename(root) .. '/.config/nvim' and style.project_path(root) == vim.fs.basename(root),
+    'outside paths start at the project name'
   )
   check(style.fit('src/main', 4) == 'src/main', 'two folders are never shortened')
   check(style.fit('~/dev/projects/gym/src/main/java/com/gym/controller', 30) == '~/../java/com/gym/controller', 'the middle shrinks gradually, not all at once')

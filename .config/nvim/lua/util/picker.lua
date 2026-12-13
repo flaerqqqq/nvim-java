@@ -126,8 +126,8 @@ function M.pick_directory(opts)
       finder = finders.new_table {
         results = results,
         entry_maker = function(dir)
-          -- Paths inside the project are relative to it; the project folder itself and outside paths start from `~`
-          local full = dir:sub(1, #cwd) == cwd and dir:sub(#cwd + 1) or vim.fn.fnamemodify(dir, ':~')
+          -- Paths inside the working directory are relative to it; anywhere else they start at their project's name
+          local full = dir:sub(1, #cwd) == cwd and dir:sub(#cwd + 1) or require('util.finder_style').project_path(dir)
           full = full:gsub('/$', '')
           -- Matching still sees the whole path; the shown text is shortened only when it would not fit the window
           local finder_style = require 'util.finder_style'

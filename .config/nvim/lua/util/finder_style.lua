@@ -34,6 +34,19 @@ function M.fit(dir, room)
   return dir
 end
 
+--- An absolute path written from its project: `/home/me/dev/gym/src/Foo.java` becomes `gym/src/Foo.java`.
+--- Paths outside any git project are written from the home folder (`~/notes/a.md`).
+---@param path string
+---@return string
+function M.project_path(path)
+  path = vim.fn.fnamemodify(path, ':p'):gsub('/$', '')
+  local root = vim.fs.root(path, '.git')
+  if not root then return (vim.fn.fnamemodify(path, ':~')) end
+  local name = vim.fs.basename(root)
+  local rel = path:sub(#root + 2)
+  return rel == '' and name or (name .. '/' .. rel)
+end
+
 --- Columns every result row spends before the text: selection bar, icon and a space
 local ROW_PREFIX = 4
 
@@ -43,8 +56,9 @@ local ROW_PREFIX = 4
 ---@return string text
 ---@return table highlights
 function M.path_display(opts, path)
-  -- Inside the project the path is relative; outside it, relative to the home folder
-  path = vim.fn.fnamemodify(path, ':~:.')
+  -- Inside the working directory the path is relative; anywhere else it starts at its project's name
+  local relative = vim.fn.fnamemodify(path, ':.')
+  path = (relative:sub(1, 1) == '/' or relative:sub(1, 1) == '~') and M.project_path(path) or relative
   local tail = vim.fs.basename(path)
   local dir = vim.fs.dirname(path)
   if dir == '.' or dir == '' then return tail, {} end
