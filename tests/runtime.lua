@@ -265,6 +265,9 @@ do
   check(vim.fn.maparg('<Space>q', 'n') == '', '<leader>q is reserved for sessions')
 end
 
+-- Folding (docs/ROADMAP.md feature 12)
+check(vim.o.foldlevel == 99 and vim.o.foldcolumn == '1' and vim.o.foldenable, 'folds must start open with a gutter')
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

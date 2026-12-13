@@ -3,6 +3,7 @@ require 'core.options'
 require 'core.keymaps'
 require 'core.diagnostics'
 require 'core.autocmds'
+require 'core.folding'
 require 'core.pack'
 
 -- Missing required tools are reported once, after startup, without blocking it.
