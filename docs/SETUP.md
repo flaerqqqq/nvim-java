@@ -45,3 +45,11 @@ Inside Neovim: `:checkhealth core`. From the repo: `./scripts/check.sh` (formatt
 ## 5. Adding a language
 
 Languages are listed in `lua/lang/tools.lua`. To add one, add an entry with its filetypes, the nvim-lspconfig server names (`lsp`), the Mason package names (`packages`), and optional conform formatters. The first time you open a file of that type the editor asks once, installs the packages, and enables the servers. Tools that need a system toolchain (Rust, Go, Node, Kotlin) are not installed by the editor; `:checkhealth core` says what is missing.
+
+## 6. HTTP client files
+
+`.http` files use the IntelliJ format. Put environments in `http-client.env.json` next to the file (`{"$shared": {...}, "dev": {"host": "..."}}`) and tokens in `http-client.private.env.json`. Add `http-client.private.env.json` to the `.gitignore` of every project that uses it. Select an environment with `<leader>re`.
+
+## 7. Spring Boot and Markdown preview
+
+In a Spring Boot project the editor asks once to install the Spring tools (needs only the Java server's JDK). Markdown preview needs `node` and `npm`; the first install runs `npm install` once.
