@@ -278,7 +278,54 @@ for _, win in ipairs(vim.api.nvim_list_wins()) do
   if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == 'nvim-undotree' then undo_open = true end
 end
 check(undo_open, '<leader>u must open the built-in undo tree')
+vim.wait(300)
 vim.cmd 'only'
+
+-- Java tools (docs/ROADMAP.md features 17 to 20): test/source jump mapping
+local jkeys = require 'lang.java_keys'
+check(jkeys.counterpart '/p/src/main/java/com/acme/Foo.java' == '/p/src/test/java/com/acme/FooTest.java', 'source to test')
+check(jkeys.counterpart '/p/src/test/java/com/acme/FooTest.java' == '/p/src/main/java/com/acme/Foo.java', 'test to source')
+check(jkeys.counterpart '/p/src/test/java/com/acme/FooIT.java' == '/p/src/main/java/com/acme/Foo.java', 'integration test to source')
+check(jkeys.counterpart '/p/docs/Foo.java' == nil, 'no counterpart outside src/*/java')
+
+-- HTTP client (docs/ROADMAP.md feature 16)
+do
+  local http = require 'http'
+  local requests, vars = http.parse {
+    '@host = http://x.test',
+    '### one',
+    '# @name first',
+    'POST {{host}}/a HTTP/1.1',
+    'Content-Type: application/json',
+    '',
+    '{"k": "{{token}}"}',
+    '',
+    '###',
+    'GET {{host}}/b',
+  }
+  check(#requests == 2 and vars.host == 'http://x.test', 'http.parse finds two requests and a file variable')
+  check(requests[1].method == 'POST' and requests[1].name == 'first' and requests[1].body == '{"k": "{{token}}"}', 'http.parse reads method, name, body')
+  check(requests[1].headers['Content-Type'] == 'application/json', 'http.parse reads headers')
+  check(requests[2].method == 'GET' and requests[2].url == '{{host}}/b', 'http.parse defaults and keeps variables')
+  check(http.request_at(requests, 4) == requests[1] and http.request_at(requests, 10) == requests[2], 'request_at picks the block of the cursor')
+  local cmd, unknown = http.build_command(requests[1], { host = 'http://x.test' })
+  check(cmd[8] == 'http://x.test/a' and vim.tbl_contains(unknown, 'token'), 'build_command substitutes and reports unknown variables')
+  local dir = vim.fn.tempname()
+  vim.fn.mkdir(dir, 'p')
+  vim.fn.writefile({ '{"$shared":{"a":"1"},"dev":{"b":"2"},"prod":{"b":"3"}}' }, dir .. '/http-client.env.json')
+  vim.fn.writefile({ '{"dev":{"b":"secret"}}' }, dir .. '/http-client.private.env.json')
+  local env = http.env_variables(dir, 'dev')
+  check(env.a == '1' and env.b == 'secret', 'private env file overrides the public one')
+  check(vim.deep_equal(http.env_names(dir), { 'dev', 'prod' }), 'env_names skips $shared')
+  local lines, ft = http.format_response 'HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n{"a":1}'
+  check(lines[1] == 'HTTP/1.1 200 OK' and ft == 'json', 'format_response splits status and picks json')
+  vim.cmd 'enew'
+  vim.api.nvim_exec_autocmds('FileType', { pattern = 'http' })
+  for _, key in ipairs { '<Space>rr', '<Space>re', '<Space>rc' } do
+    check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s in http buffers'):format(key))
+  end
+  vim.cmd 'enew'
+end
 
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.

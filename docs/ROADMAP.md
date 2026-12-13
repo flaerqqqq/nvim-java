@@ -57,3 +57,10 @@ File manager (Yazi), a second picker, the disabled Telescope copies of the New f
 - Native Neovim 0.12 options before adding a plugin: undo tree, commenting, completion, LSP defaults.
 - The Java plugin choice (`nvim-java` as in the old setup versus `nvim-jdtls`, as the `CLAUDE.md` open item says) is a feature 4 decision, researched by `plugin-researcher`.
 - Plugin updates and plugin choices for every feature go through `/feature` and, for non-obvious ones, `/adr`.
+
+
+## Implementation notes (autonomous run)
+
+- Feature 16: kulala.nvim requires a license token for its closed-source core, so the HTTP client is native (`lua/http`, curl only).
+- Feature 17: no Maven wrapper in the editor; goals run in tmux. The editor only refreshes the jdtls project (`<leader>jp`).
+- Not verified live: jdtls extract variable/method in a headless run (no code action was offered for a literal in the test project); generate, restart, refresh and health were exercised.

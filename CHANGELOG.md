@@ -20,6 +20,10 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (Java tools, HTTP client)
+- `lang/java_keys.lua`: `<leader>jp` refresh project, `<leader>jR` restart server, `<leader>jh` server health popup (JDK, runtimes, project target), `<leader>cv`/`cV`/`cK`/`cm` extract variable/constant/method, `<leader>cg` generate (constructor, toString, overrides), `<leader>jt`/`jT` type hierarchy, `<leader>jc`/`jC` call hierarchy, `<leader>jg` jump between a class and its test. Maven goals are not wrapped: they run in tmux.
+- `http/` and `plugins/http.lua`: a small IntelliJ-format `.http` client on curl (`<leader>rr` run, `<leader>re` environment, `<leader>rc` close). Supports `###`, `# @name`, `@var = value`, `{{var}}`, `$uuid`, `$timestamp`, `http-client.env.json` with `$shared` and a private env file. No response handlers or scripts. Kulala was rejected: its core is closed-source and needs a license token.
+
 ### Added (sessions and undo history)
 - persistence.nvim: a session is saved per directory on exit; `<leader>qs` restores it, `<leader>ql` restores the last one. Never restores automatically.
 - `<leader>u` opens Neovim's built-in undo tree (no plugin).

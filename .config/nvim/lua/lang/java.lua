@@ -19,34 +19,7 @@ end
 local start
 
 ---@param bufnr integer
-local function on_attach(_, bufnr)
-  local function map(lhs, rhs, desc) vim.keymap.set('n', lhs, rhs, { buffer = bufnr, desc = 'Java: ' .. desc }) end
-  map('<leader>jr', function()
-    -- jdtls names import fixes "Import 'Name' (package)"; apply directly when there is only one
-    vim.lsp.buf.code_action {
-      filter = function(action) return action.title:match "^Import '" ~= nil end,
-      apply = true,
-    }
-  end, '[R]esolve missing import')
-  map(
-    '<leader>jo',
-    function() vim.lsp.buf.code_action { context = { only = { 'source.organizeImports' }, diagnostics = {} }, apply = true } end,
-    '[O]rganize imports'
-  )
-  map('<leader>jb', function() require('jdtls').compile 'full' end, '[B]uild workspace')
-  -- Class search: jdtls already indexes project sources, dependency jars, and the JDK, so no separate index is kept
-  vim.keymap.set(
-    'n',
-    '<leader>fj',
-    function()
-      require('telescope.builtin').lsp_dynamic_workspace_symbols {
-        prompt_title = 'Java classes',
-        symbols = { 'class', 'interface', 'enum' },
-      }
-    end,
-    { buffer = bufnr, desc = '[F]ind [J]ava class (project, dependencies, JDK)' }
-  )
-end
+local function on_attach(_, bufnr) require('lang.java_keys').attach(bufnr) end
 
 ---@param bufnr integer
 start = function(bufnr)
