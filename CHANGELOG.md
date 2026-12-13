@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (tree filter)
+- The tree's filter and prompt popups are a soft bar in the panel's tone with an invisible border and a dim title, so they blend in instead of standing out.
+
 ### Changed (command line)
 - `cmdheight = 0`: the command line row is gone while unused and appears when you type `:` or a message needs it. Revert with `vim.o.cmdheight = 1` in `core/options.lua`.
 

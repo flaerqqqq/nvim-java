@@ -27,6 +27,13 @@ function M.highlights()
   set('NeoTreeDotfile', { fg = 0x7c6f64 })
   set('NeoTreeGitIgnored', { fg = 0x7c6f64 })
   set('NeoTreeRootName', { bold = true })
+  -- The filter and prompt popups are a soft bar of the panel's own tone: no visible border, no bright title
+  local bar = shade(bg, 1.3)
+  set('NeoTreeFloatNormal', { bg = bar })
+  set('NeoTreeFloatBorder', { fg = bar, bg = bar })
+  set('NeoTreeFloatTitle', { fg = 0x7c6f64, bg = bar })
+  set('NeoTreeTitleBar', { fg = 0x7c6f64, bg = bar })
+  set('NeoTreeFilterTerm', { fg = 0xebdbb2, bg = bar, bold = true })
 end
 
 ---@type table<string, {at: number, branch: string}>
