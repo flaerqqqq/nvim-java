@@ -42,6 +42,8 @@ start = function(bufnr)
     return
   end
 
+  require('lang.spring').offer(root)
+
   local workspace = vim.fs.joinpath(vim.fn.stdpath 'cache', 'jdtls', vim.fs.basename(root) .. '-' .. vim.fn.sha256(root):sub(1, 8))
   local ok, blink = pcall(require, 'blink.cmp')
   local capabilities = ok and blink.get_lsp_capabilities() or vim.lsp.protocol.make_client_capabilities()
@@ -52,6 +54,7 @@ start = function(bufnr)
     root_dir = root,
     capabilities = capabilities,
     on_attach = on_attach,
+    init_options = { bundles = require('lang.spring').bundles() },
     settings = {
       java = {
         configuration = { runtimes = env.runtimes(jdks, env.target_version(root), server_major) },

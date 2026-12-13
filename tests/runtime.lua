@@ -327,6 +327,22 @@ do
   vim.cmd 'enew'
 end
 
+-- Spring Boot (docs/ROADMAP.md feature 15)
+do
+  local root = vim.fn.tempname()
+  vim.fn.mkdir(root, 'p')
+  vim.fn.writefile({ '<project><parent><artifactId>spring-boot-starter-parent</artifactId></parent></project>' }, root .. '/pom.xml')
+  local spring = require 'lang.spring'
+  check(spring.is_spring_project(root), 'a pom with spring-boot-starter-parent is a Spring project')
+  local plain = vim.fn.tempname()
+  vim.fn.mkdir(plain, 'p')
+  vim.fn.writefile({ '<project></project>' }, plain .. '/pom.xml')
+  check(not spring.is_spring_project(plain), 'a plain pom is not a Spring project')
+  check(vim.fn.maparg('<Space>jS', 'n') ~= '', 'missing <leader>jS')
+  local ok, registry = pcall(require, 'mason-registry')
+  if ok then check(pcall(registry.get_package, 'vscode-spring-boot-tools'), 'vscode-spring-boot-tools must exist in the Mason registry') end
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
