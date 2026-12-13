@@ -141,6 +141,11 @@ vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
     vim.b[ev.buf].ministatusline_disable = true
     for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
       vim.wo[win].statusline = '%#NeoTreeNormal#%='
+      -- Whatever fills the row (separators, inactive bar) takes the panel colour too
+      local current = vim.wo[win].winhighlight
+      if not current:find('StatusLine:NeoTreeNormal', 1, true) then
+        vim.wo[win].winhighlight = (current ~= '' and current .. ',' or '') .. 'StatusLine:NeoTreeNormal,StatusLineNC:NeoTreeNormal'
+      end
     end
   end,
 })

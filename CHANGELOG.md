@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (hairlines)
+- Git change marks in the sign column are one-eighth-block bars (`▏`, `▁` and `▔` for deletions) instead of `+`/`~`/`_`; indent guides and the scope guide use the same hairline character.
+
 ### Changed (status bar)
 - The status bar shows only on editor windows; the file tree gets a blank bar in the panel colour.
 

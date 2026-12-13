@@ -6,8 +6,9 @@ vim.pack.add { gh 'folke/snacks.nvim' }
 require('snacks').setup {
   indent = {
     enabled = true,
+    char = '▏',
     animate = { enabled = false },
-    scope = { enabled = true },
+    scope = { enabled = true, char = '▏' },
   },
 }
 

@@ -7,12 +7,21 @@ local gh = require('util').gh
 vim.pack.add { gh 'lewis6991/gitsigns.nvim' }
 local gitsigns = require 'gitsigns'
 gitsigns.setup {
+  -- Hairline bars (one-eighth block) instead of text marks; deletions use a bar at the top or bottom of the cell
   signs = {
-    add = { text = '+' }, ---@diagnostic disable-line: missing-fields
-    change = { text = '~' }, ---@diagnostic disable-line: missing-fields
-    delete = { text = '_' }, ---@diagnostic disable-line: missing-fields
-    topdelete = { text = '‾' }, ---@diagnostic disable-line: missing-fields
-    changedelete = { text = '~' }, ---@diagnostic disable-line: missing-fields
+    add = { text = '▏' }, ---@diagnostic disable-line: missing-fields
+    change = { text = '▏' }, ---@diagnostic disable-line: missing-fields
+    delete = { text = '▁' }, ---@diagnostic disable-line: missing-fields
+    topdelete = { text = '▔' }, ---@diagnostic disable-line: missing-fields
+    changedelete = { text = '▏' }, ---@diagnostic disable-line: missing-fields
+    untracked = { text = '▏' }, ---@diagnostic disable-line: missing-fields
+  },
+  signs_staged = {
+    add = { text = '▏' }, ---@diagnostic disable-line: missing-fields
+    change = { text = '▏' }, ---@diagnostic disable-line: missing-fields
+    delete = { text = '▁' }, ---@diagnostic disable-line: missing-fields
+    topdelete = { text = '▔' }, ---@diagnostic disable-line: missing-fields
+    changedelete = { text = '▏' }, ---@diagnostic disable-line: missing-fields
   },
   -- gitsigns.nvim's recommended keymaps:
   on_attach = function(bufnr)
