@@ -24,7 +24,7 @@
 - Git change marks in the sign column are one-eighth-block bars (`▏`, `▁` and `▔` for deletions) instead of `+`/`~`/`_`; indent guides and the scope guide use the same hairline character.
 
 ### Changed (status bar)
-- The status bar shows only on editor windows; the file tree gets a blank bar in the panel colour.
+- One global status bar across the bottom (`laststatus = 3`); no window, including the file tree, has a bar row of its own.
 
 ### Added (tree polish)
 - `lua/util/tree.lua`: a darker panel background and soft cursor bar; the root row shows the project name with the git branch; dotfiles and git-ignored paths are dim (merged package rows keep one colour); folders first with case-insensitive natural sorting; opened files highlighted.

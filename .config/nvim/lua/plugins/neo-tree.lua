@@ -132,20 +132,3 @@ vim.api.nvim_create_autocmd('ColorScheme', {
   group = vim.api.nvim_create_augroup('tree-highlights', { clear = true }),
   callback = function() require('util.tree').highlights() end,
 })
-
--- The status bar belongs to the editor windows: the tree gets a blank bar in the panel colour instead
-vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
-  group = vim.api.nvim_create_augroup('tree-blank-statusline', { clear = true }),
-  pattern = 'neo-tree',
-  callback = function(ev)
-    vim.b[ev.buf].ministatusline_disable = true
-    for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
-      vim.wo[win].statusline = '%#NeoTreeNormal#%='
-      -- Whatever fills the row (separators, inactive bar) takes the panel colour too
-      local current = vim.wo[win].winhighlight
-      if not current:find('StatusLine:NeoTreeNormal', 1, true) then
-        vim.wo[win].winhighlight = (current ~= '' and current .. ',' or '') .. 'StatusLine:NeoTreeNormal,StatusLineNC:NeoTreeNormal'
-      end
-    end
-  end,
-})

@@ -55,6 +55,9 @@ vim.o.splitbelow = true
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
+-- One global status bar for the whole screen: no window, including the file tree, has a bar of its own
+vim.o.laststatus = 3
+
 -- Window separators: a one-eighth block draws a hairline instead of the box-drawing line, which is about twice as thick in most fonts
 vim.opt.fillchars:append { vert = '▏' }
 
