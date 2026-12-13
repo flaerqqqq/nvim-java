@@ -26,10 +26,14 @@ A personal Neovim config based on kickstart.nvim (`vim.pack`-based, Neovim 0.12)
 
 ## Conventions
 
-- Style, keymaps, plugin rules, testing, and docs rules are all in `docs/CONVENTIONS.md`. The short version: Lua via stylua, one file per feature in `.config/nvim/lua/custom/plugins/`, every keymap has `desc`, and plugins go through `vim.pack.add` with a lock-file entry.
+- Style, keymaps, plugin rules, testing, and docs rules are all in `docs/CONVENTIONS.md`. The short version: Lua via stylua, one file per feature in `.config/nvim/lua/plugins/` (listed in `lua/plugins/init.lua`), every keymap has `desc`, and plugins go through `vim.pack.add` with a lock-file entry.
 - Comments: only where the reason is not obvious. Do not add comments that restate the code.
 
 ## Workflow for changes
+
+Use `/feature <request>` for any feature or refactor. It runs discovery, then presents a design note with options and **stops for approval** before any code is written (conventions section 17). Related skills: `/design` (decide what to build, records `docs/ROADMAP.md`), `/add-plugin`, `/review-nvim`, `/update-plugins`, `/adr`. Past decisions are in `docs/decisions/`; read them before proposing something that may have been decided.
+
+Manual steps behind those skills:
 
 1. Read `docs/CONVENTIONS.md` sections relevant to the change, and `docs/ARCHITECTURE.md`.
 2. Work on a branch named `nvim/<topic>` (see conventions, section 4). Do not commit to `main`.
@@ -49,4 +53,4 @@ A personal Neovim config based on kickstart.nvim (`vim.pack`-based, Neovim 0.12)
 
 ## Open items
 
-- Java support: `nvim-jdtls` + Mason `jdtls` + `nvim-dap` Java adapter are not added yet. Plan them in `lua/custom/plugins/java.lua`.
+- Java support: `nvim-jdtls` + Mason `jdtls` + `nvim-dap` Java adapter are not added yet. Plan them as a `/feature`.

@@ -4,14 +4,24 @@
 
 ### Added
 - Project started from kickstart.nvim (Neovim 0.12, `vim.pack`).
-- `custom.plugins` loader enabled in `init.lua`: personal plugins go in `.config/nvim/lua/custom/plugins/`.
+- `/design` skill and `docs/ROADMAP.md`: interactive UI/UX and workflow planning that records which features and keybindings to build before `/feature`.
+- `docs/ROADMAP.md`: confirmed principles, 21-feature ordered plan, deferred and dropped items.
+- `docs/CONVENTIONS.md` section 7: target keymap prefix table and decided built-in exceptions (`gd`, `<S-h>`/`<S-l>`, `<C-s>`, `<M-*>`). Existing mappings change when the matching roadmap features land.
+- `docs/legacy-workflow-record.md`: design and workflow record of the previous configuration, with a draft keep/drop/redesign/missing proposal for discussion.
 - `scripts/smoke.sh`: headless startup check in an isolated sandbox.
 - `README.md`, `CLAUDE.md` (agent instructions), `docs/ARCHITECTURE.md`.
 - `docs/CONVENTIONS.md`: project rulebook (scope, layout, git, Lua style, keymap ownership, plugin policy, testing, definition of done, security, agent rules, versioning).
 - `scripts/run.sh`: open this config by hand with its own data dirs in `~/.local/share/nvim-java-dev`, separate from the stable setup.
 - `scripts/check.sh`: single entry point running stylua, static tests, and runtime tests.
 - `tests/static.lua`: syntax, forbidden paths and integrations, lock file sync, required files.
-- `tests/runtime.lua`: leader keys, `custom.plugins` loaded, every leader mapping has a description.
+- `tests/runtime.lua`: leader keys, core modules loaded, every leader mapping has a description.
+
+- `.claude/` agent tooling: skills (`feature`, `add-plugin`, `review-nvim`, `update-plugins`, `adr`), `plugin-researcher` agent, format and commit-guard hooks, permission allowlist and denylist.
+- `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
+- `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
 ### Changed
+- Migrated to the modular layout from ADR 0001: thin `init.lua`, `lua/core/`, `lua/plugins/` (explicit load order in `lua/plugins/init.lua`), `lua/lang/`, `lua/util/`. Behavior unchanged: keymaps, plugins, autocommands and options are identical before and after. `lua/custom/` and `lua/kickstart/` removed; optional modules moved to `lua/plugins/`, off by default; `kickstart/health.lua` deleted.
+- `tests/static.lua` scans all of `lua/` and ignores plugin modules that are not required; `tests/runtime.lua` checks `core`, `plugins`, `util` are loaded.
+- `docs/CONVENTIONS.md`: testing section says four levels (matches its table).
 - `nvim-pack-lock.json` is tracked in git (removed from `.gitignore`).

@@ -22,9 +22,11 @@ Scope changes are decided by the owner and recorded in this section.
 | Path | Purpose | Owner rule |
 | --- | --- | --- |
 | `.config/nvim/` | The shipped configuration. Becomes `~/.config/nvim`. | Everything Neovim loads lives here. Nothing else is loaded. |
-| `.config/nvim/init.lua` | Core options, keymaps, autocommands, LSP, formatting, completion, Treesitter, plugin declarations for the core. | Kickstart structure is kept (`-- [[ Section ]]` headers). |
-| `.config/nvim/lua/custom/plugins/` | Personal plugins and features, one file per feature. | Preferred place for all new work. |
-| `.config/nvim/lua/kickstart/` | Optional kickstart modules. | Off by default. Do not edit for personal preferences. |
+| `.config/nvim/init.lua` | Thin entry: leader, `vim.loader`, `require 'core'`, `require 'plugins'`. | No options, keymaps, or plugins here. |
+| `.config/nvim/lua/core/` | Options, keymaps, diagnostics, autocommands, `vim.pack` build hooks. | Editor behavior that needs no plugin. |
+| `.config/nvim/lua/plugins/` | One file per feature (`vim.pack.add` plus config). `init.lua` lists them in load order. | New plugin = new file plus a `require` line. Optional modules stay commented out in `init.lua`. |
+| `.config/nvim/lua/lang/` | Language-specific LSP, formatter, debug setup (Java first). | One file per language. |
+| `.config/nvim/lua/util/` | Small shared helpers (`gh`). | Keep it tiny. |
 | `.config/nvim/nvim-pack-lock.json` | Pinned plugin revisions. | Tracked. Changed only by `vim.pack` during an intentional update. |
 | `tests/` | `static.lua` (no config loaded) and `runtime.lua` (run inside a started Neovim). | Tests are part of the product. |
 | `scripts/` | `check.sh` (all checks), `smoke.sh` (startup in a sandbox). | Scripts must not touch the real `~/.config`, `~/.local/share`, or `~/.cache`. |
@@ -32,6 +34,8 @@ Scope changes are decided by the owner and recorded in this section.
 | `CLAUDE.md`, `README.md`, `CHANGELOG.md` | Agent entry point, human overview, release history. | See section 11. |
 
 Do not create new top-level directories without updating `ARCHITECTURE.md` and this table.
+
+Layout decision and rationale: ADR 0001 (`docs/decisions/`).
 
 ## 3. Toolchain
 
@@ -66,16 +70,16 @@ A change that needs a new external tool must update section 3 and the README in 
 - Use `local` everywhere. Do not create globals. Do not write to `vim.g` except for plugin settings that the plugin documents.
 - Module files return a table or a `vim.pack`/setup block; they do not run work at require time beyond configuration.
 - Naming: functions and variables `snake_case`; modules and files `kebab-case` (`java-debug.lua`), except where a plugin's own module name requires otherwise.
-- Public functions in `custom/` modules get a LuaLS annotation (`---@param`, `---@return`). Private helpers do not need one.
+- Public functions in modules under `lua/` get a LuaLS annotation (`---@param`, `---@return`). Private helpers do not need one.
 - Autocommands: always create an augroup with `clear = true`.
-- No commented-out code in new or changed `custom/` files. Delete it; git keeps the history. Existing kickstart comments in `init.lua` stay until a deliberate cleanup.
+- No commented-out code in new or changed files, except the documented off-by-default `require` lines in `lua/plugins/init.lua`. Delete it; git keeps the history. Existing kickstart teaching comments stay until a deliberate cleanup.
 - Comments: only where the reason is not obvious (a workaround, a hidden constraint, a plugin quirk). Name the plugin and version when working around a bug.
 
 ## 6. Options, LSP, and autocommands
 
 - Global options go in `init.lua` in the options section, not in plugin files.
 - LSP servers are configured with `vim.lsp.config(name, { ... })` and enabled with `vim.lsp.enable(name)`, as kickstart does. Do not use `require('lspconfig').<server>.setup` (deprecated style).
-- Server-specific settings live in the module that owns the language (for Java, `custom/plugins/java.lua`).
+- Server-specific settings live in the module that owns the language (for Java, `lua/lang/java.lua`).
 - Filetype-specific behavior: use `ftplugin/<ft>.lua` only for buffer-local settings. Anything else goes in a plugin module.
 
 ## 7. Keymaps
@@ -87,24 +91,34 @@ A change that needs a new external tool must update section 3 and the README in 
 
 | Prefix | Owner | Used for |
 | --- | --- | --- |
-| `<leader>s` | Telescope (search) | `sf` files, `sg` grep, `sh` help, `sk` keymaps, `sd` diagnostics, `sw` word, `sr` resume, `ss` pickers |
-| `<leader>h` | gitsigns (hunks) | `hs` stage, `hr` reset, `hp` preview, `hb` blame, `hd` diff |
+| `<leader><Space>`, `<leader>/`, `<leader>,` | picker (direct keys) | find files, project grep, switch buffer |
+| `<leader>f` | picker (find) | recent files, symbols, directories, Java classes, help, keymaps, other pickers |
+| `<leader>n` | new | `nj` Java file, `nd` directory, `nf` file |
+| `<leader>j` | Java | `jr` resolve import, `jo` organize imports, `jb` build workspace, `jh` server health, Spring Boot and Maven actions |
+| `<leader>c` | code | actions, rename, format, refactors not owned by LSP defaults |
+| `<leader>b` | buffers | previous, delete, delete others |
+| `<leader>x` | problems | diagnostics list, quickfix and location lists |
+| `<leader>g` | git hunks (gitsigns) | stage, reset, preview, blame line, diff; `]g` and `[g` jump between hunks |
+| `<leader>s` | search and replace | project-wide replace |
+| `<leader>e` | file tree | toggle |
+| `<leader>q` | sessions | `qs` restore for this directory, `ql` restore last |
+| `<leader>u` | undo history | browse undo tree |
+| `<leader>r` | HTTP client | send request, environments |
 | `<leader>t` | toggles | `th` inlay hints, `tb` blame line, `tw` wrap |
-| `<leader>f` | formatting | conform format |
-| `<leader>b` | debug breakpoints | kickstart debug module: `b` toggle, `B` conditional (`<leader>d*` reserved for DAP sessions) |
-| `<leader>q` | quickfix / diagnostics | loclist and diagnostics |
-| `<leader>d` | debug session (reserved) | DAP run, continue, step, stop |
-| `<leader>j` | Java (reserved) | jdtls and Spring Boot actions |
-| `<leader>c` | code (reserved) | code actions and refactors not owned by LSP defaults |
+| `<leader>d` | debug (reserved, deferred) | breakpoints, run, continue, step, stop |
+| `<leader>a` | AI (reserved, deferred) | not used until an assistant integration is added |
 
-- Non-leader keys: do not remap Neovim built-ins (`K`, `gd`, `gr`, `[d`, `]d`, `<C-*>` window keys) unless the change is recorded in `CHANGELOG.md` and the reason is in the commit.
+- Non-leader keys: do not remap Neovim built-ins (`K`, `gr`, `[d`, `]d`, `<C-*>` window keys) unless the change is recorded in `CHANGELOG.md` and the reason is in the commit. Decided exceptions (owner, 2026-12-13): `gd` goes to the LSP definition (back with built-in `<C-o>`), `<S-h>`/`<S-l>` cycle buffers, `<C-s>` saves in normal and insert mode, `<M-j>`/`<M-k>` move lines, `<M-p>` toggles the picker preview. Neovim's built-in `grr`, `gra`, `grn`, `gri`, `grt` keep their meaning.
+- Alt (`<M-*>`) combinations are free for Neovim. This assumes the owner's tmux has no `Alt` bindings; document that assumption in `docs/SETUP.md`.
+- There is no `jk` or similar insert-mode escape. Use `<Esc>` or `<C-[>`.
+- The table is the target scheme. Existing mappings that differ (`<leader>s*` Telescope, `<leader>h*` hunks, `<leader>q` loclist) change when features 1 to 3 in `docs/ROADMAP.md` land.
 - Terminal-mode mappings must not swallow `<Esc>` for normal use.
 
 ## 8. Plugins
 
 ### Adding a plugin
 1. Check it is maintained (recent commits, open issues triaged) and does not overlap an existing plugin. If it does, replace one, do not run both unless there is a stated reason.
-2. Put it in its own file under `lua/custom/plugins/<name>.lua`, unless it is a dependency of a feature that already has a file, in which case it goes in that file.
+2. Put it in its own file under `lua/plugins/<name>.lua` (and add its `require` to `lua/plugins/init.lua`), unless it is a dependency of a feature that already has a file, in which case it goes in that file.
 3. Declare it with `vim.pack.add { ... }` using the `gh 'owner/repo'` helper from `init.lua`, or a full URL for non-GitHub sources. Declare dependencies explicitly, not implicitly.
 4. Configure it immediately after `vim.pack.add` in the same file.
 5. Run `scripts/check.sh`. The static test fails if the declaration and `nvim-pack-lock.json` disagree.
@@ -127,20 +141,20 @@ A change that needs a new external tool must update section 3 and the README in 
 
 ## 9. Java-specific rules (applies once Java support lands)
 
-- Java configuration lives in `lua/custom/plugins/java.lua`, with buffer-level startup in `ftplugin/java.lua` if needed.
+- Java configuration lives in `lua/lang/java.lua`, with buffer-level startup in `ftplugin/java.lua` if needed.
 - No hardcoded JDK or Mason paths. Resolve them from Mason's install path (`vim.fn.stdpath('data') .. '/mason/...'`), `JAVA_HOME`, or the machine-local file (below).
-- Machine-local values (JDK path, workspace root, debugger location) go in `lua/custom/local.lua`, which is git-ignored, with a committed example `lua/custom/local.lua.example`. Loading is optional (`pcall(require, 'custom.local')`).
+- Machine-local values (JDK path, workspace root, debugger location) go in `lua/local.lua`, which is git-ignored, with a committed example `lua/local.lua.example`. Loading is optional (`pcall(require, 'custom.local')`).
 - Workspace directories for jdtls are per project and must not be shared across projects.
 
 ## 10. Testing
 
-Three levels. A change is not done until the appropriate levels pass.
+Four levels. A change is not done until the appropriate levels pass.
 
 | Level | Tool | When it runs | What it proves |
 | --- | --- | --- | --- |
 | Static | `tests/static.lua` (`nvim -l`, no config loaded) | every `check.sh` | Lua parses; no hardcoded `/home/` or `/Users/` paths; no out-of-scope integrations; no lazy.nvim; plugin declarations match the lock file; required files exist. |
 | Startup | `scripts/smoke.sh` | every `check.sh` | Config starts headless in an isolated sandbox with no errors. |
-| Runtime | `tests/runtime.lua` (inside a started Neovim) | every `check.sh` | Leader keys are set; `custom.plugins` is loaded; every leader mapping has a description. |
+| Runtime | `tests/runtime.lua` (inside a started Neovim) | every `check.sh` | Leader keys are set; `core` and `plugins` are loaded; every leader mapping has a description. |
 | Manual | checklist below | when the change touches UI, LSP, debugging, or formatting | The feature works in a real buffer. |
 
 Rules:
@@ -203,8 +217,24 @@ These apply to any AI agent working in this repository, in addition to `CLAUDE.m
 - Report what was verified and what was not. Do not claim a manual check was done unless it was.
 - Do not commit or push unless asked. Do not change the plugin lock file except during an update the user asked for.
 - Do not copy code from `~/nvim-backups/`. It is reference material only, and it contains out-of-scope integrations.
+- Features follow the lifecycle in section 17. The approval gate is mandatory: no implementation before the user approves a design note.
 
 ## 16. Versioning
 
 - The configuration is versioned by git tags of the form `v0.<milestone>.0`. Tag when a milestone is complete (for example, `v0.1.0` for a working Java setup). Patch tags are used for fixes.
 - Each tag has a CHANGELOG section with the date and the tag name, moved out of `Unreleased`.
+
+## 17. Feature lifecycle, design notes, and decisions
+
+Every feature or refactor goes through the `/feature` skill (`.claude/skills/feature/`):
+
+1. **Discover**: read conventions, architecture, and `docs/decisions/`; check native Neovim 0.12 support before adding a plugin.
+2. **Propose**: a design note in chat with goal, 2-3 options (maintenance, overlap, startup cost, keymaps), a recommendation, the change plan, and risks. Implementation does not start until the user approves it.
+3. **Implement** on `nvim/<topic>`, smallest change, one module per feature.
+4. **Verify**: `./scripts/check.sh`, plus feature checks. State what was and was not verified.
+5. **Review**: `/review-nvim` against section 14.
+6. **Close**: CHANGELOG, ARCHITECTURE, README updated; `/adr` for any non-obvious choice.
+
+Decision records live in `docs/decisions/` (template there). A plugin chosen or rejected for a stated reason, or a structural choice, gets a record. Records are immutable; a new record supersedes an old one.
+
+Tooling for this lives in `.claude/`: skills (`feature`, `add-plugin`, `review-nvim`, `update-plugins`, `adr`), the `plugin-researcher` agent, and `settings.json` (permission allowlist and denylist, formatting hook, and a hook that blocks commits on `main`). The deny rules in `settings.json` enforce the lock file and `~/.config/nvim` rules mechanically; do not weaken them without a recorded reason.
