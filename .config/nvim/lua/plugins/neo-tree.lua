@@ -17,18 +17,19 @@ require('neo-tree').setup {
     indent = {
       with_markers = false,
       with_expanders = true,
-      expander_collapsed = glyph(0xf105, '>'),
-      expander_expanded = glyph(0xf107, 'v'),
+      expander_collapsed = '▸',
+      expander_expanded = '▾',
     },
     icon = {
-      -- Per-name folder icons and per-type file icons, with their colours, both from mini.icons
+      -- Hollow and open folder glyphs coloured per folder name, and per-type file icons, both from mini.icons
       provider = function(icon, node)
         local ok, mini = pcall(function() return _G.MiniIcons end)
         if not (ok and mini) then return end
         if node.type == 'directory' then
-          local glyph_text, hl, is_default = mini.get('directory', vim.fs.basename(node.name))
-          if is_default and node:is_expanded() then glyph_text = glyph(0xf0770, '-') end
-          icon.text, icon.highlight = glyph_text, hl
+          -- Hollow folder when closed, open folder when open; the colour still follows the folder name
+          local _, hl = mini.get('directory', vim.fs.basename(node.name))
+          icon.text = node:is_expanded() and glyph(0xf115, '-') or glyph(0xf114, '+')
+          icon.highlight = hl
         elseif node.type == 'file' then
           icon.text, icon.highlight = mini.get('file', node.name)
         end

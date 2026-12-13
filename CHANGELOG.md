@@ -21,7 +21,7 @@
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
 ### Changed (tree style)
-- Folders get per-name icons and colours (`.git`, `docs`, `test`, ...) and files get per-type icons and colours, both from mini.icons. Chevrons are dim grey, an open generic folder swaps to an open-folder glyph. Columns: name, diagnostics, git status, unsaved dot (no size or time).
+- Folders use a hollow glyph when closed and an open-folder glyph when open, coloured per folder name (`.git`, `docs`, `test`, ...); files get per-type icons and colours from mini.icons. Chevrons are small dim-grey triangles. Columns: name, diagnostics, git status, unsaved dot (no size or time).
 
 ### Changed (file tree back to neo-tree)
 - neo-tree is the file tree again because snacks cannot merge single-child folders: `src/main/java/com/acme/app` shows as one row and opens or closes at once. It is restyled: no guide lines, chevrons for open and closed, mini.icons glyphs, no top bar. snacks.nvim stays only for indent guides.
