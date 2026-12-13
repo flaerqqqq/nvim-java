@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (file tree back to neo-tree)
+- neo-tree is the file tree again because snacks cannot merge single-child folders: `src/main/java/com/acme/app` shows as one row and opens or closes at once. It is restyled: no guide lines, chevrons for open and closed, mini.icons glyphs, no top bar. snacks.nvim stays only for indent guides.
+
 ### Changed (explorer and fold polish)
 - No fold column (the digit strip); folding keys still work. The current-scope indent guide is grey, not orange. Explorer folders have a chevron showing open or closed.
 

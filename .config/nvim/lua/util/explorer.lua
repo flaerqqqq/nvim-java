@@ -1,27 +1,18 @@
--- Thin wrapper over the snacks explorer so other modules do not depend on its internals.
+-- Thin wrapper over the file tree so other modules do not depend on its internals.
 local M = {}
 
----@return snacks.Picker|nil
-local function explorer()
-  local ok, snacks = pcall(require, 'snacks')
-  if not ok then return nil end
-  return snacks.picker.get({ source = 'explorer' })[1]
-end
-
----@return boolean
-function M.is_open() return explorer() ~= nil end
-
----@return string|nil directory of the explorer item under the cursor when the explorer has focus
+---@return string|nil directory of the tree node under the cursor when the tree has focus
 function M.focused_dir()
-  local picker = explorer()
-  if not picker or vim.bo.filetype ~= 'snacks_picker_list' then return nil end
-  local item = picker:current { resolve = true }
-  if not item or not item.file then return nil end
-  return item.dir and item.file or vim.fn.fnamemodify(item.file, ':h')
+  if vim.bo.filetype ~= 'neo-tree' then return nil end
+  local ok, manager = pcall(require, 'neo-tree.sources.manager')
+  local state = ok and manager.get_state_for_window(vim.api.nvim_get_current_win()) or nil
+  local node = state and state.tree and state.tree:get_node()
+  if not node then return nil end
+  return node.type == 'directory' and node.path or vim.fn.fnamemodify(node.path, ':h')
 end
 
---- Open the explorer on a path and place the cursor on it.
+--- Open the tree on a path and place the cursor on it.
 ---@param path string
-function M.reveal(path) require('snacks').explorer.reveal { file = path } end
+function M.reveal(path) require('neo-tree.command').execute { action = 'focus', source = 'filesystem', reveal_file = path, reveal_force_cwd = false } end
 
 return M

@@ -1,6 +1,7 @@
 # 0006. Snacks explorer replaces neo-tree
 
-- Status: Accepted (amends 0002)
+- Status: Superseded: neo-tree came back the same day (see Outcome); snacks.nvim stays for indent guides only
+- Amends: 0002
 - Date: 2026-12-13
 
 ## Context
@@ -14,3 +15,6 @@ Use `folke/snacks.nvim` with only `explorer`, `picker` (the explorer is a picker
 - `src/main/java` chains are no longer collapsed into one line (snacks has no such option). Reopen this if it hurts in daily use.
 - The tree's `N` key (new Java file), follow-file, hidden and ignored files shown, and netrw replacement are kept. Directory reveal goes through `util/explorer.lua`.
 - Indent guides come from `snacks.indent`, scope highlighting on, animation off.
+
+## Outcome
+The snacks explorer cannot merge single-child folders (`com/acme/app` as one row); the user needed it for Java packages. neo-tree returned with `group_empty_dirs` and deep scanning, restyled (no guide lines, chevron expanders, mini.icons glyphs). snacks.nvim remains only for `snacks.indent`. `lua/util/explorer.lua` keeps the tree behind one small module.

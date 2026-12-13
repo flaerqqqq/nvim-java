@@ -26,7 +26,8 @@
 | Syntax | nvim-treesitter (main branch) | `lua/plugins/treesitter.lua` | active |
 | Git | gitsigns | `lua/plugins/gitsigns.lua` | active |
 | UI | gruvbox, which-key, todo-comments, mini.nvim, guess-indent | `lua/plugins/{colorscheme,which-key,todo-comments,mini,guess-indent}.lua` | active |
-| File tree and indent guides | snacks.nvim (explorer, indent) | `lua/plugins/explorer.lua`, `lua/util/explorer.lua` | active |
+| File tree | neo-tree | `lua/plugins/neo-tree.lua`, `lua/util/explorer.lua` | active |
+| Indent guides | snacks.nvim (indent module only) | `lua/plugins/indent.lua` | active |
 | Debugging | nvim-dap, nvim-dap-ui | `lua/plugins/debug.lua` | off (commented out) |
 | Lint | nvim-lint | `lua/plugins/lint.lua` | off (commented out) |
 | Indent guides, autopairs | indent-blankline, nvim-autopairs | `lua/plugins/{indent_line,autopairs}.lua` | off (commented out) |
