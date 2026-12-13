@@ -21,7 +21,7 @@
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
 ### Changed (finder paths)
-- Finder rows show the folder after the file name, dim, keeping only the first folder: `App.java  src/../` instead of the full path.
+- Finder rows show the folder after the file name, dim, keeping only the first folder: `App.java  src/../` instead of the full path. The directory finder shows the first and last folder (`src/../app`) while still matching on the whole path.
 
 ### Changed (finder look)
 - Telescope finders are restyled in `util/finder_style.lua`: no drawn border (the box is a shade of the theme, like the explorer), a lighter prompt bar with a search glyph, a thin `▏` accent bar and soft background on the selected row, file name first with the folder dim after it, matched letters in the accent colour. File, buffer and symbol finders are a compact centered dropdown; text search, references and problems show the preview beside the results. All colours come from the active theme. The hairline-border workaround for Telescope in `util/border.lua` is gone.

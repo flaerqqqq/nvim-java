@@ -21,6 +21,16 @@ function M.path_display(_, path)
   return text, { { { #tail, #text }, 'TelescopeResultsComment' } }
 end
 
+--- A directory path shortened to its first and last folder: `src/main/java/com/acme/app` shows as `src/../app`
+---@param dir string path relative to the project (or `~/...` / absolute)
+---@return string
+function M.short_dir(dir)
+  local lead = dir:sub(1, 1) == '/' and '/' or ''
+  local segments = vim.split(dir, '/', { plain = true, trimempty = true })
+  if #segments <= 2 then return dir end
+  return lead .. segments[1] .. '/../' .. segments[#segments]
+end
+
 --- Telescope defaults for the look: a compact dropdown without a preview
 ---@return table
 function M.defaults()

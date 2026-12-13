@@ -520,6 +520,10 @@ do
   local style = require 'util.finder_style'
   check(style.path_display({}, 'src/main/java/com/acme/App.java') == 'App.java  src/../', 'long folders collapse after the first one')
   check(style.path_display({}, 'src/App.java') == 'App.java  src/', 'a single folder is shown whole')
+  check(
+    style.short_dir 'src/main/java/com/acme/app' == 'src/../app' and style.short_dir 'src/main' == 'src/main',
+    'directory rows keep the first and last folder'
+  )
   check(style.path_display({}, 'App.java') == 'App.java', 'a file in the root has no folder part')
   local theme = require 'util.theme'
   local prompt = vim.api.nvim_get_hl(0, { name = 'TelescopePromptNormal', link = false }).bg
