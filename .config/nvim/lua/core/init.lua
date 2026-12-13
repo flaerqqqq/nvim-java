@@ -4,3 +4,16 @@ require 'core.keymaps'
 require 'core.diagnostics'
 require 'core.autocmds'
 require 'core.pack'
+
+-- Missing required tools are reported once, after startup, without blocking it.
+vim.api.nvim_create_autocmd('VimEnter', {
+  once = true,
+  callback = function()
+    vim.schedule(function()
+      local missing = require('core.health').missing_required()
+      if #missing > 0 then
+        vim.notify(('Missing required tools: %s. Run :checkhealth core and see docs/SETUP.md'):format(table.concat(missing, ', ')), vim.log.levels.WARN)
+      end
+    end)
+  end,
+})

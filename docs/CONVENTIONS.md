@@ -97,6 +97,7 @@ A change that needs a new external tool must update section 3 and the README in 
 | `<leader>j` | Java | `jr` resolve import, `jo` organize imports, `jb` build workspace, `jh` server health, Spring Boot and Maven actions |
 | `<leader>c` | code | actions, rename, format, refactors not owned by LSP defaults |
 | `<leader>b` | buffers | previous, delete, delete others |
+| `<leader>w` | windows | `w-` split below, `w\|` split right, `wd` close |
 | `<leader>x` | problems | diagnostics list, quickfix and location lists |
 | `<leader>g` | git hunks (gitsigns) | stage, reset, preview, blame line, diff; `]g` and `[g` jump between hunks |
 | `<leader>s` | search and replace | project-wide replace |

@@ -102,6 +102,8 @@ for _, rel in ipairs {
   'CLAUDE.md',
   'CHANGELOG.md',
   'docs/CONVENTIONS.md',
+  'docs/SETUP.md',
+  'docs/ROADMAP.md',
   'scripts/smoke.sh',
   'scripts/check.sh',
 } do

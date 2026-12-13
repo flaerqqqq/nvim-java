@@ -35,3 +35,40 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 -- vim.keymap.set("n", "<C-S-l>", "<C-w>L", { desc = "Move window to the right" })
 -- vim.keymap.set("n", "<C-S-j>", "<C-w>J", { desc = "Move window to the lower" })
 -- vim.keymap.set("n", "<C-S-k>", "<C-w>K", { desc = "Move window to the upper" })
+
+-- [[ Buffers ]]
+vim.keymap.set('n', '<S-h>', '<cmd>bprevious<CR>', { desc = 'Previous buffer' })
+vim.keymap.set('n', '<S-l>', '<cmd>bnext<CR>', { desc = 'Next buffer' })
+vim.keymap.set('n', '<leader>bb', '<cmd>buffer #<CR>', { desc = '[B]uffer: switch to the other buffer' })
+vim.keymap.set('n', '<leader>bd', '<cmd>bdelete<CR>', { desc = '[B]uffer: [D]elete' })
+vim.keymap.set('n', '<leader>bo', function()
+  local current = vim.api.nvim_get_current_buf()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if buf ~= current and vim.bo[buf].buflisted and not vim.bo[buf].modified then vim.api.nvim_buf_delete(buf, {}) end
+  end
+end, { desc = '[B]uffer: delete [O]thers (keeps unsaved)' })
+
+-- [[ Windows ]]
+vim.keymap.set('n', '<leader>w-', '<cmd>split<CR>', { desc = '[W]indow: split below' })
+vim.keymap.set('n', '<leader>w|', '<cmd>vsplit<CR>', { desc = '[W]indow: split right' })
+vim.keymap.set('n', '<leader>wd', '<cmd>close<CR>', { desc = '[W]indow: [D]elete (close)' })
+vim.keymap.set('n', '<C-Up>', '<cmd>resize +2<CR>', { desc = 'Increase window height' })
+vim.keymap.set('n', '<C-Down>', '<cmd>resize -2<CR>', { desc = 'Decrease window height' })
+vim.keymap.set('n', '<C-Left>', '<cmd>vertical resize -2<CR>', { desc = 'Decrease window width' })
+vim.keymap.set('n', '<C-Right>', '<cmd>vertical resize +2<CR>', { desc = 'Increase window width' })
+
+-- [[ Editing ]]
+vim.keymap.set({ 'n', 'i' }, '<C-s>', '<cmd>silent! update<CR><Esc>', { desc = 'Save file' })
+vim.keymap.set('n', '<M-j>', '<cmd>move .+1<CR>==', { desc = 'Move line down' })
+vim.keymap.set('n', '<M-k>', '<cmd>move .-2<CR>==', { desc = 'Move line up' })
+vim.keymap.set('i', '<M-j>', '<Esc><cmd>move .+1<CR>==gi', { desc = 'Move line down' })
+vim.keymap.set('i', '<M-k>', '<Esc><cmd>move .-2<CR>==gi', { desc = 'Move line up' })
+vim.keymap.set('x', '<M-j>', ":move '>+1<CR>gv=gv", { desc = 'Move selection down', silent = true })
+vim.keymap.set('x', '<M-k>', ":move '<-2<CR>gv=gv", { desc = 'Move selection up', silent = true })
+-- Keep the selection after indenting
+vim.keymap.set('x', '<', '<gv', { desc = 'Indent left, keep selection' })
+vim.keymap.set('x', '>', '>gv', { desc = 'Indent right, keep selection' })
+-- Window navigation also works while a selection is active
+for _, key in ipairs { 'h', 'j', 'k', 'l' } do
+  vim.keymap.set('x', '<C-' .. key .. '>', '<C-w>' .. key, { desc = 'Go to window (' .. key .. ')' })
+end

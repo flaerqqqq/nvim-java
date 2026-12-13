@@ -20,6 +20,11 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (foundation)
+- Base options: four-space indent, no swap files, whitespace-insensitive diffs.
+- Keys: `<S-h>`/`<S-l>` buffers, `<leader>b*` buffers, `<leader>w*` windows, `<C-arrows>` resize, `<C-s>` save, `<M-j>`/`<M-k>` move lines, visual-mode window keys.
+- `docs/SETUP.md` and `lua/core/health.lua` (`:checkhealth core`, one-time startup warning for missing required tools).
+
 ### Changed
 - Migrated to the modular layout from ADR 0001: thin `init.lua`, `lua/core/`, `lua/plugins/` (explicit load order in `lua/plugins/init.lua`), `lua/lang/`, `lua/util/`. Behavior unchanged: keymaps, plugins, autocommands and options are identical before and after. `lua/custom/` and `lua/kickstart/` removed; optional modules moved to `lua/plugins/`, off by default; `kickstart/health.lua` deleted.
 - `tests/static.lua` scans all of `lua/` and ignores plugin modules that are not required; `tests/runtime.lua` checks `core`, `plugins`, `util` are loaded.
