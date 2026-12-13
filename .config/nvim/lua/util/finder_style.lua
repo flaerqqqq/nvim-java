@@ -4,6 +4,23 @@ local M = {}
 
 local nerd = vim.g.have_nerd_font
 
+--- File name first, then the folder, dim and shortened: everything after the first folder becomes `/../`
+--- (`src/main/java/com/acme/App.java` shows as `App.java  src/../`)
+---@param path string
+---@return string text
+---@return table highlights
+function M.path_display(_, path)
+  path = vim.fn.fnamemodify(path, ':.')
+  local tail = vim.fs.basename(path)
+  local dir = vim.fs.dirname(path)
+  if dir == '.' or dir == '' then return tail, {} end
+  local segments = vim.split(dir, '/', { plain = true, trimempty = true })
+  local lead = dir:sub(1, 1) == '/' and '/' or ''
+  local shown = lead .. segments[1] .. (#segments > 1 and '/../' or '/')
+  local text = tail .. '  ' .. shown
+  return text, { { { #tail, #text }, 'TelescopeResultsComment' } }
+end
+
 --- Telescope defaults for the look: a compact dropdown without a preview
 ---@return table
 function M.defaults()
@@ -24,7 +41,7 @@ function M.defaults()
       width = function(_, columns) return math.min(columns - 4, 76) end,
       height = 16,
     },
-    path_display = { 'filename_first' },
+    path_display = M.path_display,
     dynamic_preview_title = true,
   }
 end

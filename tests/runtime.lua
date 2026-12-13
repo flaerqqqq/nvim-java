@@ -517,6 +517,10 @@ do
   check(cfg.layout_strategy == 'center' and cfg.selection_caret == '▏', 'finders are a compact dropdown with a caret bar')
   check(cfg.border and cfg.borderchars[1] == ' ', 'finder borders are blank, not drawn')
   check(require('telescope.config').pickers.live_grep.layout_strategy == 'horizontal', 'text search shows a preview beside the results')
+  local style = require 'util.finder_style'
+  check(style.path_display({}, 'src/main/java/com/acme/App.java') == 'App.java  src/../', 'long folders collapse after the first one')
+  check(style.path_display({}, 'src/App.java') == 'App.java  src/', 'a single folder is shown whole')
+  check(style.path_display({}, 'App.java') == 'App.java', 'a file in the root has no folder part')
   local theme = require 'util.theme'
   local prompt = vim.api.nvim_get_hl(0, { name = 'TelescopePromptNormal', link = false }).bg
   local results = vim.api.nvim_get_hl(0, { name = 'TelescopeResultsNormal', link = false }).bg
