@@ -21,7 +21,7 @@
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
 ### Fixed (indent guides)
-- Normal indent guides were still the default thick `│`; only the current-scope guide was a hairline, so lines looked thick and thin by turns. The character is now set where snacks reads it (`indent.indent.char`). Colours follow the old config: guides use `LineNr`, the scope guide `Whitespace`.
+- Normal indent guides were still the default thick `│`; only the current-scope guide was a hairline, so lines looked thick and thin by turns. The character is now set where snacks reads it (`indent.indent.char`). Ordinary guides use the dim `Whitespace` colour and the current block the brighter `LineNr`, so the current block never looks like a gap.
 
 ### Changed (left gutter)
 - The gutter has the editor's background (gruvbox's lighter one is removed), is one cell wide, and carries git change marks only: diagnostics no longer put signs there (underlines and end-of-line text remain).

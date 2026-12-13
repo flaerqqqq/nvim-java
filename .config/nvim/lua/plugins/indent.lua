@@ -8,7 +8,9 @@ require('snacks').setup {
   indent = {
     enabled = true,
     animate = { enabled = false },
-    indent = { char = '▏', hl = 'LineNr' },
-    scope = { enabled = true, char = '▏', hl = 'Whitespace' },
+    -- Ordinary guides are the dimmer colour and the current block the brighter one; the other way round makes the
+    -- current block look like a gap in the line
+    indent = { char = '▏', hl = 'Whitespace' },
+    scope = { enabled = true, char = '▏', hl = 'LineNr' },
   },
 }
