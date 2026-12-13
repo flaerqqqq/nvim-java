@@ -65,12 +65,8 @@ end
 
 ---@return string directory of the tree node under the cursor if the tree is focused, otherwise of the current file
 function M.context_dir()
-  if vim.bo.filetype == 'neo-tree' then
-    local ok, manager = pcall(require, 'neo-tree.sources.manager')
-    local state = ok and manager.get_state_for_window(vim.api.nvim_get_current_win()) or nil
-    local node = state and state.tree and state.tree:get_node()
-    if node then return node.type == 'directory' and node.path or vim.fn.fnamemodify(node.path, ':h') end
-  end
+  local focused = require('util.explorer').focused_dir()
+  if focused then return focused end
   local dir = vim.fn.expand '%:p:h'
   return dir ~= '' and dir or vim.uv.cwd()
 end
@@ -157,7 +153,7 @@ end
 function M.find_directory()
   M.pick_directory {
     title = 'Directories',
-    on_select = function(dir) require('neo-tree.command').execute { action = 'focus', source = 'filesystem', reveal_file = dir, reveal_force_cwd = false } end,
+    on_select = function(dir) require('util.explorer').reveal(dir) end,
   }
 end
 

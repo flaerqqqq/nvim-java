@@ -3,7 +3,7 @@ local picker = require 'util.picker'
 local java_new = require 'lang.java_new'
 
 ---@param path string
-local function reveal(path) require('neo-tree.command').execute { action = 'focus', source = 'filesystem', reveal_file = path, reveal_force_cwd = false } end
+local function reveal(path) require('util.explorer').reveal(path) end
 
 vim.keymap.set(
   'n',

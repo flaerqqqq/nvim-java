@@ -20,6 +20,11 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (explorer and lines)
+- The file tree is now the snacks.nvim explorer (ADR 0006); neo-tree and nui.nvim are removed. `<leader>e` toggles it, `N` creates a Java file, hidden and ignored files are shown, and it opens when Neovim starts on a directory. `src/main/java` chains are no longer collapsed.
+- Indent guides with scope highlighting through snacks.indent.
+- Vertical window separators use a one-eighth block so they are a hairline instead of a double-width line.
+
 ### Changed (colorscheme)
 - tokyonight replaced by kanagawa (`kanagawa-wave`; `kanagawa-dragon` and `kanagawa-lotus` are one word away in `plugins/colorscheme.lua`).
 

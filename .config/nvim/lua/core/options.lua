@@ -55,6 +55,9 @@ vim.o.splitbelow = true
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
+-- Window separators: a one-eighth block draws a hairline instead of the box-drawing line, which is about twice as thick in most fonts
+vim.opt.fillchars:append { vert = '▏' }
+
 -- Preview substitutions live, as you type!
 vim.o.inccommand = 'split'
 

@@ -1,7 +1,7 @@
 -- Explicit load order: some modules depend on earlier ones (completion needs LuaSnip, lsp needs mason).
 -- Directory scanning is unordered, so every module is listed here.
 require 'plugins.guess-indent'
-require 'plugins.neo-tree'
+require 'plugins.explorer'
 require 'plugins.gitsigns'
 require 'plugins.which-key'
 require 'plugins.colorscheme'
