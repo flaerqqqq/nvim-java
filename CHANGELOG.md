@@ -20,6 +20,10 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (sessions and undo history)
+- persistence.nvim: a session is saved per directory on exit; `<leader>qs` restores it, `<leader>ql` restores the last one. Never restores automatically.
+- `<leader>u` opens Neovim's built-in undo tree (no plugin).
+
 ### Added (folding)
 - `core/folding.lua`: folds start open with a one-column fold gutter; treesitter folds by default, LSP folds when the server provides them. Java imports and comments are folded on open (verified against a live jdtls).
 

@@ -268,6 +268,18 @@ end
 -- Folding (docs/ROADMAP.md feature 12)
 check(vim.o.foldlevel == 99 and vim.o.foldcolumn == '1' and vim.o.foldenable, 'folds must start open with a gutter')
 
+-- Sessions and undo history (docs/ROADMAP.md features 13 and 14)
+for _, key in ipairs { '<Space>qs', '<Space>ql', '<Space>u' } do
+  check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
+end
+vim.api.nvim_feedkeys(vim.keycode '<Space>u', 'x', false)
+local undo_open = false
+for _, win in ipairs(vim.api.nvim_list_wins()) do
+  if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == 'nvim-undotree' then undo_open = true end
+end
+check(undo_open, '<leader>u must open the built-in undo tree')
+vim.cmd 'only'
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
