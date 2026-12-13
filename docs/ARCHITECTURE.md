@@ -5,7 +5,7 @@
 1. `init.lua` enables `vim.loader`, sets the leaders, then `require 'core'` and `require 'plugins'`.
 2. `lua/core/` (loaded by `core/init.lua` in fixed order): `options`, `keymaps`, `diagnostics`, `autocmds`, and `pack`. `core/health.lua` backs `:checkhealth core` and the startup warning (the `PackChanged` build hooks, which must exist before any plugin is installed).
 3. `lua/plugins/init.lua` requires one module per feature in an explicit order (guess-indent, gitsigns, which-key, colorscheme, todo-comments, mini, telescope, lsp, conform, completion, treesitter). Each module calls `vim.pack.add` and configures the plugin right after. Optional modules (debug, indent_line, lint, autopairs, neo-tree) are in the same directory with their `require` line commented out.
-4. `lua/lang/` is for language-specific modules (Java next). `lua/util/` holds shared helpers (`gh`).
+4. `lua/lang/` holds language modules: `java*.lua` (jdtls, JDK selection, templates flow) and `tools.lua` (on-demand tools for every other language). `lua/util/` holds shared helpers (`gh`).
 
 ## Plugin management
 

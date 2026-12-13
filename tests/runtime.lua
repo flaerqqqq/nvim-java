@@ -209,6 +209,42 @@ do
 end
 check(vim.fn.maparg('<Space>nj', 'n') ~= '' and vim.fn.maparg('<Space>nd', 'n') ~= '' and vim.fn.maparg('<Space>nf', 'n') ~= '', 'New keys must be mapped')
 
+-- Language tooling on demand (docs/ROADMAP.md feature 9)
+local tools = require 'lang.tools'
+local lua_key, lua_spec = tools.spec_for 'lua'
+check(lua_key == 'lua' and lua_spec and vim.tbl_contains(lua_spec.packages, 'stylua'), 'lua spec')
+for _, ft in ipairs {
+  'sh',
+  'dockerfile',
+  'yaml',
+  'json',
+  'toml',
+  'markdown',
+  'sql',
+  'xml',
+  'go',
+  'rust',
+  'python',
+  'javascript',
+  'typescript',
+  'kotlin',
+  'html',
+  'css',
+  'csv',
+} do
+  check(tools.spec_for(ft) ~= nil, 'no language spec for filetype ' .. ft)
+end
+check(tools.spec_for 'java' == nil, 'Java is handled by lang/java.lua, not on-demand tools')
+check(tools.formatters().lua[1] == 'stylua' and tools.formatters().java == nil, 'formatters map')
+check(not tools.prompt 'never prompts when headless', 'headless sessions must not prompt')
+check(vim.g.autoformat == true and vim.fn.maparg('<Space>tf', 'n') ~= '', 'format on save is on by default with a toggle')
+for _, spec in pairs(tools.languages) do
+  for _, name in ipairs(spec.packages or {}) do
+    local ok = pcall(require('mason-registry').get_package, name)
+    check(ok, 'Mason has no package ' .. name)
+  end
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

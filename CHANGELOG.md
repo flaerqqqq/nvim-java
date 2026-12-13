@@ -20,6 +20,13 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (other languages)
+- `lang/tools.lua`: language tools install on demand. Opening a file of a configured type asks once, installs the Mason packages, enables the servers, and attaches to the open buffer. Covers Lua, shell, Docker, YAML, JSON, TOML, Markdown, SQL, XML, Go, Rust, Python, JavaScript/TypeScript, HTML, CSS, Kotlin; CSV gets syntax only. Headless sessions never prompt.
+- Format on save is on for every language except Java; `<leader>tf` toggles it; Java formats with `<leader>cf`. Formatters come from the same table.
+
+### Removed
+- mason-tool-installer (nothing installs at startup except Java's server).
+
 ### Added (Java class search)
 - `<leader>fj` (Java buffers) finds classes, interfaces, and enums across the project, dependencies, and the JDK through jdtls workspace symbols; no separate index and no `unzip` dependency.
 

@@ -44,4 +44,4 @@ Inside Neovim: `:checkhealth core`. From the repo: `./scripts/check.sh` (formatt
 
 ## 5. Adding a language
 
-Language support is installed on demand (feature 9 in `docs/ROADMAP.md`). Until that lands, add servers through `:Mason`.
+Languages are listed in `lua/lang/tools.lua`. To add one, add an entry with its filetypes, the nvim-lspconfig server names (`lsp`), the Mason package names (`packages`), and optional conform formatters. The first time you open a file of that type the editor asks once, installs the packages, and enables the servers. Tools that need a system toolchain (Rust, Go, Node, Kotlin) are not installed by the editor; `:checkhealth core` says what is missing.

@@ -114,8 +114,6 @@ local servers = {
   -- But for many setups, the LSP (`rust_analyzer`) will work just fine
   -- rust_analyzer = {},
 
-  stylua = {}, -- Used to format Lua code
-
   -- Special Lua Config, as recommended by neovim help docs
   lua_ls = {
     on_init = function(client)
@@ -153,7 +151,6 @@ vim.pack.add {
   gh 'neovim/nvim-lspconfig',
   gh 'mason-org/mason.nvim',
   gh 'mason-org/mason-lspconfig.nvim',
-  gh 'WhoIsSethDaniel/mason-tool-installer.nvim',
 }
 
 -- Automatically install LSPs and related tools to stdpath for Neovim
@@ -164,19 +161,8 @@ require('mason-lspconfig').setup {
   automatic_enable = false, -- Change this to true if you want to automatically enable servers that are installed manually (e.g. via :Mason / :MasonInstall)
 }
 
--- Ensure the servers and tools above are installed
---
--- To check the current status of installed tools and/or manually install
--- other tools, you can run
---    :Mason
---
--- You can press `g?` for help in this menu.
-local ensure_installed = vim.tbl_keys(servers or {})
-vim.list_extend(ensure_installed, {})
-
-require('mason-tool-installer').setup { ensure_installed = ensure_installed }
-
+-- Server settings only. Servers are installed and enabled on demand by lang/tools.lua
+-- (first time a file of that type is opened, after a prompt). Manual installs: :Mason
 for name, server in pairs(servers) do
   vim.lsp.config(name, server)
-  vim.lsp.enable(name)
 end
