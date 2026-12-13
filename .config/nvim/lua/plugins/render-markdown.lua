@@ -1,6 +1,6 @@
 -- Markdown rendered inside the buffer (headings, code blocks, lists, checkboxes, tables, quotes, callouts):
 -- https://github.com/MeanderingProgrammer/render-markdown.nvim
--- Rendered in normal mode; the line under the cursor and insert mode show the raw text. `<leader>tm` turns it off.
+-- Rendered in normal mode, including the cursor line; insert mode shows the raw text. `<leader>tm` turns it off.
 local gh = require('util').gh
 
 vim.pack.add { gh 'MeanderingProgrammer/render-markdown.nvim' }
@@ -14,6 +14,9 @@ require('render-markdown').setup {
   -- A wide table is folded into the window by wrapping its cells instead of running off the edge
   pipe_table = { preset = 'round', wrap = true },
   sign = { enabled = false },
+  -- The cursor line stays rendered; only insert mode (and the toggle) shows raw text
+  anti_conceal = { enabled = false },
+  win_options = { concealcursor = { rendered = 'nc' } },
 }
 
 --- Quiet backgrounds: a faint tint of the text colour over the editor background, so they follow any colorscheme

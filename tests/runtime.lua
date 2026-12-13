@@ -485,6 +485,7 @@ do
   local theme = require 'util.theme'
   check(pcall(require, 'render-markdown'), 'render-markdown.nvim loads')
   check(vim.fn.maparg('<Space>tm', 'n') ~= '', '<leader>tm toggles markdown rendering')
+  check(require('render-markdown.state').config.anti_conceal.enabled == false, 'the cursor line stays rendered')
   local tint = vim.api.nvim_get_hl(0, { name = 'RenderMarkdownH1Bg', link = false }).bg
   check(tint and tint ~= theme.bg 'Normal', 'markdown heading background is a tint of the theme, not a fixed colour')
 end
