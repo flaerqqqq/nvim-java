@@ -352,6 +352,14 @@ do
   vim.cmd 'enew'
 end
 
+-- UI and Lombok (user request after the roadmap)
+check(vim.g.colors_name == 'gruvbox' and vim.o.background == 'dark', 'colorscheme must be gruvbox dark')
+check(vim.g.have_nerd_font == true, 'icons are on unless lua/local.lua turns them off')
+do
+  local lombok = require 'lang.java_lombok'
+  check(lombok.path():match 'lombok%-%d+%.%d+%.%d+%.jar$' ~= nil, 'lombok jar path carries its version')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

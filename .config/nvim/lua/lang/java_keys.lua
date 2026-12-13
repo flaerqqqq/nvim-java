@@ -34,6 +34,7 @@ function M.health(bufnr)
       ('- jdtls: %s'):format(server.version),
       ('- Project root: %s'):format(root),
       ('- Project targets Java: %s'):format(target and tostring(target) or 'not detected'),
+      ('- Lombok: %s'):format(require('lang.java_lombok').jar() and ('agent loaded (' .. require('lang.java_lombok').version .. ')') or 'not installed'),
       ('- Server JDK: %s'):format((client.config.cmd[2] or ''):gsub('^%-%-java%-executable=', ''):gsub('/bin/java$', '')),
       ('- Workspace data: %s'):format(client.config.cmd[#client.config.cmd]),
       '- Runtimes:',

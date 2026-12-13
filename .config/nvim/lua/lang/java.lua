@@ -2,6 +2,7 @@
 local gh = require('util').gh
 local env = require 'lang.java_env'
 local server = require 'lang.java_server'
+local lombok = require 'lang.java_lombok'
 
 vim.pack.add { gh 'mfussenegger/nvim-jdtls' }
 
@@ -48,9 +49,19 @@ start = function(bufnr)
   local ok, blink = pcall(require, 'blink.cmp')
   local capabilities = ok and blink.get_lsp_capabilities() or vim.lsp.protocol.make_client_capabilities()
 
+  -- Lombok must be loaded as an agent when the server starts; without it generated members look like errors
+  local cmd = { jdtls_exe, '--java-executable=' .. server_home .. '/bin/java' }
+  local lombok_jar = lombok.jar()
+  if lombok_jar then
+    table.insert(cmd, '--jvm-arg=-javaagent:' .. lombok_jar)
+  else
+    lombok.ensure()
+  end
+  vim.list_extend(cmd, { '-data', workspace })
+
   require('jdtls').start_or_attach {
     name = 'jdtls',
-    cmd = { jdtls_exe, '--java-executable=' .. server_home .. '/bin/java', '-data', workspace },
+    cmd = cmd,
     root_dir = root,
     capabilities = capabilities,
     on_attach = on_attach,

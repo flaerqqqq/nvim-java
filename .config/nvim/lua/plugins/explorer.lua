@@ -9,11 +9,13 @@ require('snacks').setup {
   picker = {
     enabled = true,
     ui_select = false,
+    -- Tree guides are blank so the explorer shows no indent lines; folders keep their icons
+    icons = { tree = { vertical = '  ', middle = '  ', last = '  ' } },
     sources = {
       explorer = {
         hidden = true,
         ignored = true,
-        layout = { layout = { width = 40 } },
+        layout = { preset = 'sidebar', preview = false, hidden = { 'input' }, layout = { width = 40 } },
         win = {
           list = {
             keys = {

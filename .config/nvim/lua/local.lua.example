@@ -6,4 +6,6 @@ return {
   },
   -- Force the JDK that runs the Java language server (must be 21 or newer).
   -- server_jdk = '/usr/lib/jvm/java-21-openjdk',
+  -- Turn icons off when the terminal font is not a Nerd Font.
+  -- nerd_font = false,
 }

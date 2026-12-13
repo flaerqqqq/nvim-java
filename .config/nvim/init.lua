@@ -4,7 +4,9 @@ vim.loader.enable()
 -- Must be set before plugins are loaded, otherwise the wrong leader is used.
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
-vim.g.have_nerd_font = false
+-- Icons need a Nerd Font in the terminal (docs/SETUP.md); set `nerd_font = false` in lua/local.lua to turn them off
+local has_local, machine = pcall(require, 'local')
+vim.g.have_nerd_font = not (has_local and type(machine) == 'table' and machine.nerd_font == false)
 
 require 'core'
 require 'plugins'

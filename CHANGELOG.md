@@ -20,6 +20,12 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (UI pass, Lombok)
+- Colorscheme is gruvbox dark hard (opaque), replacing kanagawa.
+- Icons are on by default (mini.icons); a Nerd Font is now a documented requirement. `nerd_font = false` in `lua/local.lua` turns them off.
+- The explorer has no filter box at the top and no tree guide lines.
+- Lombok works: `lang/java_lombok.lua` downloads a pinned, checksum-verified Lombok jar (1.18.48) on first Java use and jdtls starts with it as a Java agent. `<leader>jh` shows whether it is loaded.
+
 ### Changed (explorer and lines)
 - The file tree is now the snacks.nvim explorer (ADR 0006); neo-tree and nui.nvim are removed. `<leader>e` toggles it, `N` creates a Java file, hidden and ignored files are shown, and it opens when Neovim starts on a directory. `src/main/java` chains are no longer collapsed.
 - Indent guides with scope highlighting through snacks.indent.
