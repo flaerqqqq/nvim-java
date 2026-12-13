@@ -58,11 +58,15 @@ end
 
 -- 5. Plugin declarations and the lock file agree (commented-out declarations are ignored).
 local declared = {}
-local decl_files = { cfg .. '/init.lua', cfg .. '/lua/custom/plugins/init.lua' }
-for _, path in
-  ipairs(vim.fs.find(function(name) return name:match '%.lua$' ~= nil end, { path = cfg .. '/lua/custom/plugins', type = 'file', limit = math.huge }))
-do
-  table.insert(decl_files, path)
+local decl_files = { cfg .. '/init.lua' }
+-- Modules under lua/plugins that plugins/init.lua does not require (commented out) are off: their plugins need no lock entry.
+local enabled = {}
+for mod in strip_comments(read(cfg .. '/lua/plugins/init.lua')):gmatch 'require%s*%(?%s*[\'"]plugins%.([%w%._%-]+)[\'"]' do
+  enabled[mod .. '.lua'] = true
+end
+for _, path in ipairs(vim.fs.find(function(name) return name:match '%.lua$' ~= nil end, { path = cfg .. '/lua', type = 'file', limit = math.huge })) do
+  local in_plugins = path:find('/lua/plugins/', 1, true) ~= nil
+  if not in_plugins or enabled[vim.fs.basename(path)] or vim.fs.basename(path) == 'init.lua' then table.insert(decl_files, path) end
 end
 for _, path in ipairs(decl_files) do
   local code = strip_comments(read(path))

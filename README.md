@@ -13,9 +13,11 @@ Personal Neovim configuration, started from [kickstart.nvim](https://github.com/
 ```
 nvim-java/
 ├── .config/nvim/          # becomes ~/.config/nvim (stow-style)
-│   ├── init.lua           # options, keymaps, autocommands, vim.pack plugins, LSP, formatting
-│   ├── lua/kickstart/     # optional plugin modules shipped by kickstart (neo-tree, debug, lint, ...)
-│   ├── lua/custom/plugins/ # YOUR plugins: every .lua file here is loaded automatically
+│   ├── init.lua           # thin entry: leader, loader, require 'core' and 'plugins'
+│   ├── lua/core/          # options, keymaps, diagnostics, autocommands, vim.pack build hooks
+│   ├── lua/plugins/       # one file per feature; init.lua lists them in load order
+│   ├── lua/lang/          # language-specific modules (Java next)
+│   ├── lua/util/          # small shared helpers
 │   └── nvim-pack-lock.json # pinned plugin revisions (tracked on purpose)
 ├── scripts/check.sh       # all checks: stylua, static tests, startup, runtime tests
 ├── scripts/run.sh         # open this config by hand, with separate data dirs

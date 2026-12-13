@@ -9,7 +9,9 @@ end
 
 check(vim.g.mapleader == ' ', ('mapleader must be <Space>, got %q'):format(vim.g.mapleader))
 check(vim.g.maplocalleader == ' ', ('maplocalleader must be <Space>, got %q'):format(vim.g.maplocalleader))
-check(package.loaded['custom.plugins'] ~= nil, 'custom.plugins loader is not active in init.lua')
+for _, mod in ipairs { 'core', 'plugins', 'util' } do
+  check(package.loaded[mod] ~= nil, ('module %s was not loaded by init.lua'):format(mod))
+end
 
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
