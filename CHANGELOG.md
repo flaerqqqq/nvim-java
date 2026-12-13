@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (window keys)
+- `<leader>ws` split below, `<leader>wv` split right, `<leader>wq` close (replacing `w-`, `w|`, `wd`).
+
 ### Changed (directory finder)
 - After `<leader>fd` picks a directory, the tree reveals it and expands it so its contents are visible (the same applies to the directory picked for `<leader>nj`/`<leader>nd`).
 

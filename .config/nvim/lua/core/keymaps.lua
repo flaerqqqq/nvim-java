@@ -49,9 +49,9 @@ vim.keymap.set('n', '<leader>bo', function()
 end, { desc = '[B]uffer: delete [O]thers (keeps unsaved)' })
 
 -- [[ Windows ]]
-vim.keymap.set('n', '<leader>w-', '<cmd>split<CR>', { desc = '[W]indow: split below' })
-vim.keymap.set('n', '<leader>w|', '<cmd>vsplit<CR>', { desc = '[W]indow: split right' })
-vim.keymap.set('n', '<leader>wd', '<cmd>close<CR>', { desc = '[W]indow: [D]elete (close)' })
+vim.keymap.set('n', '<leader>ws', '<cmd>split<CR>', { desc = '[W]indow: [S]plit below' })
+vim.keymap.set('n', '<leader>wv', '<cmd>vsplit<CR>', { desc = '[W]indow: [V]ertical split (right)' })
+vim.keymap.set('n', '<leader>wq', '<cmd>close<CR>', { desc = '[W]indow: [Q]uit (close)' })
 vim.keymap.set('n', '<C-Up>', '<cmd>resize +2<CR>', { desc = 'Increase window height' })
 vim.keymap.set('n', '<C-Down>', '<cmd>resize -2<CR>', { desc = 'Decrease window height' })
 vim.keymap.set('n', '<C-Left>', '<cmd>vertical resize -2<CR>', { desc = 'Decrease window width' })

@@ -26,7 +26,7 @@ for _, key in ipairs {
   '<Space>bd',
   '<Space>bo',
   '<Space>bb',
-  '<Space>w|',
+  '<Space>wv',
   '<Space><Space>',
   '<Space>/',
   '<Space>,',
@@ -442,6 +442,23 @@ do
   vim.api.nvim_feedkeys(vim.keycode '<Space>tw', 'x', false)
   check(vim.wo.wrap == false, '<leader>tw toggles wrapping off')
   vim.cmd 'enew'
+end
+
+-- Window keys
+do
+  for _, key in ipairs { '<Space>ws', '<Space>wv', '<Space>wq' } do
+    check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
+  end
+  for _, key in ipairs { '<Space>w-', '<Space>w|', '<Space>wd' } do
+    check(vim.fn.maparg(key, 'n') == '', ('old mapping %s must be gone'):format(key))
+  end
+  vim.cmd 'only'
+  vim.api.nvim_feedkeys(vim.keycode '<Space>wv', 'x', false)
+  vim.api.nvim_feedkeys(vim.keycode '<Space>ws', 'x', false)
+  check(#vim.api.nvim_list_wins() == 3, '<leader>wv and <leader>ws each add a window')
+  vim.api.nvim_feedkeys(vim.keycode '<Space>wq', 'x', false)
+  check(#vim.api.nvim_list_wins() == 2, '<leader>wq closes the window')
+  vim.cmd 'only'
 end
 
 -- Every user-visible mapping in normal mode must carry a description for which-key.
