@@ -343,6 +343,15 @@ do
   if ok then check(pcall(registry.get_package, 'vscode-spring-boot-tools'), 'vscode-spring-boot-tools must exist in the Mason registry') end
 end
 
+-- Markdown preview (docs/ROADMAP.md feature 21)
+do
+  vim.cmd 'enew'
+  vim.bo.filetype = 'markdown'
+  check(vim.fn.maparg('<Space>cp', 'n') ~= '', 'missing <leader>cp in markdown buffers')
+  check(vim.fn.exists ':MarkdownPreviewToggle' == 2, 'markdown-preview command must exist')
+  vim.cmd 'enew'
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

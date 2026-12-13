@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (Markdown preview)
+- markdown-preview.nvim: `<leader>cp` toggles a live browser preview in Markdown buffers. The one-time `npm install` runs from the `PackChanged` hook in `core/pack.lua` and needs node and npm.
+
 ### Added (Spring Boot)
 - `lang/spring.lua` with spring-boot.nvim: in a Spring Boot project (detected from the pom or Gradle files) the editor asks once to install the VMware Spring tools through Mason, then jdtls loads their bundles and the Spring language server starts (property completion, bean and endpoint search). `<leader>jS` lists beans, endpoints and annotations. Verified against a live project: both servers attach and five bundles load.
 
