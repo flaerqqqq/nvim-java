@@ -11,24 +11,26 @@ function M.nvim() return vim.g.have_nerd_font and M.chars or 'single' end
 ---@return string value for the 'winborder' option
 function M.winborder() return vim.g.have_nerd_font and table.concat(M.chars, ',') or 'single' end
 
---- Quiet grey lines on the float's own background, and the window separator as a band in the tree's darker shade
+---@type integer|nil the border colour this module set last, to avoid mistaking it for the theme's own
+local applied
+
+--- Quiet lines on the float's own background, and the window separator as a band in the tree's darker shade
 function M.highlights()
-  local normal = vim.api.nvim_get_hl(0, { name = 'Normal', link = false })
-  if normal.bg then
-    local bit = require 'bit'
-    local function darker(shift) return math.floor(bit.band(bit.rshift(normal.bg, shift), 255) * 0.85 + 0.5) end
-    local band = bit.lshift(darker(16), 16) + bit.lshift(darker(8), 8) + darker(0)
+  local theme = require 'util.theme'
+  local bg = theme.bg 'Normal'
+  if bg then
+    local band = theme.shade(bg, 0.85)
     vim.api.nvim_set_hl(0, 'WinSeparator', { fg = band, bg = band })
   end
-  local float = vim.api.nvim_get_hl(0, { name = 'NormalFloat', link = false })
-  -- Telescope keeps the theme's own border colour; every other float gets the quiet grey
+  -- Telescope keeps the theme's own border colour; every other float gets the quiet colour
   local original = vim.api.nvim_get_hl(0, { name = 'FloatBorder', link = false })
-  if original.fg ~= 0x7c6f64 then
+  if original.fg ~= applied then
     for _, name in ipairs { 'TelescopeBorder', 'TelescopePromptBorder', 'TelescopeResultsBorder', 'TelescopePreviewBorder' } do
       vim.api.nvim_set_hl(0, name, original)
     end
   end
-  vim.api.nvim_set_hl(0, 'FloatBorder', { fg = 0x7c6f64, bg = float.bg })
+  applied = theme.fg('Comment', 'NonText', 'LineNr') or original.fg
+  vim.api.nvim_set_hl(0, 'FloatBorder', { fg = applied, bg = theme.bg 'NormalFloat' })
 end
 
 return M

@@ -95,6 +95,16 @@ else
   end
 end
 
+-- 5b. No hard-coded colours: everything comes from the active colorscheme (docs/CONVENTIONS.md, "Colours").
+-- Six-digit hex numbers (0x1d2021) and #rrggbb strings are rejected; glyph code points have fewer digits.
+for _, path in ipairs(lua_files) do
+  local code = strip_comments(read(path))
+  for _, pattern in ipairs { '0x%x%x%x%x%x%x%f[%X]', '[\'"]#%x%x%x%x%x%x[\'"]' } do
+    local hit = code:match(pattern)
+    if hit then fail(('hard-coded colour %s in %s: read it from a highlight group via util/theme.lua'):format(hit, path:sub(#root + 2))) end
+  end
+end
+
 -- 6. Required project files exist.
 for _, rel in ipairs {
   '.config/nvim/init.lua',

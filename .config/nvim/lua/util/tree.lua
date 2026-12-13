@@ -1,57 +1,53 @@
 -- File tree extras for neo-tree: root label, dimmed names, natural sort, path copy, safe delete, highlights.
 local M = {}
 
---- Full-colour integer scaled by a factor, for deriving panel shades from the theme
----@param color integer
----@param factor number
----@return integer
-local function shade(color, factor)
-  local bit = require 'bit'
-  local function channel(shift) return math.min(255, math.floor(bit.band(bit.rshift(color, shift), 255) * factor + 0.5)) end
-  return bit.lshift(channel(16), 16) + bit.lshift(channel(8), 8) + channel(0)
-end
-
---- Highlights are derived from the active theme, so they follow a colorscheme change
+--- Highlights are derived from the active theme's own groups, so they follow a colorscheme change
 function M.highlights()
-  local normal = vim.api.nvim_get_hl(0, { name = 'Normal', link = false })
-  local bg = normal.bg or 0x1d2021
-  local panel = shade(bg, 0.85)
-  local set = function(name, def) vim.api.nvim_set_hl(0, name, def) end
-  set('NeoTreeNormal', { bg = panel })
-  set('NeoTreeNormalNC', { bg = panel })
-  set('NeoTreeEndOfBuffer', { fg = panel, bg = panel })
-  set('NeoTreeCursorLine', { bg = shade(bg, 1.5) })
-  set('NeoTreeWinSeparator', { fg = panel, bg = panel })
-  set('NeoTreeExpander', { fg = 0x7c6f64 })
-  set('NeoTreeDimText', { fg = 0x7c6f64 })
-  set('NeoTreeDotfile', { fg = 0x7c6f64 })
-  set('NeoTreeGitIgnored', { fg = 0x7c6f64 })
+  local theme = require 'util.theme'
+  local bg = theme.bg 'Normal'
+  local text = theme.fg 'Normal'
+  local dim = theme.fg('Comment', 'NonText', 'LineNr') or text
+  local set = theme.set
+
+  local panel = bg and theme.shade(bg, 0.85)
+  if panel then
+    set('NeoTreeNormal', { bg = panel })
+    set('NeoTreeNormalNC', { bg = panel })
+    set('NeoTreeEndOfBuffer', { fg = panel, bg = panel })
+    set('NeoTreeWinSeparator', { fg = panel, bg = panel })
+    set('NeoTreeCursorLine', { bg = theme.shade(bg, 1.5), bold = true })
+  end
+  set('NeoTreeExpander', { fg = dim })
+  set('NeoTreeDimText', { fg = dim })
+  set('NeoTreeDotfile', { fg = dim })
+  set('NeoTreeGitIgnored', { fg = dim })
   -- Explicit colours, so the fade below has something to fade (these groups otherwise just follow Normal)
-  local text = normal.fg or 0xebdbb2
   set('NeoTreeFileName', { fg = text })
   set('NeoTreeFileNameOpened', { fg = text, bold = true })
   set('NeoTreeRootName', { fg = text, bold = true })
-  set('NeoTreeAccent', { fg = 0xfabd2f })
-  set('NeoTreeCurrentFile', { fg = 0x8ec07c })
-  set('NeoTreeFolderMuted', { fg = 0x7a8f94 })
-  set('NeoTreeFolderSrc', { fg = 0x98971a })
-  set('NeoTreeFolderTest', { fg = 0xd79921 })
-  set('NeoTreeCursorLine', { bg = shade(bg, 1.5), bold = true })
+  set('NeoTreeAccent', { fg = theme.fg('CursorLineNr', 'WarningMsg', 'Title') })
+  set('NeoTreeCurrentFile', { fg = theme.fg('GitSignsAdd', 'Added', 'String') })
+  local folder = theme.fg 'Directory'
+  set('NeoTreeFolderMuted', { fg = (folder and bg) and theme.mix(folder, bg, 0.4) or dim })
+  set('NeoTreeFolderSrc', { fg = theme.fg('String', 'Directory') })
+  set('NeoTreeFolderTest', { fg = theme.fg('DiagnosticWarn', 'WarningMsg') })
   -- Git status is a coloured dot: quiet, but the kind is readable
-  set('NeoTreeGitAdded', { fg = 0xb8bb26 })
-  set('NeoTreeGitModified', { fg = 0xfabd2f })
-  set('NeoTreeGitRenamed', { fg = 0x83a598 })
-  set('NeoTreeGitDeleted', { fg = 0xfb4934 })
-  set('NeoTreeGitConflict', { fg = 0xfb4934, bold = true })
-  set('NeoTreeGitUntracked', { fg = 0x928374 })
-  set('NeoTreeModified', { fg = 0xfabd2f })
+  set('NeoTreeGitAdded', { fg = theme.fg('GitSignsAdd', 'Added', 'DiagnosticOk') })
+  set('NeoTreeGitModified', { fg = theme.fg('GitSignsChange', 'Changed', 'DiagnosticWarn') })
+  set('NeoTreeGitRenamed', { fg = theme.fg('DiagnosticInfo', 'Special') })
+  set('NeoTreeGitDeleted', { fg = theme.fg('GitSignsDelete', 'Removed', 'DiagnosticError') })
+  set('NeoTreeGitConflict', { fg = theme.fg('DiagnosticError', 'ErrorMsg'), bold = true })
+  set('NeoTreeGitUntracked', { fg = dim })
+  set('NeoTreeModified', { fg = theme.fg('DiagnosticWarn', 'WarningMsg') })
   -- The filter and prompt popups are a soft bar of the panel's own tone: no visible border, no bright title
-  local bar = shade(bg, 1.3)
-  set('NeoTreeFloatNormal', { bg = bar })
-  set('NeoTreeFloatBorder', { fg = bar, bg = bar })
-  set('NeoTreeFloatTitle', { fg = 0x7c6f64, bg = bar })
-  set('NeoTreeTitleBar', { fg = 0x7c6f64, bg = bar })
-  set('NeoTreeFilterTerm', { fg = 0xebdbb2, bg = bar, bold = true })
+  local bar = bg and theme.shade(bg, 1.3)
+  if bar then
+    set('NeoTreeFloatNormal', { bg = bar })
+    set('NeoTreeFloatBorder', { fg = bar, bg = bar })
+    set('NeoTreeFloatTitle', { fg = dim, bg = bar })
+    set('NeoTreeTitleBar', { fg = dim, bg = bar })
+    set('NeoTreeFilterTerm', { fg = text, bg = bar, bold = true })
+  end
   M.remember_full_colours(panel)
   M.focus_changed()
 end
@@ -91,27 +87,13 @@ function M.remember_full_colours(panel)
   end
 end
 
---- Mix two colours; `amount` is how much of `b` to use
----@param a integer
----@param b integer
----@param amount number
----@return integer
-local function mix(a, b, amount)
-  local bit = require 'bit'
-  local function channel(shift)
-    local x, y = bit.band(bit.rshift(a, shift), 255), bit.band(bit.rshift(b, shift), 255)
-    return math.floor(x + (y - x) * amount + 0.5)
-  end
-  return bit.lshift(channel(16), 16) + bit.lshift(channel(8), 8) + channel(0)
-end
-
 --- The tree's text is a little dimmer while the cursor is in an editor window
 function M.focus_changed()
   if not panel_bg then return end
   local focused = vim.bo.filetype == 'neo-tree'
   for name, def in pairs(full) do
     local fg = def.fg
-    if fg and not focused then fg = mix(fg, panel_bg, 0.3) end
+    if fg and not focused then fg = require('util.theme').mix(fg, panel_bg, 0.3) end
     local copy = vim.deepcopy(def)
     copy.fg = fg
     vim.api.nvim_set_hl(0, name, copy)

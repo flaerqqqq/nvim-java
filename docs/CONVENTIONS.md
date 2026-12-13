@@ -105,7 +105,7 @@ A change that needs a new external tool must update section 3 and the README in 
 | `<leader>q` | sessions | `qs` restore for this directory, `ql` restore last |
 | `<leader>u` | undo history | browse undo tree |
 | `<leader>r` | HTTP client | send request, environments |
-| `<leader>t` | toggles | `th` inlay hints, `tb` blame line, `tw` wrap |
+| `<leader>t` | toggles | `th` inlay hints, `tb` blame line, `tw` wrap, `tW` word diff, `tm` markdown rendering |
 | `<leader>d` | debug (reserved, deferred) | breakpoints, run, continue, step, stop |
 | `<leader>a` | AI (reserved, deferred) | not used until an assistant integration is added |
 
@@ -239,3 +239,7 @@ Every feature or refactor goes through the `/feature` skill (`.claude/skills/fea
 Decision records live in `docs/decisions/` (template there). A plugin chosen or rejected for a stated reason, or a structural choice, gets a record. Records are immutable; a new record supersedes an old one.
 
 Tooling for this lives in `.claude/`: skills (`feature`, `add-plugin`, `review-nvim`, `update-plugins`, `adr`), the `plugin-researcher` agent, and `settings.json` (permission allowlist and denylist, formatting hook, and a hook that blocks commits on `main`). The deny rules in `settings.json` enforce the lock file and `~/.config/nvim` rules mechanically; do not weaken them without a recorded reason.
+
+## Colours
+
+Nothing in this config hard-codes a colour. A colorscheme change must restyle everything. Read colours from the active theme's highlight groups (`Comment`, `Directory`, `DiagnosticWarn`, `GitSignsAdd`, ...) through `lua/util/theme.lua`, derive shades with `theme.shade` and `theme.mix`, and re-apply them from a `ColorScheme` autocmd. Prefer linking to an existing group over setting a colour. `tests/static.lua` fails on six-digit hex colours in Lua code.

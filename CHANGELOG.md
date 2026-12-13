@@ -20,6 +20,10 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (markdown rendering)
+- `render-markdown.nvim`: headings, code blocks, bullets, checkboxes, quotes, callouts and tables are drawn in the buffer for Markdown files. The cursor line and insert mode show raw text; `<leader>tm` toggles it. Wide tables wrap their cells to fit the window. Backgrounds are a faint tint of the active theme.
+- `util/theme.lua`: colours are read from the active colorscheme (`theme.fg`, `theme.bg`, `theme.shade`, `theme.mix`). Hard-coded colours were removed from the tree and border modules, and `tests/static.lua` now fails on six-digit hex colours (CONVENTIONS, "Colours").
+
 ### Changed (split lines)
 - Window separators are a one-cell band in the tree's darker shade with no line characters (the one-eighth bar sat off-centre and looked attached to the explorer). Junctions where splits meet are blank too.
 

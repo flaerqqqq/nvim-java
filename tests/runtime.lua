@@ -394,7 +394,7 @@ end
 do
   check(vim.o.winborder:find('▏', 1, true) ~= nil, 'winborder must be the hairline set')
   check(require('telescope.config').values.borderchars[4] ~= '▏', "finders keep telescope's own borders")
-  check(vim.api.nvim_get_hl(0, { name = 'FloatBorder' }).fg == 0x7c6f64, 'float borders are a quiet grey')
+  check(vim.api.nvim_get_hl(0, { name = 'FloatBorder' }).fg == require('util.theme').fg 'Comment', "float borders take the theme's comment colour")
   local buf = vim.api.nvim_create_buf(false, true)
   local win = vim.api.nvim_open_win(buf, false, { relative = 'editor', row = 1, col = 1, width = 10, height = 2 })
   check(vim.api.nvim_win_get_config(win).border ~= nil and #vim.api.nvim_win_get_config(win).border == 8, 'a plain float picks up winborder')
@@ -411,11 +411,12 @@ do
   check(tree.folder_highlight 'test' == 'NeoTreeFolderTest', 'test folders have their own colour')
   check(tree.folder_highlight 'docs' == 'NeoTreeFolderMuted', 'other folders share one muted colour')
   local function fg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).fg end
-  vim.api.nvim_set_hl(0, 'NeoTreeDirectoryName', { fg = 0xb8bb26 })
+  local full_strength = require('util.theme').fg 'Directory'
+  vim.api.nvim_set_hl(0, 'NeoTreeDirectoryName', { fg = full_strength })
   tree.highlights()
   vim.cmd 'enew'
   tree.focus_changed()
-  check(fg 'NeoTreeDirectoryName' ~= 0xb8bb26, 'tree names dim while the editor has focus')
+  check(fg 'NeoTreeDirectoryName' ~= full_strength, 'tree names dim while the editor has focus')
   local normal_fg = vim.api.nvim_get_hl(0, { name = 'Normal' }).fg
   check(fg 'NeoTreeFileName' ~= normal_fg, 'file names fade too, not only folders')
   vim.cmd 'bwipeout!'
@@ -468,6 +469,15 @@ do
   local sep = vim.api.nvim_get_hl(0, { name = 'WinSeparator', link = false })
   local normal = vim.api.nvim_get_hl(0, { name = 'Normal', link = false }).bg
   check(sep.bg and sep.bg ~= normal and sep.fg == sep.bg, 'the separator band is its own shade')
+end
+
+-- Markdown rendering follows the theme and toggles
+do
+  local theme = require 'util.theme'
+  check(pcall(require, 'render-markdown'), 'render-markdown.nvim loads')
+  check(vim.fn.maparg('<Space>tm', 'n') ~= '', '<leader>tm toggles markdown rendering')
+  local tint = vim.api.nvim_get_hl(0, { name = 'RenderMarkdownH1Bg', link = false }).bg
+  check(tint and tint ~= theme.bg 'Normal', 'markdown heading background is a tint of the theme, not a fixed colour')
 end
 
 -- Every user-visible mapping in normal mode must carry a description for which-key.
