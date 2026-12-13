@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (git hunks)
+- Hunk actions moved from `<leader>h*` to `<leader>g*` (stage, reset, preview, blame, diff, quickfix); `]g`/`[g` jump between hunks; `]c`/`[c` keep their built-in diff-mode meaning.
+
 ### Added (problems)
 - `<leader>xx` project diagnostics to quickfix, `<leader>xb` buffer diagnostics to the location list, `<leader>xq`/`<leader>xl` toggle the lists, `<leader>xt` TODO/FIXME picker, `]t`/`[t` jump between TODO comments. `<leader>q` (kickstart's loclist key) is freed for sessions.
 

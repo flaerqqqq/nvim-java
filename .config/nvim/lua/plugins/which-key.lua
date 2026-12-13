@@ -17,7 +17,7 @@ require('which-key').setup {
     { '<leader>s', group = '[S]earch and replace', mode = { 'n', 'x' } },
     { '<leader>b', group = '[B]uffer' },
     { '<leader>w', group = '[W]indow' },
-    { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
+    { '<leader>g', group = '[G]it hunks', mode = { 'n', 'v' } },
     { 'gr', group = 'LSP Actions', mode = { 'n' } },
   },
 }
