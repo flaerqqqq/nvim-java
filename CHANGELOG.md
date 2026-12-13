@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Fixed (finder width fallback)
+- Rows built before the finder window exists (the directory finder) were measured against a fixed 60 columns; they now use the real dropdown width.
+
 ### Changed (current location row)
 - The first row of the directory finder no longer starts with a `. ` marker; it shows the real location (`~/dev/projects/app` for the project folder itself, a relative path inside it).
 

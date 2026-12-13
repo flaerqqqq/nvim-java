@@ -12,7 +12,8 @@ function M.results_width()
     local picker = require('telescope.actions.state').get_current_picker(bufs[1])
     return vim.api.nvim_win_get_width(picker.results_win)
   end)
-  return ok and width or 60
+  -- Before the picker's windows exist (the directory finder builds its rows first), use the default dropdown width
+  return ok and width or math.min(vim.o.columns - 4, 76) - 2
 end
 
 --- A directory path cut down only as far as the space needs: whole if it fits, else the first and last folder
