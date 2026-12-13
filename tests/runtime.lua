@@ -124,6 +124,18 @@ runtimes = jenv.runtimes(fake, 11, 21)
 defaults = vim.tbl_filter(function(r) return r.default end, runtimes)
 check(#defaults == 1 and defaults[1].name == 'JavaSE-21', 'unavailable target falls back to the server JDK')
 
+-- Completion behaviour (docs/ROADMAP.md feature 5)
+local blink = require 'blink.cmp.config'
+local preselect = blink.completion.list.selection.preselect
+local preselects = preselect
+if type(preselect) == 'function' then preselects = preselect() end
+check(not preselects, 'completion must not preselect')
+check(blink.completion.documentation.auto_show and blink.completion.documentation.auto_show_delay_ms == 150, 'docs must show after 150 ms')
+check(blink.signature.enabled, 'signature help must be on')
+check(blink.keymap['<Tab>'][1] == 'select_next' and blink.keymap['<CR>'][1] == 'accept', 'Tab selects and Enter accepts')
+check(blink.keymap['<C-n>'][1] == 'snippet_forward', '<C-n> jumps to the next snippet placeholder')
+check(vim.tbl_contains(blink.sources.default, 'buffer'), 'buffer words are a completion source')
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

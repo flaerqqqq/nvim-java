@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (completion)
+- Completion behaviour per the roadmap: nothing preselected, `<Tab>`/`<S-Tab>` cycle, `<CR>` accepts, `<C-n>`/`<C-p>` jump snippet placeholders, docs after 150 ms, buffer words as a low-priority source, command-line completion with `<A-Space>`.
+
 ### Added (Java language support)
 - `lang/java.lua`: nvim-jdtls with per-project JDK selection (Maven `java.version`/`release`, `.sdkmanrc`, `.java-version`, Gradle toolchain) and JDK discovery (`JAVA_HOME`, SDKMAN, `/usr/lib/jvm`, `lua/local.lua` override). Keys: `<leader>jr` resolve import (instant when one candidate), `<leader>jo` organize imports, `<leader>jb` build workspace. Noisy packages hidden, import order `java, javax, com, org`, parameter-name hints off.
 - `lang/java_server.lua`: installs jdtls 1.64.0 from Eclipse milestones with checksum at first launch (ADR 0005; Mason's package points at a deleted snapshot).
