@@ -144,6 +144,18 @@ function M.is_ignored(node, state)
   return ok and type(status) == 'table' and status.highlight == 'NeoTreeGitIgnored'
 end
 
+--- Dotfiles and git-ignored paths are dimmed, both the name and the icon
+---@param node table
+---@param state table|nil defaults to the filesystem tree
+---@return boolean
+function M.is_dimmed(node, state)
+  local name = vim.fs.basename(node.path or node.name or '')
+  if name:sub(1, 1) == '.' then return true end
+  if node.filtered_by and node.filtered_by.gitignored then return true end
+  state = state or require('neo-tree.sources.manager').get_state 'filesystem'
+  return M.is_ignored(node, state)
+end
+
 --- Name component: project name and branch on the root, dim dotfiles and ignored paths
 function M.name_component(config, node, state)
   local common = require 'neo-tree.sources.common.components'
@@ -161,7 +173,7 @@ function M.name_component(config, node, state)
   local highlight = base.highlight
   -- A folder's name takes the colour of its icon; git state is shown by the dot, never by recolouring names
   if node.type == 'directory' then highlight = M.folder_highlight(text) end
-  if last:sub(1, 1) == '.' or (node.filtered_by and node.filtered_by.gitignored) or M.is_ignored(node, state) then highlight = 'NeoTreeDimText' end
+  if M.is_dimmed(node, state) then highlight = 'NeoTreeDimText' end
   return { text = text, highlight = highlight }
 end
 

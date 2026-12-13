@@ -36,6 +36,8 @@ require('neo-tree').setup {
         elseif node.type == 'file' then
           icon.text, icon.highlight = mini.get('file', node.name)
         end
+        -- A dimmed name gets a dimmed icon too
+        if require('util.tree').is_dimmed(node) then icon.highlight = 'NeoTreeDimText' end
       end,
     },
     modified = { symbol = '○' },

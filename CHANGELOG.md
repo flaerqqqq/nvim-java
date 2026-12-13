@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (dimmed icons)
+- Dotfiles and git-ignored entries in the tree now dim their icon as well as their name.
+
 ### Added (working next to a coding agent)
 - Files changed on disk reload automatically on focus, buffer switch and idle (`autoread`), with a notice; buffers with unsaved edits are never overwritten.
 - `codediff.nvim`: `<leader>gv` live review of all changes with hunk staging and conflict resolution, `<leader>gh` file history, `<leader>gH` project history. Chosen over `diffview.nvim`, which has had no commits since August 2024.
