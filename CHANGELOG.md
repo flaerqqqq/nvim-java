@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (Java class search)
+- `<leader>fj` (Java buffers) finds classes, interfaces, and enums across the project, dependencies, and the JDK through jdtls workspace symbols; no separate index and no `unzip` dependency.
+
 ### Added (New file flow)
 - `<leader>nj` new Java file, `<leader>nd` new directory, `<leader>nf` new file, each through the shared directory picker (context directory first). Dot notation creates sub-packages; the `package` line comes from the path under `src/main/java` or `src/test/java`; the cursor lands inside the type body. `N` in the tree does the same for the selected directory.
 - Twelve plain template files in `templates/java/`: class, interface, enum, record, abstract class, annotation, controller, service, component, repository, configuration, JUnit test.

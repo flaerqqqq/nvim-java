@@ -15,7 +15,6 @@ M.tools = {
   { exe = 'curl', required = false, why = 'downloads the Java language server' },
   { exe = 'tar', required = false, why = 'unpacks the Java language server' },
   { exe = 'make', required = false, why = 'builds telescope-fzf-native and LuaSnip regex support' },
-  { exe = 'unzip', required = false, why = 'Java dependency index (jar contents)' },
   { exe = 'java', required = false, why = 'Java language server and projects' },
   { exe = 'mvn', required = false, why = 'Maven projects' },
   { exe = 'node', required = false, why = 'JavaScript/TypeScript tooling, several language servers' },
