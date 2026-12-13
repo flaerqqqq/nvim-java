@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (file tree)
+- neo-tree 3.x as the single file tree on `<leader>e`: follows the current file, collapses `src/main/java` chains, shows hidden and ignored files, opens when started on a directory. ADRs 0002 to 0004 record the plugin choices for the roadmap.
+
 ### Added (foundation)
 - Base options: four-space indent, no swap files, whitespace-insensitive diffs.
 - Keys: `<S-h>`/`<S-l>` buffers, `<leader>b*` buffers, `<leader>w*` windows, `<C-arrows>` resize, `<C-s>` save, `<M-j>`/`<M-k>` move lines, visual-mode window keys.

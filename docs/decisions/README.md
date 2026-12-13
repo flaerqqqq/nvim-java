@@ -4,4 +4,7 @@ One file per decision, numbered, never rewritten. A changed decision gets a new 
 
 | # | Title | Status |
 | --- | --- | --- |
-| [0001](0001-modular-structure.md) | Modular config structure | Accepted (migration pending) |
+| [0001](0001-modular-structure.md) | Modular config structure | Accepted (migrated) |
+| [0002](0002-file-tree-and-picker.md) | File tree and picker | Accepted |
+| [0003](0003-java-plugin-nvim-jdtls.md) | Java support through nvim-jdtls | Accepted |
+| [0004](0004-small-tools.md) | Editing helpers and small tools | Accepted |

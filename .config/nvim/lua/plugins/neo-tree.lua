@@ -1,20 +1,37 @@
--- Neo-tree is a Neovim plugin to browse the file system
--- https://github.com/nvim-neo-tree/neo-tree.nvim
+-- File tree (roadmap feature 2): https://github.com/nvim-neo-tree/neo-tree.nvim
+local gh = require('util').gh
 
 vim.pack.add {
-  { src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = vim.version.range '*' },
-  'https://github.com/nvim-lua/plenary.nvim',
-  'https://github.com/MunifTanjim/nui.nvim',
+  { src = gh 'nvim-neo-tree/neo-tree.nvim', version = vim.version.range '3.*' },
+  gh 'nvim-lua/plenary.nvim',
+  gh 'MunifTanjim/nui.nvim',
 }
 
-vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', silent = true })
-
 require('neo-tree').setup {
+  close_if_last_window = true,
+  popup_border_style = 'rounded',
   filesystem = {
+    -- Collapses chains like src/main/java into one line
+    group_empty_dirs = true,
+    follow_current_file = { enabled = true, leave_dirs_open = false },
+    -- Opens the tree when Neovim starts on a directory
+    hijack_netrw_behavior = 'open_default',
+    use_libuv_file_watcher = true,
+    filtered_items = {
+      visible = true,
+      hide_dotfiles = false,
+      hide_gitignored = false,
+    },
     window = {
       mappings = {
-        ['\\'] = 'close_window',
+        ['<bs>'] = 'navigate_up',
+        ['.'] = 'set_root',
+        ['h'] = 'close_node',
+        ['l'] = 'open',
       },
     },
   },
+  window = { position = 'left', width = 40 },
 }
+
+vim.keymap.set('n', '<leader>e', '<cmd>Neotree toggle<CR>', { desc = 'Toggle file tree', silent = true })
