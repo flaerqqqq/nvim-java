@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (colorscheme)
+- tokyonight replaced by kanagawa (`kanagawa-wave`; `kanagawa-dragon` and `kanagawa-lotus` are one word away in `plugins/colorscheme.lua`).
+
 ### Added (Markdown preview)
 - markdown-preview.nvim: `<leader>cp` toggles a live browser preview in Markdown buffers. The one-time `npm install` runs from the `PackChanged` hook in `core/pack.lua` and needs node and npm.
 

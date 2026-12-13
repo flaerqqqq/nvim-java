@@ -25,7 +25,7 @@
 | Completion | blink.cmp, LuaSnip | `lua/plugins/completion.lua` | active |
 | Syntax | nvim-treesitter (main branch) | `lua/plugins/treesitter.lua` | active |
 | Git | gitsigns | `lua/plugins/gitsigns.lua` | active |
-| UI | tokyonight, which-key, todo-comments, mini.nvim, guess-indent | `lua/plugins/{colorscheme,which-key,todo-comments,mini,guess-indent}.lua` | active |
+| UI | kanagawa, which-key, todo-comments, mini.nvim, guess-indent | `lua/plugins/{colorscheme,which-key,todo-comments,mini,guess-indent}.lua` | active |
 | File tree | neo-tree | `lua/plugins/neo-tree.lua` | active |
 | Debugging | nvim-dap, nvim-dap-ui | `lua/plugins/debug.lua` | off (commented out) |
 | Lint | nvim-lint | `lua/plugins/lint.lua` | off (commented out) |
