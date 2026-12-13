@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (tree colours)
+- Folder icons and folder names share one colour (the theme's `Directory` colour): `src`/`main` rows are bold, `test` rows a lighter tone of the same hue. File and folder names no longer take git colours (the dot shows git state); dotfiles and git-ignored names are dim.
+
 ### Added (markdown rendering)
 - `render-markdown.nvim`: headings, code blocks, bullets, checkboxes, quotes, callouts and tables are drawn in the buffer for Markdown files. The cursor line and insert mode show raw text; `<leader>tm` toggles it. Wide tables wrap their cells to fit the window. Backgrounds are a faint tint of the active theme.
 - `util/theme.lua`: colours are read from the active colorscheme (`theme.fg`, `theme.bg`, `theme.shade`, `theme.mix`). Hard-coded colours were removed from the tree and border modules, and `tests/static.lua` now fails on six-digit hex colours (CONVENTIONS, "Colours").

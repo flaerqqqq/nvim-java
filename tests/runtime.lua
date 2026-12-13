@@ -408,6 +408,15 @@ check(vim.o.cmdheight == 0 and vim.o.laststatus == 3, 'cmdheight 0 needs the glo
 do
   local tree = require 'util.tree'
   check(tree.folder_highlight 'src/main/java/com/acme' == 'NeoTreeFolderSrc', 'merged src rows take the src colour')
+  vim.api.nvim_set_hl(0, 'NeoTreeFolderMuted', {})
+  local previous_ft = vim.bo.filetype
+  vim.bo.filetype = 'neo-tree' -- full strength, no focus fade
+  tree.highlights()
+  vim.bo.filetype = previous_ft
+  check(
+    vim.api.nvim_get_hl(0, { name = 'NeoTreeFolderMuted' }).fg == require('util.theme').fg 'Directory',
+    'plain folders use the theme directory colour, same as their names'
+  )
   check(tree.folder_highlight 'test' == 'NeoTreeFolderTest', 'test folders have their own colour')
   check(tree.folder_highlight 'docs' == 'NeoTreeFolderMuted', 'other folders share one muted colour')
   local function fg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).fg end

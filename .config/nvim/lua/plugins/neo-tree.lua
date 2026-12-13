@@ -40,7 +40,7 @@ require('neo-tree').setup {
     },
     modified = { symbol = '○' },
     diagnostics = { symbols = { hint = '●', info = '●', warn = '●', error = '●' } },
-    name = { use_git_status_colors = true, highlight_opened_files = true },
+    name = { use_git_status_colors = false, highlight_opened_files = true },
     git_status = {
       symbols = {
         added = '●',

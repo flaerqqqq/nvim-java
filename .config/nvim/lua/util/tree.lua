@@ -27,10 +27,11 @@ function M.highlights()
   set('NeoTreeRootName', { fg = text, bold = true })
   set('NeoTreeAccent', { fg = theme.fg('CursorLineNr', 'WarningMsg', 'Title') })
   set('NeoTreeCurrentFile', { fg = theme.fg('GitSignsAdd', 'Added', 'String') })
-  local folder = theme.fg 'Directory'
-  set('NeoTreeFolderMuted', { fg = (folder and bg) and theme.mix(folder, bg, 0.4) or dim })
-  set('NeoTreeFolderSrc', { fg = theme.fg('String', 'Directory') })
-  set('NeoTreeFolderTest', { fg = theme.fg('DiagnosticWarn', 'WarningMsg') })
+  -- Folders are one hue (the theme's Directory colour); only the weight and tone change: src bold, tests lighter
+  local folder = theme.fg('Directory', 'Title') or text
+  set('NeoTreeFolderMuted', { fg = folder })
+  set('NeoTreeFolderSrc', { fg = folder, bold = true })
+  set('NeoTreeFolderTest', { fg = text and theme.mix(folder, text, 0.45) or folder })
   -- Git status is a coloured dot: quiet, but the kind is readable
   set('NeoTreeGitAdded', { fg = theme.fg('GitSignsAdd', 'Added', 'DiagnosticOk') })
   set('NeoTreeGitModified', { fg = theme.fg('GitSignsChange', 'Changed', 'DiagnosticWarn') })
@@ -136,6 +137,13 @@ local function branch_of(root)
   return branch
 end
 
+--- Whether git ignores the node (neo-tree marks these with its ignored highlight)
+---@return boolean
+function M.is_ignored(node, state)
+  local ok, status = pcall(state.components.git_status, {}, node, state)
+  return ok and type(status) == 'table' and status.highlight == 'NeoTreeGitIgnored'
+end
+
 --- Name component: project name and branch on the root, dim dotfiles and ignored paths
 function M.name_component(config, node, state)
   local common = require 'neo-tree.sources.common.components'
@@ -151,9 +159,9 @@ function M.name_component(config, node, state)
   local text = base.text
   local last = text:match '([^/]+)/?$' or text
   local highlight = base.highlight
-  if highlight == 'NeoTreeFileName' or highlight == 'NeoTreeDirectoryName' then
-    if last:sub(1, 1) == '.' then highlight = 'NeoTreeDimText' end
-  end
+  -- A folder's name takes the colour of its icon; git state is shown by the dot, never by recolouring names
+  if node.type == 'directory' then highlight = M.folder_highlight(text) end
+  if last:sub(1, 1) == '.' or (node.filtered_by and node.filtered_by.gitignored) or M.is_ignored(node, state) then highlight = 'NeoTreeDimText' end
   return { text = text, highlight = highlight }
 end
 
