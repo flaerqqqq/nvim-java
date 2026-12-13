@@ -511,6 +511,18 @@ do
   vim.cmd 'enew'
 end
 
+-- Finder look: borderless panels in theme shades, caret bar, preview only for text search
+do
+  local cfg = require('telescope.config').values
+  check(cfg.layout_strategy == 'center' and cfg.selection_caret == '▏', 'finders are a compact dropdown with a caret bar')
+  check(cfg.border and cfg.borderchars[1] == ' ', 'finder borders are blank, not drawn')
+  check(require('telescope.config').pickers.live_grep.layout_strategy == 'horizontal', 'text search shows a preview beside the results')
+  local theme = require 'util.theme'
+  local prompt = vim.api.nvim_get_hl(0, { name = 'TelescopePromptNormal', link = false }).bg
+  local results = vim.api.nvim_get_hl(0, { name = 'TelescopeResultsNormal', link = false }).bg
+  check(prompt and results and prompt ~= results and results ~= theme.bg 'Normal', 'prompt bar and results are distinct shades of the theme')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

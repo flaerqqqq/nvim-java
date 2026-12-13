@@ -39,8 +39,10 @@ local actions = require 'telescope.actions'
 local layout = require 'telescope.actions.layout'
 
 -- See `:help telescope` and `:help telescope.setup()`
+local style = require 'util.finder_style'
+
 require('telescope').setup {
-  defaults = {
+  defaults = vim.tbl_deep_extend('force', style.defaults(), {
     -- No preview by default; <M-p> toggles it
     preview = { hide_on_startup = true },
     mappings = {
@@ -56,11 +58,18 @@ require('telescope').setup {
         ['<M-p>'] = layout.toggle_preview,
       },
     },
-  },
+  }),
+  pickers = style.pickers(),
   extensions = {
     ['ui-select'] = { require('telescope.themes').get_dropdown() },
   },
 }
+
+style.highlights()
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('finder-style', { clear = true }),
+  callback = style.highlights,
+})
 
 -- Enable Telescope extensions if they are installed
 pcall(require('telescope').load_extension, 'fzf')

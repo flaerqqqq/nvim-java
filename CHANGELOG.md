@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (finder look)
+- Telescope finders are restyled in `util/finder_style.lua`: no drawn border (the box is a shade of the theme, like the explorer), a lighter prompt bar with a search glyph, a thin `▏` accent bar and soft background on the selected row, file name first with the folder dim after it, matched letters in the accent colour. File, buffer and symbol finders are a compact centered dropdown; text search, references and problems show the preview beside the results. All colours come from the active theme. The hairline-border workaround for Telescope in `util/border.lua` is gone.
+
 ### Changed (markdown cursor line)
 - The cursor line stays rendered in Markdown; only insert mode and `<leader>tm` show raw text.
 
