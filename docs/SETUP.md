@@ -25,6 +25,8 @@ The editor never installs system packages or toolchains. If one is missing it wa
 
 ## 2. Install
 
+The config needs Neovim 0.12 or newer. If your system `nvim` is older (0.11 fails with `E474` on `winborder`), install 0.12 next to it, for example as `~/.local/bin/nvim-012`, and start the editor with that binary or alias `nvim` to it. On an older version the config prints a clear message and stops instead of failing halfway.
+
 ```sh
 git clone <this repo> ~/dev/nvim-java
 ln -s ~/dev/nvim-java/.config/nvim ~/.config/nvim   # or stow, or copy
