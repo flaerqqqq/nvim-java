@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (problems)
+- `<leader>xx` project diagnostics to quickfix, `<leader>xb` buffer diagnostics to the location list, `<leader>xq`/`<leader>xl` toggle the lists, `<leader>xt` TODO/FIXME picker, `]t`/`[t` jump between TODO comments. `<leader>q` (kickstart's loclist key) is freed for sessions.
+
 ### Added (other languages)
 - `lang/tools.lua`: language tools install on demand. Opening a file of a configured type asks once, installs the Mason packages, enables the servers, and attaches to the open buffer. Covers Lua, shell, Docker, YAML, JSON, TOML, Markdown, SQL, XML, Go, Rust, Python, JavaScript/TypeScript, HTML, CSS, Kotlin; CSV gets syntax only. Headless sessions never prompt.
 - Format on save is on for every language except Java; `<leader>tf` toggles it; Java formats with `<leader>cf`. Formatters come from the same table.

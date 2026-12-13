@@ -21,4 +21,14 @@ vim.diagnostic.config {
   },
 }
 
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+-- Problems: project diagnostics go to the quickfix list, buffer diagnostics to the location list
+vim.keymap.set('n', '<leader>xx', function() vim.diagnostic.setqflist { open = true } end, { desc = 'Problems: whole project (quickfix)' })
+vim.keymap.set('n', '<leader>xb', function() vim.diagnostic.setloclist { open = true } end, { desc = 'Problems: current buffer (location list)' })
+vim.keymap.set('n', '<leader>xq', function()
+  local open = vim.fn.getqflist({ winid = 0 }).winid ~= 0
+  vim.cmd(open and 'cclose' or 'copen')
+end, { desc = 'Problems: toggle quickfix list' })
+vim.keymap.set('n', '<leader>xl', function()
+  local open = vim.fn.getloclist(0, { winid = 0 }).winid ~= 0
+  vim.cmd(open and 'lclose' or 'lopen')
+end, { desc = 'Problems: toggle location list' })

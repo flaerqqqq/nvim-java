@@ -13,6 +13,7 @@ require('which-key').setup {
     { '<leader>t', group = '[T]oggle' },
     { '<leader>j', group = '[J]ava' },
     { '<leader>n', group = '[N]ew' },
+    { '<leader>x', group = 'Problems' },
     { '<leader>s', group = '[S]earch and replace', mode = { 'n', 'x' } },
     { '<leader>b', group = '[B]uffer' },
     { '<leader>w', group = '[W]indow' },

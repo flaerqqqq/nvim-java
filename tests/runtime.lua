@@ -245,6 +245,26 @@ for _, spec in pairs(tools.languages) do
   end
 end
 
+-- Problems list (docs/ROADMAP.md feature 10)
+do
+  vim.cmd 'enew'
+  local buf = vim.api.nvim_get_current_buf()
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, { 'one', 'two' })
+  vim.api.nvim_buf_set_name(buf, vim.fn.tempname() .. '.txt')
+  local ns = vim.api.nvim_create_namespace 'runtime-test'
+  vim.diagnostic.set(ns, buf, { { lnum = 1, col = 0, message = 'broken', severity = vim.diagnostic.severity.ERROR } })
+  vim.api.nvim_feedkeys(vim.keycode '<Space>xx', 'x', false)
+  check(#vim.fn.getqflist() == 1 and vim.fn.getqflist()[1].text:find 'broken', '<leader>xx must fill the quickfix list')
+  vim.api.nvim_feedkeys(vim.keycode '<Space>xq', 'x', false)
+  check(vim.fn.getqflist({ winid = 0 }).winid == 0, '<leader>xq must close an open quickfix list')
+  vim.diagnostic.reset(ns, buf)
+  vim.cmd 'cclose | bwipeout!'
+  for _, key in ipairs { '<Space>xb', '<Space>xl', '<Space>xt', ']t', '[t' } do
+    check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
+  end
+  check(vim.fn.maparg('<Space>q', 'n') == '', '<leader>q is reserved for sessions')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
