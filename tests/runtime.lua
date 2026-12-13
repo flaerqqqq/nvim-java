@@ -401,6 +401,9 @@ do
   vim.api.nvim_win_close(win, true)
 end
 
+-- The command line is hidden when unused
+check(vim.o.cmdheight == 0 and vim.o.laststatus == 3, 'cmdheight 0 needs the global status bar')
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

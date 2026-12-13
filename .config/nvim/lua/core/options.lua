@@ -62,6 +62,9 @@ vim.api.nvim_create_autocmd(
   { group = vim.api.nvim_create_augroup('float-border', { clear = true }), callback = function() require('util.border').highlights() end }
 )
 
+-- The command line takes no row while unused; it appears when you type `:` or a message needs it
+vim.o.cmdheight = 0
+
 -- One global status bar for the whole screen: no window, including the file tree, has a bar of its own
 vim.o.laststatus = 3
 
