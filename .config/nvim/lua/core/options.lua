@@ -55,6 +55,13 @@ vim.o.splitbelow = true
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
+-- Hairline borders for every floating window that does not set its own
+vim.o.winborder = require('util.border').winborder()
+vim.api.nvim_create_autocmd(
+  'ColorScheme',
+  { group = vim.api.nvim_create_augroup('float-border', { clear = true }), callback = function() require('util.border').highlights() end }
+)
+
 -- One global status bar for the whole screen: no window, including the file tree, has a bar of its own
 vim.o.laststatus = 3
 

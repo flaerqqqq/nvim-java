@@ -45,7 +45,7 @@ function M.health(bufnr)
     local progress = vim.lsp.status()
     if progress ~= '' then table.insert(lines, '- Working: ' .. progress) end
   end
-  vim.lsp.util.open_floating_preview(lines, 'markdown', { border = 'rounded', focus_id = 'java-health' })
+  vim.lsp.util.open_floating_preview(lines, 'markdown', { focus_id = 'java-health' })
 end
 
 ---@param bufnr integer

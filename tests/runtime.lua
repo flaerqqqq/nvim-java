@@ -390,6 +390,17 @@ do
   check(cfg.indent.char == '▏' and cfg.scope.char == '▏', 'indent and scope guides must both use the one-eighth block')
 end
 
+-- Hairline borders on floating windows
+do
+  check(vim.o.winborder:find('▏', 1, true) ~= nil, 'winborder must be the hairline set')
+  check(require('telescope.config').values.borderchars[4] == '▏', 'telescope must use hairline borders')
+  check(vim.api.nvim_get_hl(0, { name = 'FloatBorder' }).fg == 0x7c6f64, 'float borders are a quiet grey')
+  local buf = vim.api.nvim_create_buf(false, true)
+  local win = vim.api.nvim_open_win(buf, false, { relative = 'editor', row = 1, col = 1, width = 10, height = 2 })
+  check(vim.api.nvim_win_get_config(win).border ~= nil and #vim.api.nvim_win_get_config(win).border == 8, 'a plain float picks up winborder')
+  vim.api.nvim_win_close(win, true)
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

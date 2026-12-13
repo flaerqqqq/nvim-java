@@ -41,6 +41,7 @@ local layout = require 'telescope.actions.layout'
 -- See `:help telescope` and `:help telescope.setup()`
 require('telescope').setup {
   defaults = {
+    borderchars = require('util.border').telescope(),
     -- No preview by default; <M-p> toggles it
     preview = { hide_on_startup = true },
     mappings = {
@@ -58,7 +59,7 @@ require('telescope').setup {
     },
   },
   extensions = {
-    ['ui-select'] = { require('telescope.themes').get_dropdown() },
+    ['ui-select'] = { require('telescope.themes').get_dropdown { borderchars = require('util.border').telescope() } },
   },
 }
 

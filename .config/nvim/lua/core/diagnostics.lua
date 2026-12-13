@@ -4,7 +4,7 @@ vim.diagnostic.config {
   severity_sort = true,
   -- The left gutter shows git changes only; problems appear as underlines and text at the end of the line
   signs = false,
-  float = { border = 'rounded', source = 'if_many' },
+  float = { source = 'if_many' },
   underline = { severity = { min = vim.diagnostic.severity.WARN } },
 
   -- Can switch between these as you prefer

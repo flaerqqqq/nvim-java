@@ -35,7 +35,8 @@ require('blink.cmp').setup {
     -- Nothing is preselected: <CR> only accepts after you picked an item
     list = { selection = { preselect = false, auto_insert = true } },
     accept = { auto_brackets = { enabled = true } },
-    documentation = { auto_show = true, auto_show_delay_ms = 150 },
+    menu = { border = require('util.border').nvim() },
+    documentation = { auto_show = true, auto_show_delay_ms = 150, window = { border = require('util.border').nvim() } },
     ghost_text = { enabled = false },
   },
 
@@ -54,7 +55,7 @@ require('blink.cmp').setup {
   -- Rust matcher when its prebuilt binary is available, silently Lua otherwise
   fuzzy = { implementation = 'prefer_rust', max_typos = function() return 1 end },
 
-  signature = { enabled = true },
+  signature = { enabled = true, window = { border = require('util.border').nvim() } },
 
   cmdline = {
     enabled = true,

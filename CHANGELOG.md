@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (hairline borders)
+- Floating windows (Telescope, completion and docs, hover, diagnostics, which-key, Mason, tree popups) use one-eighth-block borders in a quiet grey through `winborder` and `util/border.lua`. Without a Nerd Font they fall back to the plain single-line border.
+
 ### Fixed (indent guides)
 - Normal indent guides were still the default thick `│`; only the current-scope guide was a hairline, so lines looked thick and thin by turns. The character is now set where snacks reads it (`indent.indent.char`). Ordinary guides use the dim `Whitespace` colour and the current block the brighter `LineNr`, so the current block never looks like a gap.
 

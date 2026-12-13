@@ -12,7 +12,7 @@ vim.pack.add {
 require('neo-tree').setup {
   close_if_last_window = true,
   sort_function = require('util.tree').sort,
-  popup_border_style = 'rounded',
+  popup_border_style = require('util.border').nvim(),
   default_component_configs = {
     -- No guide lines; a chevron (dim grey, see below) shows whether a folder is open
     indent = {
