@@ -12,6 +12,7 @@ require('which-key').setup {
     { '<leader>f', group = '[F]ind', mode = { 'n', 'v' } },
     { '<leader>c', group = '[C]ode', mode = { 'n', 'v' } },
     { '<leader>t', group = '[T]oggle' },
+    { '<leader>y', group = '[Y]ank reference', mode = { 'n', 'x' } },
     { '<leader>j', group = '[J]ava' },
     { '<leader>n', group = '[N]ew' },
     { '<leader>x', group = 'Problems' },

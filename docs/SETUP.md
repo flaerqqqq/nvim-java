@@ -57,3 +57,7 @@ Languages are listed in `lua/lang/tools.lua`. To add one, add an entry with its 
 ## 7. Spring Boot and Markdown preview
 
 In a Spring Boot project the editor asks once to install the Spring tools (needs only the Java server's JDK). Markdown preview needs `node` and `npm`; the first install runs `npm install` once.
+
+## 8. Reviewing changes (codediff)
+
+`<leader>gv` opens a live review of the working tree. On first use `codediff.nvim` downloads its small diff library (a prebuilt binary from the plugin's GitHub releases) with `curl` or `wget`; run `:CodeDiff install` to do it ahead of time, and `:CodeDiff install!` to reinstall. Files that change on disk (for example edited by a coding agent) reload by themselves in open buffers unless you have unsaved edits there.

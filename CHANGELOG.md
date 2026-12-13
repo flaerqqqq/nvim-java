@@ -20,6 +20,13 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (working next to a coding agent)
+- Files changed on disk reload automatically on focus, buffer switch and idle (`autoread`), with a notice; buffers with unsaved edits are never overwritten.
+- `codediff.nvim`: `<leader>gv` live review of all changes with hunk staging and conflict resolution, `<leader>gh` file history, `<leader>gH` project history. Chosen over `diffview.nvim`, which has had no commits since August 2024.
+- `nvim-bqf`: previewing quickfix window.
+- `<leader>yr` copies `@path#Lstart-end` (for the agent), `<leader>yp` copies `path:start-end`; both work in visual mode.
+- `nvim path/File.java:42:7` (and `:e path:42`) opens the file at that line and column.
+
 ### Changed (tree colours)
 - Folder icons and folder names share one colour (the theme's `Directory` colour): `src`/`main` rows are bold, `test` rows a lighter tone of the same hue. File and folder names no longer take git colours (the dot shows git state); dotfiles and git-ignored names are dim.
 

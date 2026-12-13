@@ -489,6 +489,27 @@ do
   check(tint and tint ~= theme.bg 'Normal', 'markdown heading background is a tint of the theme, not a fixed colour')
 end
 
+-- Working next to a coding agent
+do
+  check(vim.o.autoread, 'autoread is on so files an agent edits are picked up')
+  for _, key in ipairs { '<Space>gv', '<Space>gh', '<Space>gH', '<Space>yr', '<Space>yp' } do
+    check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
+  end
+  vim.cmd 'edit tests/runtime.lua'
+  vim.api.nvim_win_set_cursor(0, { 3, 0 })
+  vim.api.nvim_feedkeys(vim.keycode '<Space>yr', 'x', false)
+  check(vim.fn.getreg '"' == '@tests/runtime.lua#L3', 'yr copies an @path#Lline reference')
+  vim.cmd 'enew'
+  vim.cmd 'edit tests/runtime.lua:5:2'
+  vim.wait(300)
+  check(
+    vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ':t') == 'runtime.lua' and vim.api.nvim_win_get_cursor(0)[1] == 5,
+    'file:line:col opens at the position'
+  )
+  check(pcall(require, 'bqf') and pcall(require, 'codediff'), 'codediff and bqf load')
+  vim.cmd 'enew'
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

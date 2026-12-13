@@ -99,7 +99,8 @@ A change that needs a new external tool must update section 3 and the README in 
 | `<leader>b` | buffers | previous, delete, delete others |
 | `<leader>w` | windows | `ws` split below, `wv` split right, `wq` close |
 | `<leader>x` | problems | diagnostics list, quickfix and location lists |
-| `<leader>g` | git hunks (gitsigns) | stage, reset, preview, blame line, diff; `]g` and `[g` jump between hunks |
+| `<leader>g` | git (gitsigns, codediff) | stage, reset, preview, blame line, diff; `]g` and `[g` jump between hunks; `gv` live review of all changes, `gh` file history, `gH` project history |
+| `<leader>y` | yank reference | `yr` copies `@path#L1-9` for an agent, `yp` copies `path:1-9` |
 | `<leader>s` | search and replace | `sr` project-wide replace, `sw` replace current word |
 | `<leader>e` | file tree | toggle |
 | `<leader>q` | sessions | `qs` restore for this directory, `ql` restore last |
