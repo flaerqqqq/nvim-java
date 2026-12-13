@@ -11,8 +11,25 @@ function M.focused_dir()
   return node.type == 'directory' and node.path or vim.fn.fnamemodify(node.path, ':h')
 end
 
---- Open the tree on a path and place the cursor on it.
+--- Open the tree on a path and place the cursor on it. A directory is also expanded, so its contents are visible.
 ---@param path string
-function M.reveal(path) require('neo-tree.command').execute { action = 'focus', source = 'filesystem', reveal_file = path, reveal_force_cwd = false } end
+function M.reveal(path)
+  require('neo-tree.command').execute { action = 'focus', source = 'filesystem', reveal_file = path, reveal_force_cwd = false }
+  if vim.fn.isdirectory(path) ~= 1 then return end
+  -- The tree loads asynchronously; retry until the node exists
+  local attempts = 0
+  local function expand()
+    attempts = attempts + 1
+    local ok, manager = pcall(require, 'neo-tree.sources.manager')
+    local state = ok and manager.get_state 'filesystem' or nil
+    local node = state and state.tree and state.tree:get_node(path)
+    if node and node.type == 'directory' then
+      if not node:is_expanded() then require('neo-tree.sources.filesystem').toggle_directory(state, node) end
+    elseif attempts < 10 then
+      vim.defer_fn(expand, 100)
+    end
+  end
+  vim.defer_fn(expand, 100)
+end
 
 return M
