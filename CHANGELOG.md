@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (explorer and fold polish)
+- No fold column (the digit strip); folding keys still work. The current-scope indent guide is grey, not orange. Explorer folders have a chevron showing open or closed.
+
 ### Changed (UI pass, Lombok)
 - Colorscheme is gruvbox dark hard (opaque), replacing kanagawa.
 - Icons are on by default (mini.icons); a Nerd Font is now a documented requirement. `nerd_font = false` in `lua/local.lua` turns them off.
@@ -49,7 +52,7 @@
 - `<leader>u` opens Neovim's built-in undo tree (no plugin).
 
 ### Added (folding)
-- `core/folding.lua`: folds start open with a one-column fold gutter; treesitter folds by default, LSP folds when the server provides them. Java imports and comments are folded on open (verified against a live jdtls).
+- `core/folding.lua`: folds start open with a no fold column; treesitter folds by default, LSP folds when the server provides them. Java imports and comments are folded on open (verified against a live jdtls).
 
 ### Changed (git hunks)
 - Hunk actions moved from `<leader>h*` to `<leader>g*` (stage, reset, preview, blame, diff, quickfix); `]g`/`[g` jump between hunks; `]c`/`[c` keep their built-in diff-mode meaning.

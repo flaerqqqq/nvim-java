@@ -1,6 +1,6 @@
--- Folding (roadmap feature 12): folds start open; LSP folds when the server provides them,
+-- Folding (roadmap feature 12): folds start open with no gutter; LSP folds when the server provides them,
 -- treesitter otherwise. In Java, imports and comments are folded on open.
-vim.o.foldcolumn = '1'
+vim.o.foldcolumn = '0'
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true

@@ -266,7 +266,7 @@ do
 end
 
 -- Folding (docs/ROADMAP.md feature 12)
-check(vim.o.foldlevel == 99 and vim.o.foldcolumn == '1' and vim.o.foldenable, 'folds must start open with a gutter')
+check(vim.o.foldlevel == 99 and vim.o.foldcolumn == '0' and vim.o.foldenable, 'folds must start open with no fold column')
 
 -- Sessions and undo history (docs/ROADMAP.md features 13 and 14)
 for _, key in ipairs { '<Space>qs', '<Space>ql', '<Space>u' } do
