@@ -4,6 +4,7 @@ require 'core.keymaps'
 require 'core.diagnostics'
 require 'core.autocmds'
 require 'core.folding'
+require 'core.wrapping'
 require 'core.undo'
 require 'core.pack'
 

@@ -421,6 +421,29 @@ do
   vim.cmd 'bwipeout!'
 end
 
+-- Wrapping: off for code, soft wrap at words for prose
+do
+  check(vim.o.wrap == false and vim.o.sidescrolloff > 0, 'wrapping is off by default')
+  vim.cmd 'enew'
+  vim.bo.filetype = 'lua'
+  vim.api.nvim_exec_autocmds('BufWinEnter', { buffer = 0 })
+  check(vim.wo.wrap == false, 'code does not wrap')
+  vim.cmd 'enew'
+  vim.bo.filetype = 'text'
+  vim.api.nvim_exec_autocmds('BufWinEnter', { buffer = 0 })
+  check(vim.wo.wrap and vim.wo.linebreak, 'text wraps at words')
+  check(vim.fn.maparg('j', 'n', false, true).expr == 1, 'j moves by display line in prose')
+  vim.cmd 'enew'
+  vim.bo.filetype = 'lua'
+  vim.api.nvim_exec_autocmds('BufWinEnter', { buffer = 0 })
+  check(vim.wo.wrap == false and vim.fn.maparg('j', 'n') == '', 'wrapping and the j mapping do not leak into code buffers')
+  vim.api.nvim_feedkeys(vim.keycode '<Space>tw', 'x', false)
+  check(vim.wo.wrap == true, '<leader>tw toggles wrapping on')
+  vim.api.nvim_feedkeys(vim.keycode '<Space>tw', 'x', false)
+  check(vim.wo.wrap == false, '<leader>tw toggles wrapping off')
+  vim.cmd 'enew'
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
