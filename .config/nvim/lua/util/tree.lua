@@ -43,7 +43,7 @@ local function branch_of(root)
   return branch
 end
 
---- Name component: project name and branch on the root, dim dotfiles and ignored paths, dim leading segments of merged package rows
+--- Name component: project name and branch on the root, dim dotfiles and ignored paths
 function M.name_component(config, node, state)
   local common = require 'neo-tree.sources.common.components'
   local base = common.name(config, node, state)
@@ -61,8 +61,6 @@ function M.name_component(config, node, state)
   if highlight == 'NeoTreeFileName' or highlight == 'NeoTreeDirectoryName' then
     if last:sub(1, 1) == '.' then highlight = 'NeoTreeDimText' end
   end
-  local prefix = text:sub(1, #text - #last)
-  if node.type == 'directory' and prefix:find '/' then return { { text = prefix, highlight = 'NeoTreeDimText' }, { text = last, highlight = highlight } } end
   return { text = text, highlight = highlight }
 end
 

@@ -24,7 +24,7 @@
 - The status bar shows only on editor windows; the file tree gets a blank bar in the panel colour.
 
 ### Added (tree polish)
-- `lua/util/tree.lua`: a darker panel background and soft cursor bar; the root row shows the project name with the git branch; dotfiles, git-ignored paths and the leading segments of merged package rows are dim; folders first with case-insensitive natural sorting; opened files highlighted.
+- `lua/util/tree.lua`: a darker panel background and soft cursor bar; the root row shows the project name with the git branch; dotfiles and git-ignored paths are dim (merged package rows keep one colour); folders first with case-insensitive natural sorting; opened files highlighted.
 - Tree keys: `y` copy name or path, `O` open with the system app, `s`/`v` split, `Z` collapse all, plus neo-tree's `P` preview and `?` help. `d` moves to the system trash (`trash-put`, `trash` or `gio trash`) after a confirmation, and says so when it has to delete permanently.
 
 ### Changed (tree style)
