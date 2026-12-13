@@ -20,6 +20,11 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (Java language support)
+- `lang/java.lua`: nvim-jdtls with per-project JDK selection (Maven `java.version`/`release`, `.sdkmanrc`, `.java-version`, Gradle toolchain) and JDK discovery (`JAVA_HOME`, SDKMAN, `/usr/lib/jvm`, `lua/local.lua` override). Keys: `<leader>jr` resolve import (instant when one candidate), `<leader>jo` organize imports, `<leader>jb` build workspace. Noisy packages hidden, import order `java, javax, com, org`, parameter-name hints off.
+- `lang/java_server.lua`: installs jdtls 1.64.0 from Eclipse milestones with checksum at first launch (ADR 0005; Mason's package points at a deleted snapshot).
+- `lua/local.lua.example` for machine-local JDK paths (`lua/local.lua` is git-ignored).
+
 ### Added (pickers)
 - Telescope pickers on the roadmap key scheme: `<leader><Space>` files, `<leader>/` grep, `<leader>,` buffers, `<leader>f*` for recent, symbols, problems, directories, words, help, keymaps, commands, config files. No preview by default (`<M-p>` toggles), `<Esc>` closes in one press, `<M-i>` toggles ignored files.
 - `lua/util/picker.lua`: ignore rules (`*.class`, `target`, `build`, `out`, `.gradle`, `node_modules`, `.git`; `.github` and `.env` stay visible) and a reusable directory picker for the New file flow.

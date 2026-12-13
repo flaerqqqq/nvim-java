@@ -12,3 +12,6 @@ spell/
 # nvim-pack-lock.json is tracked: plugin versions must be reproducible
 
 .DS_Store
+
+# Machine-local overrides (JDK paths); see lua/local.lua.example
+lua/local.lua

@@ -1,0 +1,9 @@
+-- Copy to lua/local.lua (git-ignored) for machine-specific values. Everything is optional.
+return {
+  -- JDKs the auto-discovery cannot find, by any key. The Java version is read from each JDK's `release` file.
+  jdks = {
+    -- ['17'] = '/opt/jdk-17',
+  },
+  -- Force the JDK that runs the Java language server (must be 21 or newer).
+  -- server_jdk = '/usr/lib/jvm/java-21-openjdk',
+}

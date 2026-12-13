@@ -12,6 +12,7 @@ Nothing outside this repository is required: no external scripts, no terminal or
 | git | `vim.pack` plugin management, git signs | yes |
 | ripgrep (`rg`) | project grep | yes |
 | fd (`fd`, or `fdfind` on Debian/Ubuntu) | file and directory pickers | yes |
+| curl, tar | downloads the Java language server at first launch | for Java |
 | make, a C compiler | builds `telescope-fzf-native` and LuaSnip regex support | recommended |
 | unzip | Java dependency index | recommended |
 | JDK 21 or newer | Java language server (projects may target other versions) | for Java |

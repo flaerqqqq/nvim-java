@@ -82,6 +82,48 @@ vim.wait(100)
 check(vim.bo.filetype ~= 'TelescopePrompt', '<Esc> must close the picker in one press')
 vim.cmd 'cd -'
 
+-- Java environment (docs/ROADMAP.md feature 4): version detection and JDK selection on fake projects and JDKs.
+local jenv = require 'lang.java_env'
+local function project(files)
+  local dir = vim.fn.tempname()
+  vim.fn.mkdir(dir, 'p')
+  for name, content in pairs(files) do
+    vim.fn.writefile(vim.split(content, '\n'), dir .. '/' .. name)
+  end
+  return dir
+end
+check(
+  jenv.target_version(project { ['pom.xml'] = '<project><properties><maven.compiler.release>17</maven.compiler.release></properties></project>' }) == 17,
+  'pom release 17'
+)
+check(jenv.target_version(project { ['pom.xml'] = '<project><properties><java.version>1.8</java.version></properties></project>' }) == 8, 'pom 1.8 means 8')
+check(jenv.target_version(project { ['.sdkmanrc'] = 'java=21.0.2-tem' }) == 21, '.sdkmanrc 21')
+check(jenv.target_version(project { ['build.gradle'] = 'java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }' }) == 25, 'gradle toolchain 25')
+check(jenv.target_version(project { ['README'] = 'x' }) == nil, 'no version file means nil')
+local fake = {}
+for _, v in ipairs { { '8', '1.8.0_392' }, { '17', '17.0.9' }, { '21', '21.0.1' }, { '25', '25' } } do
+  local home = vim.fn.tempname()
+  vim.fn.mkdir(home, 'p')
+  vim.fn.writefile({ 'JAVA_VERSION="' .. v[2] .. '"' }, home .. '/release')
+  fake[tonumber(v[1])] = home
+  check(jenv.jdk_major(home) == tonumber(v[1]), 'jdk_major ' .. v[2])
+end
+local saved_java_home = vim.env.JAVA_HOME
+vim.env.JAVA_HOME = fake[25]
+local home, major = jenv.server_jdk(fake)
+check(major == 25 and home == vim.uv.fs_realpath(fake[25]), 'server uses JAVA_HOME when it is 21 or newer')
+vim.env.JAVA_HOME = fake[17]
+home, major = jenv.server_jdk(fake)
+check(major == 21 and home == fake[21], 'server falls back to the lowest JDK 21 or newer')
+vim.env.JAVA_HOME = saved_java_home
+local runtimes = jenv.runtimes(fake, 17, 21)
+check(#runtimes == 4 and runtimes[1].name == 'JavaSE-1.8', 'runtimes list every JDK, 8 as JavaSE-1.8')
+local defaults = vim.tbl_filter(function(r) return r.default end, runtimes)
+check(#defaults == 1 and defaults[1].name == 'JavaSE-17', 'project target version is the default runtime')
+runtimes = jenv.runtimes(fake, 11, 21)
+defaults = vim.tbl_filter(function(r) return r.default end, runtimes)
+check(#defaults == 1 and defaults[1].name == 'JavaSE-21', 'unavailable target falls back to the server JDK')
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

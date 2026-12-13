@@ -11,6 +11,7 @@ require('which-key').setup {
     { '<leader>f', group = '[F]ind', mode = { 'n', 'v' } },
     { '<leader>c', group = '[C]ode', mode = { 'n', 'v' } },
     { '<leader>t', group = '[T]oggle' },
+    { '<leader>j', group = '[J]ava' },
     { '<leader>b', group = '[B]uffer' },
     { '<leader>w', group = '[W]indow' },
     { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
