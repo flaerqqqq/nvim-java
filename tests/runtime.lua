@@ -375,6 +375,15 @@ end
 -- One global status bar
 check(vim.o.laststatus == 3, 'laststatus must be 3 (a single global status bar)')
 
+-- Left gutter: same background as the editor, git signs only
+do
+  local normal = vim.api.nvim_get_hl(0, { name = 'Normal' }).bg
+  local sign = vim.api.nvim_get_hl(0, { name = 'SignColumn' }).bg
+  check(sign == nil or sign == normal, 'the sign column must not have its own background')
+  check(vim.diagnostic.config().signs == false, 'diagnostics must not use the sign column')
+  check(vim.o.signcolumn == 'yes:1', 'the sign column is one cell wide')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

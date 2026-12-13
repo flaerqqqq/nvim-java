@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (left gutter)
+- The gutter has the editor's background (gruvbox's lighter one is removed), is one cell wide, and carries git change marks only: diagnostics no longer put signs there (underlines and end-of-line text remain).
+
 ### Changed (hairlines)
 - Git change marks in the sign column are one-eighth-block bars (`▏`, `▁` and `▔` for deletions) instead of `+`/`~`/`_`; indent guides and the scope guide use the same hairline character.
 
