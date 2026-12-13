@@ -20,6 +20,13 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (tree look)
+- Cursor row: soft bar with a yellow accent bar on its left edge and bold text. The file open in the editor carries a `◆` mark; unsaved files carry a hollow `○`.
+- Folders share one muted colour (`src`/`main` green, `test` yellow); file icons keep their per-type colours.
+- Git status and diagnostics are coloured dots instead of letters.
+- The tree's text fades by about 30% while the cursor is in an editor window.
+- Indent steps are 2 cells wide.
+
 ### Changed (tree filter)
 - The tree's filter and prompt popups are a soft bar in the panel's tone with an invisible border and a dim title, so they blend in instead of standing out.
 

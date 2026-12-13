@@ -404,6 +404,20 @@ end
 -- The command line is hidden when unused
 check(vim.o.cmdheight == 0 and vim.o.laststatus == 3, 'cmdheight 0 needs the global status bar')
 
+-- Tree style: folder colours, focus dimming
+do
+  local tree = require 'util.tree'
+  check(tree.folder_highlight 'src/main/java/com/acme' == 'NeoTreeFolderSrc', 'merged src rows take the src colour')
+  check(tree.folder_highlight 'test' == 'NeoTreeFolderTest', 'test folders have their own colour')
+  check(tree.folder_highlight 'docs' == 'NeoTreeFolderMuted', 'other folders share one muted colour')
+  local function fg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).fg end
+  vim.api.nvim_set_hl(0, 'NeoTreeDirectoryName', { fg = 0xb8bb26 })
+  tree.highlights()
+  vim.cmd 'enew'
+  tree.focus_changed()
+  check(fg 'NeoTreeDirectoryName' ~= 0xb8bb26, 'tree names dim while the editor has focus')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

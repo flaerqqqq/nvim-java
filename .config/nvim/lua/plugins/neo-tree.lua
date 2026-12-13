@@ -19,6 +19,7 @@ require('neo-tree').setup {
     indent = {
       with_markers = false,
       with_expanders = true,
+      indent_size = 2,
       padding = 1,
       expander_collapsed = glyph(0xf460, '>'),
       expander_expanded = glyph(0xf47c, 'v'),
@@ -30,27 +31,27 @@ require('neo-tree').setup {
         if not (ok and mini) then return end
         if node.type == 'directory' then
           -- Hollow folder when closed, open folder when open; the colour still follows the folder name
-          local _, hl = mini.get('directory', vim.fs.basename(node.name))
           icon.text = node:is_expanded() and glyph(0xf115, '-') or glyph(0xf114, '+')
-          icon.highlight = hl
+          icon.highlight = require('util.tree').folder_highlight(node.name)
         elseif node.type == 'file' then
           icon.text, icon.highlight = mini.get('file', node.name)
         end
       end,
     },
-    modified = { symbol = '●' },
+    modified = { symbol = '○' },
+    diagnostics = { symbols = { hint = '●', info = '●', warn = '●', error = '●' } },
     name = { use_git_status_colors = true, highlight_opened_files = true },
     git_status = {
       symbols = {
-        added = '+',
-        modified = '~',
-        deleted = '-',
-        renamed = 'r',
-        untracked = '?',
+        added = '●',
+        modified = '●',
+        deleted = '●',
+        renamed = '●',
+        untracked = '●',
         ignored = '',
         unstaged = '',
         staged = '',
-        conflict = '!',
+        conflict = '●',
       },
     },
   },
@@ -76,6 +77,7 @@ require('neo-tree').setup {
         'container',
         content = {
           { 'name', zindex = 10 },
+          { 'current_file', zindex = 20, align = 'right' },
           { 'modified', zindex = 20, align = 'right' },
           { 'diagnostics', zindex = 20, align = 'right' },
           { 'git_status', zindex = 10, align = 'right' },
@@ -96,7 +98,7 @@ require('neo-tree').setup {
       hide_dotfiles = false,
       hide_gitignored = false,
     },
-    components = { name = require('util.tree').name_component },
+    components = { name = require('util.tree').name_component, current_file = require('util.tree').current_file_component },
     commands = {
       delete = function(state) require('util.tree').delete(state) end,
       copy_path = function(state) require('util.tree').copy_path(state) end,
@@ -127,9 +129,29 @@ require('neo-tree').setup {
 
 vim.keymap.set('n', '<leader>e', '<cmd>Neotree toggle<CR>', { desc = 'Toggle file tree', silent = true })
 
--- Panel shade, quiet chevrons and dim names follow the active theme
-require('util.tree').highlights()
-vim.api.nvim_create_autocmd('ColorScheme', {
-  group = vim.api.nvim_create_augroup('tree-highlights', { clear = true }),
-  callback = function() require('util.tree').highlights() end,
+-- Panel shade, quiet chevrons, dim names and the focus dimming follow the active theme
+local tree = require 'util.tree'
+tree.highlights()
+local group = vim.api.nvim_create_augroup('tree-highlights', { clear = true })
+vim.api.nvim_create_autocmd('ColorScheme', { group = group, callback = function() tree.highlights() end })
+vim.api.nvim_create_autocmd({ 'WinEnter', 'BufEnter' }, { group = group, callback = function() tree.focus_changed() end })
+
+-- The tree window: an accent bar on the cursor row, set when the window shows a tree
+vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
+  group = group,
+  pattern = 'neo-tree',
+  callback = function(ev)
+    for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+      vim.wo[win].statuscolumn = "%{%v:relnum==0 ? '%#NeoTreeAccent#▏' : ' '%}"
+    end
+  end,
+})
+
+-- The mark for the file open in the editor follows buffer changes
+vim.api.nvim_create_autocmd('BufEnter', {
+  group = group,
+  callback = function(ev)
+    if vim.bo[ev.buf].buftype ~= '' or vim.bo[ev.buf].filetype == 'neo-tree' then return end
+    vim.schedule(function() pcall(require('neo-tree.sources.manager').redraw, 'filesystem') end)
+  end,
 })

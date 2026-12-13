@@ -27,6 +27,20 @@ function M.highlights()
   set('NeoTreeDotfile', { fg = 0x7c6f64 })
   set('NeoTreeGitIgnored', { fg = 0x7c6f64 })
   set('NeoTreeRootName', { bold = true })
+  set('NeoTreeAccent', { fg = 0xfabd2f })
+  set('NeoTreeCurrentFile', { fg = 0x8ec07c })
+  set('NeoTreeFolderMuted', { fg = 0x7a8f94 })
+  set('NeoTreeFolderSrc', { fg = 0x98971a })
+  set('NeoTreeFolderTest', { fg = 0xd79921 })
+  set('NeoTreeCursorLine', { bg = shade(bg, 1.5), bold = true })
+  -- Git status is a coloured dot: quiet, but the kind is readable
+  set('NeoTreeGitAdded', { fg = 0xb8bb26 })
+  set('NeoTreeGitModified', { fg = 0xfabd2f })
+  set('NeoTreeGitRenamed', { fg = 0x83a598 })
+  set('NeoTreeGitDeleted', { fg = 0xfb4934 })
+  set('NeoTreeGitConflict', { fg = 0xfb4934, bold = true })
+  set('NeoTreeGitUntracked', { fg = 0x928374 })
+  set('NeoTreeModified', { fg = 0xfabd2f })
   -- The filter and prompt popups are a soft bar of the panel's own tone: no visible border, no bright title
   local bar = shade(bg, 1.3)
   set('NeoTreeFloatNormal', { bg = bar })
@@ -34,6 +48,92 @@ function M.highlights()
   set('NeoTreeFloatTitle', { fg = 0x7c6f64, bg = bar })
   set('NeoTreeTitleBar', { fg = 0x7c6f64, bg = bar })
   set('NeoTreeFilterTerm', { fg = 0xebdbb2, bg = bar, bold = true })
+  M.remember_full_colours(panel)
+  M.focus_changed()
+end
+
+--- Highlight groups that fade when the cursor is in the editor, with their full-strength colours
+local fading = {
+  'NeoTreeFileName',
+  'NeoTreeFileNameOpened',
+  'NeoTreeDirectoryName',
+  'NeoTreeRootName',
+  'NeoTreeDimText',
+  'NeoTreeDotfile',
+  'NeoTreeGitAdded',
+  'NeoTreeGitModified',
+  'NeoTreeGitRenamed',
+  'NeoTreeGitDeleted',
+  'NeoTreeGitConflict',
+  'NeoTreeGitUntracked',
+  'NeoTreeGitIgnored',
+  'NeoTreeExpander',
+  'NeoTreeFolderMuted',
+  'NeoTreeFolderSrc',
+  'NeoTreeFolderTest',
+  'NeoTreeCurrentFile',
+}
+---@type table<string, table>
+local full = {}
+local panel_bg
+
+---@param panel integer
+function M.remember_full_colours(panel)
+  panel_bg = panel
+  for _, name in ipairs(fading) do
+    local def = vim.api.nvim_get_hl(0, { name = name, link = false })
+    -- neo-tree defines some groups later; skip those until they exist so they are never cleared
+    if def.fg then full[name] = def end
+  end
+end
+
+--- Mix two colours; `amount` is how much of `b` to use
+---@param a integer
+---@param b integer
+---@param amount number
+---@return integer
+local function mix(a, b, amount)
+  local bit = require 'bit'
+  local function channel(shift)
+    local x, y = bit.band(bit.rshift(a, shift), 255), bit.band(bit.rshift(b, shift), 255)
+    return math.floor(x + (y - x) * amount + 0.5)
+  end
+  return bit.lshift(channel(16), 16) + bit.lshift(channel(8), 8) + channel(0)
+end
+
+--- The tree's text is a little dimmer while the cursor is in an editor window
+function M.focus_changed()
+  if not panel_bg then return end
+  local focused = vim.bo.filetype == 'neo-tree'
+  for name, def in pairs(full) do
+    local fg = def.fg
+    if fg and not focused then fg = mix(fg, panel_bg, 0.3) end
+    local copy = vim.deepcopy(def)
+    copy.fg = fg
+    vim.api.nvim_set_hl(0, name, copy)
+  end
+end
+
+--- Folders share one muted colour; `src`, `test` and the like keep their own
+---@param name string
+---@return string highlight group
+function M.folder_highlight(name)
+  -- A merged package row (src/main/java/...) takes the colour of its first segment
+  local first = name:match '^[^/]+'
+  if first == 'src' or first == 'main' then return 'NeoTreeFolderSrc' end
+  if first == 'test' or first == 'tests' then return 'NeoTreeFolderTest' end
+  return 'NeoTreeFolderMuted'
+end
+
+--- Marks the file that is open in the editor, even when the cursor is elsewhere in the tree
+function M.current_file_component(_, node)
+  if node.type ~= 'file' then return nil end
+  for _, win in ipairs(vim.api.nvim_list_wins()) do
+    local buf = vim.api.nvim_win_get_buf(win)
+    if vim.bo[buf].buftype == '' and vim.bo[buf].filetype ~= 'neo-tree' and vim.api.nvim_buf_get_name(buf) == node.path then
+      return { text = '◆', highlight = 'NeoTreeCurrentFile' }
+    end
+  end
 end
 
 ---@type table<string, {at: number, branch: string}>
