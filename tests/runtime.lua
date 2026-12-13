@@ -416,6 +416,9 @@ do
   vim.cmd 'enew'
   tree.focus_changed()
   check(fg 'NeoTreeDirectoryName' ~= 0xb8bb26, 'tree names dim while the editor has focus')
+  local normal_fg = vim.api.nvim_get_hl(0, { name = 'Normal' }).fg
+  check(fg 'NeoTreeFileName' ~= normal_fg, 'file names fade too, not only folders')
+  vim.cmd 'bwipeout!'
 end
 
 -- Every user-visible mapping in normal mode must carry a description for which-key.
