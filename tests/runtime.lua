@@ -384,6 +384,12 @@ do
   check(vim.o.signcolumn == 'yes:1', 'the sign column is one cell wide')
 end
 
+-- Indent guides are hairlines, including the scope guide
+do
+  local cfg = require('snacks').config.indent
+  check(cfg.indent.char == '▏' and cfg.scope.char == '▏', 'indent and scope guides must both use the one-eighth block')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
