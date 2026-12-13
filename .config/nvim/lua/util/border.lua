@@ -11,8 +11,15 @@ function M.nvim() return vim.g.have_nerd_font and M.chars or 'single' end
 ---@return string value for the 'winborder' option
 function M.winborder() return vim.g.have_nerd_font and table.concat(M.chars, ',') or 'single' end
 
---- Quiet grey lines on the float's own background
+--- Quiet grey lines on the float's own background, and the window separator as a band in the tree's darker shade
 function M.highlights()
+  local normal = vim.api.nvim_get_hl(0, { name = 'Normal', link = false })
+  if normal.bg then
+    local bit = require 'bit'
+    local function darker(shift) return math.floor(bit.band(bit.rshift(normal.bg, shift), 255) * 0.85 + 0.5) end
+    local band = bit.lshift(darker(16), 16) + bit.lshift(darker(8), 8) + darker(0)
+    vim.api.nvim_set_hl(0, 'WinSeparator', { fg = band, bg = band })
+  end
   local float = vim.api.nvim_get_hl(0, { name = 'NormalFloat', link = false })
   -- Telescope keeps the theme's own border colour; every other float gets the quiet grey
   local original = vim.api.nvim_get_hl(0, { name = 'FloatBorder', link = false })

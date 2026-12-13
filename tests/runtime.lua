@@ -461,6 +461,15 @@ do
   vim.cmd 'only'
 end
 
+-- Splits are colour bands without line characters
+do
+  local fill = vim.opt.fillchars:get()
+  check(fill.vert == ' ' and fill.horiz == ' ' and fill.verthoriz == ' ', 'separators have no line characters')
+  local sep = vim.api.nvim_get_hl(0, { name = 'WinSeparator', link = false })
+  local normal = vim.api.nvim_get_hl(0, { name = 'Normal', link = false }).bg
+  check(sep.bg and sep.bg ~= normal and sep.fg == sep.bg, 'the separator band is its own shade')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

@@ -68,8 +68,9 @@ vim.o.cmdheight = 0
 -- One global status bar for the whole screen: no window, including the file tree, has a bar of its own
 vim.o.laststatus = 3
 
--- Window separators: a one-eighth block draws a hairline instead of the box-drawing line, which is about twice as thick in most fonts
-vim.opt.fillchars:append { vert = '▏' }
+-- Window separators are a plain one-cell colour band (see util/border.lua) with no line characters, so there is nothing thick,
+-- off-centre, or crossing where splits meet
+vim.opt.fillchars:append { vert = ' ', horiz = ' ', horizup = ' ', horizdown = ' ', vertleft = ' ', vertright = ' ', verthoriz = ' ' }
 
 -- Preview substitutions live, as you type!
 vim.o.inccommand = 'split'

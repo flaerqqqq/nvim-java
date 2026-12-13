@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (split lines)
+- Window separators are a one-cell band in the tree's darker shade with no line characters (the one-eighth bar sat off-centre and looked attached to the explorer). Junctions where splits meet are blank too.
+
 ### Added (version guard)
 - `init.lua` stops with a clear message on Neovim older than 0.12 (the system 0.11 failed on `winborder` with `E474`).
 
