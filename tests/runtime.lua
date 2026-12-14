@@ -661,6 +661,17 @@ do
   check(tree_window() == nil, '<leader>u closes the undo history again')
 end
 
+-- Java keys also exist in Maven and Gradle build files
+do
+  local found = {}
+  for _, ac in ipairs(vim.api.nvim_get_autocmds { group = 'java-build-files', event = 'BufReadPost' }) do
+    found[ac.pattern] = true
+  end
+  for _, name in ipairs { 'pom.xml', 'build.gradle', 'build.gradle.kts', 'settings.gradle', 'settings.gradle.kts' } do
+    check(found[name], ('the Java server attaches to %s'):format(name))
+  end
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Fixed (Java keys in build files)
+- `<leader>jp` (refresh project), `<leader>jb` (build workspace) and the other Java keys now exist in `pom.xml`, `build.gradle(.kts)` and `settings.gradle(.kts)`, not only in Java files. The Java server attaches to these files too.
+
 ### Changed (undo history width)
 - The undo history window is a third of the screen wide (at least 50 columns) instead of the built-in 30, and no breadcrumb is shown in it.
 - The undo history buffer is a scratch buffer from the start. The built-in code named a normal buffer "Undo tree for <file>" for a moment, which neo-tree could take for a file and try to reveal (`[Neo-tree ERROR] ENOENT: ... Undo tree for src/main`). I could not reproduce the error headless, so this removes the cause I found rather than a confirmed one.

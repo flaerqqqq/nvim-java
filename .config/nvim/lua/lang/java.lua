@@ -100,6 +100,15 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function(ev) start(ev.buf) end,
 })
 
+-- Build files get the Java server too, so the Java keys (refresh project, build workspace, restart) work in them:
+-- the jdtls commands run against the buffer they are called from
+vim.api.nvim_create_autocmd('BufReadPost', {
+  group = vim.api.nvim_create_augroup('java-build-files', { clear = true }),
+  pattern = { 'pom.xml', 'build.gradle', 'build.gradle.kts', 'settings.gradle', 'settings.gradle.kts' },
+  desc = 'Attach the Java server to Maven and Gradle build files',
+  callback = function(ev) start(ev.buf) end,
+})
+
 -- Java is the focus: install the server at first launch without waiting for a Java file
 vim.api.nvim_create_autocmd('VimEnter', {
   once = true,
