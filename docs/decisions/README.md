@@ -10,3 +10,4 @@ One file per decision, numbered, never rewritten. A changed decision gets a new 
 | [0004](0004-small-tools.md) | Editing helpers and small tools | Accepted |
 | [0005](0005-jdtls-install-outside-mason.md) | Install jdtls from Eclipse milestones, not Mason | Accepted |
 | [0006](0006-snacks-explorer.md) | Snacks explorer tried, neo-tree restored (amends 0002) | Superseded |
+| [0007](0007-snacks-picker.md) | Snacks picker replaces Telescope | Accepted |

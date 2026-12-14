@@ -55,8 +55,16 @@ for _, rel in ipairs {
   vim.fn.mkdir(vim.fs.dirname(tmp .. '/' .. rel), 'p')
   vim.fn.writefile({ 'needle' }, tmp .. '/' .. rel)
 end
+-- The finder's scope is a list of exclude globs; run it through rg the way snacks does
 local function rg_files(show_ignored)
-  local cmd = vim.list_extend({ 'rg', '--files', '--no-require-git', '--color=never' }, picker.rg_scope(show_ignored))
+  local cmd = { 'rg', '--files', '--no-require-git', '--color=never', '--hidden' }
+  local fake = { opts = { ignored = show_ignored, exclude = nil }, list = { set_target = function() end }, find = function() end }
+  fake.opts.ignored = not show_ignored -- show_all flips it, so start from the opposite state
+  picker.show_all(fake)
+  if fake.opts.ignored then table.insert(cmd, '--no-ignore') end
+  for _, glob in ipairs(fake.opts.exclude) do
+    vim.list_extend(cmd, { '-g', '!' .. glob })
+  end
   local result = vim.system(cmd, { cwd = tmp, text = true }):wait()
   local files = vim.split(vim.trim(result.stdout), '\n', { trimempty = true })
   table.sort(files)
@@ -76,10 +84,10 @@ check(
 )
 picker.files()
 vim.wait(300)
-check(vim.bo.filetype == 'TelescopePrompt', 'files picker must open a Telescope prompt')
+check(#Snacks.picker.get() == 1 and vim.bo.filetype == 'snacks_picker_input', 'files picker must open a snacks prompt')
 vim.api.nvim_feedkeys(vim.keycode '<Esc>', 'x', false)
-vim.wait(100)
-check(vim.bo.filetype ~= 'TelescopePrompt', '<Esc> must close the picker in one press')
+vim.wait(200)
+check(#Snacks.picker.get() == 0, '<Esc> must close the picker in one press')
 vim.cmd 'cd -'
 
 -- Java environment (docs/ROADMAP.md feature 4): version detection and JDK selection on fake projects and JDKs.
@@ -393,7 +401,6 @@ end
 -- Hairline borders on floating windows
 do
   check(vim.o.winborder:find('▏', 1, true) ~= nil, 'winborder must be the hairline set')
-  check(require('telescope.config').values.borderchars[4] ~= '▏', "finders keep telescope's own borders")
   check(vim.api.nvim_get_hl(0, { name = 'FloatBorder' }).fg == require('util.theme').fg 'Comment', "float borders take the theme's comment colour")
   local buf = vim.api.nvim_create_buf(false, true)
   local win = vim.api.nvim_open_win(buf, false, { relative = 'editor', row = 1, col = 1, width = 10, height = 2 })
@@ -511,36 +518,22 @@ do
   vim.cmd 'enew'
 end
 
--- Finder look: borderless panels in theme shades, caret bar, preview only for text search
+-- Finder look: compact dropdown, wide layout with preview for text search, borderless shades of the theme
 do
-  local cfg = require('telescope.config').values
-  check(cfg.layout_strategy == 'center' and cfg.selection_caret == '▏', 'finders are a compact dropdown with a caret bar')
-  check(cfg.border and cfg.borderchars[1] == ' ', 'finder borders are blank, not drawn')
-  check(require('telescope.config').pickers.live_grep.layout_strategy == 'horizontal', 'text search shows a preview beside the results')
   local style = require 'util.finder_style'
-  local deep = 'src/main/java/com/acme/App.java'
-  check(style.path_display({ results_width = 80 }, deep) == 'App.java  src/main/java/com/acme/', 'a path that fits is shown whole')
-  check(
-    style.path_display({ results_width = 30 }, deep) == 'App.java  src/../com/acme/',
-    'a path that does not fit keeps the first folder and as many last folders as fit'
-  )
-  check(style.path_display({ results_width = 24 }, deep) == 'App.java  src/../', 'a narrower window keeps only the first folder')
-  check(style.path_display({ results_width = 24 }, 'App.java') == 'App.java', 'a file in the root has no folder part')
-  check(
-    style.path_display({ results_width = 80 }, vim.fn.expand '~/nonexistent-dir/acme/App.java') == 'App.java  ~/nonexistent-dir/acme/',
-    'a path outside any project is shown from the home folder'
-  )
-  local root = vim.fs.root(vim.uv.cwd(), '.git')
-  check(
-    style.project_path(root .. '/.config/nvim') == vim.fs.basename(root) .. '/.config/nvim' and style.project_path(root) == vim.fs.basename(root),
-    'outside paths start at the project name'
-  )
-  check(style.fit('src/main', 4) == 'src/main', 'two folders are never shortened')
-  check(style.fit('~/dev/projects/gym/src/main/java/com/gym/controller', 30) == '~/../java/com/gym/controller', 'the middle shrinks gradually, not all at once')
+  local opts = style.options()
+  check(opts.layout == 'dropdown' and opts.layouts.dropdown.hidden[1] == 'preview', 'finders are a compact dropdown with the preview off')
+  check(opts.sources.grep.layout == 'wide' and opts.sources.lsp_references.layout == 'wide', 'text search and references show a preview beside the results')
+  check(opts.formatters.file.filename_first and opts.formatters.file.truncate == 'center', 'file rows show the name first and shorten long paths in the middle')
+  -- snacks installs vim.ui.select on UIEnter, which a headless run never reaches, so only the setting is checked
+  check(Snacks.config.picker.ui_select == true and Snacks.config.picker.enabled == true, 'vim.ui.select is set to use the finder')
   local theme = require 'util.theme'
-  local prompt = vim.api.nvim_get_hl(0, { name = 'TelescopePromptNormal', link = false }).bg
-  local results = vim.api.nvim_get_hl(0, { name = 'TelescopeResultsNormal', link = false }).bg
+  local prompt = vim.api.nvim_get_hl(0, { name = 'SnacksPickerInput', link = false }).bg
+  local results = vim.api.nvim_get_hl(0, { name = 'SnacksPickerList', link = false }).bg
   check(prompt and results and prompt ~= results and results ~= theme.bg 'Normal', 'prompt bar and results are distinct shades of the theme')
+  for _, key in ipairs { '<Space><Space>', '<Space>/', '<Space>fd', '<Space>fs' } do
+    check(vim.fn.maparg(key, 'n') ~= '', ('finder key %s must exist'):format(key))
+  end
 end
 
 -- Compatibility with removed Neovim APIs: vim.F.if_nil keeps working and does not warn

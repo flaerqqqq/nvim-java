@@ -11,10 +11,10 @@ local M = {}
 M.tools = {
   { exe = 'git', required = true, why = 'plugin management (vim.pack), git signs' },
   { exe = 'rg', required = true, why = 'project grep' },
-  { exe = 'fd', alt = 'fdfind', required = true, why = 'file and directory pickers' },
+  { exe = 'fd', alt = 'fdfind', required = true, why = 'file and directory finders' },
   { exe = 'curl', required = false, why = 'downloads the Java language server' },
   { exe = 'tar', required = false, why = 'unpacks the Java language server' },
-  { exe = 'make', required = false, why = 'builds telescope-fzf-native and LuaSnip regex support' },
+  { exe = 'make', required = false, why = 'builds LuaSnip regex support' },
   { exe = 'java', required = false, why = 'Java language server and projects' },
   { exe = 'mvn', required = false, why = 'Maven projects' },
   { exe = 'node', required = false, why = 'JavaScript/TypeScript tooling, several language servers' },

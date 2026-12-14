@@ -88,7 +88,7 @@ function M.attach(bufnr)
   map(
     'n',
     '<leader>fj',
-    function() require('telescope.builtin').lsp_dynamic_workspace_symbols { prompt_title = 'Java classes', symbols = { 'class', 'interface', 'enum' } } end,
+    function() Snacks.picker.lsp_workspace_symbols { title = 'Java classes', filter = { default = { 'Class', 'Interface', 'Enum' } } } end,
     '[F]ind [J]ava class (project, dependencies, JDK)'
   )
 

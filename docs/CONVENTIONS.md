@@ -44,7 +44,7 @@ Layout decision and rationale: ADR 0001 (`docs/decisions/`).
 | Neovim | 0.12.x (minimum 0.12.6 tested) | `~/.local/bin/nvim-012`, override with `NVIM_BIN` |
 | stylua | 2.x | `cargo install stylua --locked` |
 | git | any recent | system |
-| ripgrep, fd | any recent | system (used by Telescope) |
+| ripgrep, fd | any recent | system (used by the snacks finder) |
 | JDK | 21+ (for jdtls when Java support lands) | system or SDKMAN |
 
 Platform: Linux is the primary target. Code must not break on macOS, so use `vim.fn.stdpath(...)` and `vim.fs.joinpath`, not hardcoded home paths. Windows is not a target.

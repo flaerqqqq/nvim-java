@@ -20,6 +20,11 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (snacks picker replaces Telescope)
+- All finders now run on `snacks.picker` (ADR 0007): files, text search, buffers, recent files, symbols, problems, directories, help, keymaps, commands, LSP lists, and `vim.ui.select`. Keys are unchanged; `<a-i>` shows ignored files and build output, `<a-p>` toggles the preview, `<a-h>` shows hidden files.
+- Removed telescope.nvim, telescope-ui-select.nvim and telescope-fzf-native.nvim (plenary.nvim stays for neo-tree). Long paths shorten in the middle (`src/…/acme/app`) and paths outside the working directory start at their project's name.
+- `plugins/indent.lua` became `plugins/snacks.lua` and `plugins/telescope.lua` became `plugins/finder.lua`.
+
 ### Fixed (Neovim 0.15 readiness)
 - `core/compat.lua` points `vim.F.if_nil` at `vim.nonnil` on Neovim versions that have it. The old name is deprecated and removed in 0.15, and plenary.nvim and telescope-ui-select.nvim (code actions and every other `vim.ui.select` menu) still call it with no upstream fix.
 

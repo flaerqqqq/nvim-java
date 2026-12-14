@@ -4,14 +4,14 @@
 
 1. `init.lua` enables `vim.loader`, sets the leaders, then `require 'core'` and `require 'plugins'`.
 2. `lua/core/` (loaded by `core/init.lua` in fixed order): `options`, `keymaps`, `diagnostics`, `autocmds`, and `pack`. `core/health.lua` backs `:checkhealth core` and the startup warning (the `PackChanged` build hooks, which must exist before any plugin is installed).
-3. `lua/plugins/init.lua` requires one module per feature in an explicit order (guess-indent, gitsigns, which-key, colorscheme, todo-comments, mini, telescope, lsp, conform, completion, treesitter). Each module calls `vim.pack.add` and configures the plugin right after. Optional modules (debug, indent_line, lint, autopairs, neo-tree) are in the same directory with their `require` line commented out.
+3. `lua/plugins/init.lua` requires one module per feature in an explicit order (guess-indent, gitsigns, which-key, colorscheme, todo-comments, mini, snacks, finder, lsp, conform, completion, treesitter). Each module calls `vim.pack.add` and configures the plugin right after. Optional modules (debug, indent_line, lint, autopairs, neo-tree) are in the same directory with their `require` line commented out.
 4. `lua/lang/` holds language modules: `java*.lua` (jdtls, JDK selection, templates flow) and `tools.lua` (on-demand tools for every other language). `lua/util/` holds shared helpers (`gh`).
 
 ## Plugin management
 
 - Manager: built-in `vim.pack` (Neovim 0.12+).
 - Lock file: `nvim-pack-lock.json` at the config root, tracked in git.
-- Install and update hooks run from the `PackChanged` autocommand in `lua/core/pack.lua` (for example, `make` for `telescope-fzf-native.nvim`, `make install_jsregexp` for LuaSnip).
+- Install and update hooks run from the `PackChanged` autocommand in `lua/core/pack.lua` (for example, `make install_jsregexp` for LuaSnip).
 - Update: `:lua vim.pack.update()`. Review the lock file diff before committing.
 
 ## Feature map
@@ -19,7 +19,7 @@
 | Area | Plugins | Where | Status |
 | --- | --- | --- | --- |
 | Options / keymaps / diagnostics | — | `lua/core/` | active |
-| Fuzzy finder | telescope, telescope-fzf-native, telescope-ui-select | `lua/plugins/telescope.lua` | active |
+| Fuzzy finder, indent guides | snacks.nvim (picker, indent) | `lua/plugins/snacks.lua`, `lua/plugins/finder.lua`, `lua/util/picker.lua`, `lua/util/finder_style.lua` | active |
 | LSP | nvim-lspconfig, mason, mason-lspconfig, mason-tool-installer, fidget | `lua/plugins/lsp.lua` | active |
 | Formatting | conform.nvim | `lua/plugins/conform.lua` | active |
 | Completion | blink.cmp, LuaSnip | `lua/plugins/completion.lua` | active |

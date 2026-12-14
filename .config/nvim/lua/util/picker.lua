@@ -1,67 +1,32 @@
--- Telescope helpers: ignore rules with a toggle, and a reusable directory picker.
+-- Finder helpers on snacks.picker: ignore rules with a toggle, file and text finders, and a reusable directory picker.
 local M = {}
 
--- Build output and dependency directories hidden from file and text pickers.
+-- Build output and dependency directories hidden from file and text finders.
 M.ignored_dirs = { 'target', 'build', 'out', '.gradle', 'node_modules', '.git' }
 M.ignored_files = { '*.class' }
 
----@param show_ignored boolean
----@return string[] rg arguments that limit or expand the search
-function M.rg_scope(show_ignored)
-  local args = { '--hidden' }
-  if show_ignored then
-    vim.list_extend(args, { '--no-ignore', '-g', '!.git' })
-    return args
-  end
-  for _, name in ipairs(M.ignored_dirs) do
-    vim.list_extend(args, { '-g', '!' .. name })
-  end
-  for _, glob in ipairs(M.ignored_files) do
-    vim.list_extend(args, { '-g', '!' .. glob })
-  end
-  return args
+---@return string[] glob patterns the finders exclude
+function M.excludes() return vim.list_extend(vim.deepcopy(M.ignored_dirs), M.ignored_files) end
+
+--- `<a-i>` in a finder: show or hide everything the project ignores (git-ignored files, build output, dependencies)
+---@param picker table snacks picker
+function M.show_all(picker)
+  picker.opts.ignored = not picker.opts.ignored
+  picker.opts.exclude = picker.opts.ignored and { '.git' } or M.excludes()
+  picker.list:set_target()
+  picker:find()
 end
 
----@param opts { title: string, show_ignored: boolean, default_text?: string, reopen: fun(opts: table), attach_mappings?: fun(map: function) }
-local function with_toggle(opts, pick)
-  local actions = require 'telescope.actions'
-  local action_state = require 'telescope.actions.state'
-  pick {
-    prompt_title = opts.title .. (opts.show_ignored and ' (all files)' or ''),
-    default_text = opts.default_text,
-    attach_mappings = function(prompt_bufnr, map)
-      map({ 'i', 'n' }, '<M-i>', function()
-        local text = action_state.get_current_line()
-        actions.close(prompt_bufnr)
-        opts.reopen { show_ignored = not opts.show_ignored, default_text = text }
-      end, { desc = 'Toggle ignored files' })
-      return true
-    end,
-  }
-end
+--- Options shared by the file and text finders
+---@param opts? table
+---@return table
+local function scoped(opts) return vim.tbl_extend('force', { hidden = true, ignored = false, exclude = M.excludes() }, opts or {}) end
 
----@param opts? { show_ignored?: boolean, default_text?: string }
-function M.files(opts)
-  opts = vim.tbl_extend('force', { show_ignored = false }, opts or {})
-  opts.title = 'Files'
-  opts.reopen = M.files
-  with_toggle(opts, function(extra)
-    local cmd = vim.list_extend({ 'rg', '--files', '--color=never' }, M.rg_scope(opts.show_ignored))
-    require('telescope.builtin').find_files(vim.tbl_extend('force', extra, { find_command = cmd }))
-  end)
-end
+---@param opts? table snacks files options
+function M.files(opts) Snacks.picker.files(scoped(opts)) end
 
----@param opts? { show_ignored?: boolean, default_text?: string }
-function M.grep(opts)
-  opts = vim.tbl_extend('force', { show_ignored = false }, opts or {})
-  opts.title = 'Grep'
-  opts.reopen = M.grep
-  with_toggle(opts, function(extra)
-    require('telescope.builtin').live_grep(vim.tbl_extend('force', extra, {
-      additional_args = function() return M.rg_scope(opts.show_ignored) end,
-    }))
-  end)
-end
+---@param opts? table snacks grep options
+function M.grep(opts) Snacks.picker.grep(scoped(opts)) end
 
 ---@return string directory of the tree node under the cursor if the tree is focused, otherwise of the current file
 function M.context_dir()
@@ -103,54 +68,28 @@ end
 
 --- Pick a directory. The context directory (see `context_dir`) is listed first.
 --- Shared by "find directory" and the New file flow.
----@param opts { title: string, on_select: fun(dir: string), show_ignored?: boolean, default_text?: string }
+---@param opts { title: string, on_select: fun(dir: string), show_ignored?: boolean }
 function M.pick_directory(opts)
-  local pickers = require 'telescope.pickers'
-  local finders = require 'telescope.finders'
-  local conf = require('telescope.config').values
-  local actions = require 'telescope.actions'
-  local action_state = require 'telescope.actions.state'
-
-  local show_ignored = opts.show_ignored or false
   local context = M.context_dir()
-  local results = { context }
-  for _, dir in ipairs(M.list_dirs(show_ignored)) do
-    if dir ~= context then table.insert(results, dir) end
-  end
-  local cwd = vim.uv.cwd() .. '/'
-
-  pickers
-    .new({}, {
-      prompt_title = opts.title .. (show_ignored and ' (all)' or ''),
-      default_text = opts.default_text,
-      finder = finders.new_table {
-        results = results,
-        entry_maker = function(dir)
-          -- Paths inside the working directory are relative to it; anywhere else they start at their project's name
-          local full = dir:sub(1, #cwd) == cwd and dir:sub(#cwd + 1) or require('util.finder_style').project_path(dir)
-          full = full:gsub('/$', '')
-          -- Matching still sees the whole path; the shown text is shortened only when it would not fit the window
-          local finder_style = require 'util.finder_style'
-          return { value = dir, display = require('util.finder_style').fit(full, finder_style.results_width() - 4), ordinal = full }
-        end,
-      },
-      sorter = conf.generic_sorter {},
-      previewer = false,
-      attach_mappings = function(prompt_bufnr, map)
-        actions.select_default:replace(function()
-          local entry = action_state.get_selected_entry()
-          actions.close(prompt_bufnr)
-          if entry then opts.on_select(entry.value) end
-        end)
-        map({ 'i', 'n' }, '<M-i>', function()
-          local text = action_state.get_current_line()
-          actions.close(prompt_bufnr)
-          M.pick_directory(vim.tbl_extend('force', opts, { show_ignored = not show_ignored, default_text = text }))
-        end, { desc = 'Toggle ignored directories' })
-        return true
-      end,
-    })
-    :find()
+  Snacks.picker.pick {
+    source = 'directories',
+    title = opts.title,
+    ignored = opts.show_ignored or false,
+    exclude = (opts.show_ignored and { '.git' }) or M.excludes(),
+    format = 'file',
+    preview = 'directory',
+    finder = function(_, ctx)
+      local items = { { text = context, file = context, dir = true } }
+      for _, dir in ipairs(M.list_dirs(ctx.picker.opts.ignored)) do
+        if dir ~= context then table.insert(items, { text = dir, file = dir, dir = true }) end
+      end
+      return items
+    end,
+    confirm = function(picker, item)
+      picker:close()
+      if item then opts.on_select(item.file) end
+    end,
+  }
 end
 
 --- Find a directory and reveal it in the file tree.

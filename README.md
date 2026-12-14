@@ -5,7 +5,7 @@ Personal Neovim configuration, started from [kickstart.nvim](https://github.com/
 ## Requirements
 
 - **Neovim 0.12.x** (the config uses `vim.pack`, which is not in 0.11). This machine uses `~/.local/bin/nvim-012`.
-- `git`, `make`, a C compiler (Treesitter parsers), `ripgrep`, `fd` (Telescope).
+- `git`, `make`, a C compiler (Treesitter parsers), `ripgrep`, `fd` (finder).
 - A JDK for Java work.
 
 ## Layout

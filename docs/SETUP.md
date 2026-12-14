@@ -15,7 +15,7 @@ Nothing outside this repository is required: no external scripts, no terminal or
 | A Nerd Font in the terminal (for example JetBrainsMono Nerd Font) | file and symbol icons; without one set `nerd_font = false` in `lua/local.lua` | recommended |
 | curl, tar | downloads the Java language server and the Lombok agent at first launch | for Java |
 | `trash-put` (trash-cli), `trash`, or `gio` | the file tree's delete moves files to the trash; without one it deletes permanently after a warning | optional |
-| make, a C compiler | builds `telescope-fzf-native` and LuaSnip regex support | recommended |
+| make, a C compiler | builds LuaSnip regex support | recommended |
 | JDK 21 or newer | Java language server (projects may target other versions) | for Java |
 | Maven (`mvn`) | Maven projects | for Java |
 | Node.js | JavaScript, TypeScript, and several language servers | for those languages |
