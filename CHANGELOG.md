@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Fixed (Neovim 0.15 readiness)
+- `core/compat.lua` points `vim.F.if_nil` at `vim.nonnil` on Neovim versions that have it. The old name is deprecated and removed in 0.15, and plenary.nvim and telescope-ui-select.nvim (code actions and every other `vim.ui.select` menu) still call it with no upstream fix.
+
 ### Changed (paths start at the project)
 - Finder paths outside the working directory, and the project row of the directory finder, now start at the project's name (`gym-app/../controller`) instead of `~`. Outside any git project they still start at `~`.
 

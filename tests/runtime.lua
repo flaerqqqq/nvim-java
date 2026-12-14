@@ -543,6 +543,12 @@ do
   check(prompt and results and prompt ~= results and results ~= theme.bg 'Normal', 'prompt bar and results are distinct shades of the theme')
 end
 
+-- Compatibility with removed Neovim APIs: vim.F.if_nil keeps working and does not warn
+do
+  check(vim.F.if_nil(nil, 1) == 1 and vim.F.if_nil(false, 1) == false and vim.F.if_nil(nil, nil, 3) == 3, 'vim.F.if_nil keeps its meaning')
+  if vim.nonnil then check(vim.F.if_nil == vim.nonnil, 'vim.F.if_nil points at vim.nonnil, so it survives its removal') end
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
