@@ -542,6 +542,9 @@ do
   if vim.nonnil then check(vim.F.if_nil == vim.nonnil, 'vim.F.if_nil points at vim.nonnil, so it survives its removal') end
 end
 
+-- Startup stays quiet when the Spring tools are not installed
+check(not vim.fn.execute('messages'):find('Spring Boot LS is not installed', 1, true), 'no Spring warning at startup without the Spring tools')
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

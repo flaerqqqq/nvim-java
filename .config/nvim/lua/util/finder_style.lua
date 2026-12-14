@@ -18,7 +18,7 @@ local function dropdown()
       height = 18,
       border = 'none',
       box = 'vertical',
-      { win = 'input', height = 1, border = 'top', title = '{title} {live} {flags}', title_pos = 'left' },
+      { win = 'input', height = 1, border = 'top', title = '{title} {live} {flags}', title_pos = 'center' },
       { win = 'list', border = 'none' },
       { win = 'preview', title = '{preview}', height = 0.4, border = 'none' },
     },
@@ -37,7 +37,7 @@ local function wide()
       {
         box = 'vertical',
         width = 0.5,
-        { win = 'input', height = 1, border = 'top', title = '{title} {live} {flags}', title_pos = 'left' },
+        { win = 'input', height = 1, border = 'top', title = '{title} {live} {flags}', title_pos = 'center' },
         { win = 'list', border = 'none' },
       },
       { win = 'preview', title = '{preview}', border = 'none' },

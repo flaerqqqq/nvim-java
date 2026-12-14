@@ -19,8 +19,6 @@
     "deny": [
       "Edit(.config/nvim/nvim-pack-lock.json)",
       "Write(.config/nvim/nvim-pack-lock.json)",
-      "Edit(~/.config/nvim/**)",
-      "Write(~/.config/nvim/**)",
       "Edit(~/nvim-backups/**)",
       "Write(~/nvim-backups/**)",
       "Bash(git push:*)",

@@ -29,9 +29,11 @@ function M.bundles()
   return ok and bundles or {}
 end
 
-require('spring_boot').setup {
-  project_filter = function(root) return M.is_spring_project(root) end,
-}
+--- The plugin warns on every start while its server is missing, so it is only set up once the Spring tools exist
+local function setup()
+  require('spring_boot').setup { project_filter = function(root) return M.is_spring_project(root) end }
+end
+if M.installed() then setup() end
 
 local asked = false
 
@@ -50,6 +52,7 @@ function M.offer(root)
       pkg:install({}, function(success)
         vim.schedule(function()
           if success then
+            setup()
             vim.notify 'Spring tools installed. Restart the Java server with <leader>jR to load them.'
           else
             vim.notify('Installing ' .. PACKAGE .. ' failed; see :Mason', vim.log.levels.ERROR)

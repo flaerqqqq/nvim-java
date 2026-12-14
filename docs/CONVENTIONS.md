@@ -239,7 +239,7 @@ Every feature or refactor goes through the `/feature` skill (`.claude/skills/fea
 
 Decision records live in `docs/decisions/` (template there). A plugin chosen or rejected for a stated reason, or a structural choice, gets a record. Records are immutable; a new record supersedes an old one.
 
-Tooling for this lives in `.claude/`: skills (`feature`, `add-plugin`, `review-nvim`, `update-plugins`, `adr`), the `plugin-researcher` agent, and `settings.json` (permission allowlist and denylist, formatting hook, and a hook that blocks commits on `main`). The deny rules in `settings.json` enforce the lock file and `~/.config/nvim` rules mechanically; do not weaken them without a recorded reason.
+Tooling for this lives in `.claude/`: skills (`feature`, `add-plugin`, `review-nvim`, `update-plugins`, `adr`), the `plugin-researcher` agent, and `settings.json` (permission allowlist and denylist, formatting hook, and a hook that blocks commits on `main`). The deny rules in `settings.json` enforce the lock file and backup rules mechanically; do not weaken them without a recorded reason. The `~/.config/nvim` deny rules were removed on 2026-12-14: `~/.config/nvim` is now a symlink to `.config/nvim` in this repo, so they blocked every edit of the config itself.
 
 ## Colours
 

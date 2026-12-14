@@ -20,6 +20,11 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (finder title, quiet Spring start)
+- The finder's title (`Files`, `Grep`, ...) is centred in the prompt bar.
+- The Spring plugin is set up only when the Spring tools are installed. Without them it warned on every start ("Spring Boot LS is not installed") with a hit-enter prompt. After the install offer succeeds, the plugin is set up so `<leader>jR` loads the tools.
+- Removed the `Edit`/`Write(~/.config/nvim/**)` deny rules from `.claude/settings.json`: `~/.config/nvim` is a symlink to this repo's config, so they blocked all config edits.
+
 ### Changed (snacks picker replaces Telescope)
 - All finders now run on `snacks.picker` (ADR 0007): files, text search, buffers, recent files, symbols, problems, directories, help, keymaps, commands, LSP lists, and `vim.ui.select`. Keys are unchanged; `<a-i>` shows ignored files and build output, `<a-p>` toggles the preview, `<a-h>` shows hidden files.
 - Removed telescope.nvim, telescope-ui-select.nvim and telescope-fzf-native.nvim (plenary.nvim stays for neo-tree). Long paths shorten in the middle (`src/…/acme/app`) and paths outside the working directory start at their project's name.
