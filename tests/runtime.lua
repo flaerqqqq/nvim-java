@@ -140,7 +140,7 @@ check(not preselects, 'completion must not preselect')
 check(blink.completion.documentation.auto_show and blink.completion.documentation.auto_show_delay_ms == 150, 'docs must show after 150 ms')
 check(blink.signature.enabled, 'signature help must be on')
 check(blink.keymap['<Tab>'][1] == 'select_next' and blink.keymap['<CR>'][1] == 'accept', 'Tab selects and Enter accepts')
-check(blink.keymap['<C-n>'][1] == 'snippet_forward', '<C-n> jumps to the next snippet placeholder')
+check(blink.keymap['<Tab>'][2] == 'snippet_forward', 'Tab jumps to the next snippet placeholder when the menu is closed')
 check(vim.tbl_contains(blink.sources.default, 'buffer'), 'buffer words are a completion source')
 
 -- Editing helpers (docs/ROADMAP.md feature 6)
@@ -647,6 +647,16 @@ do
   check(picker ~= nil and picker.opts.source == 'undo', '<leader>u opens the undo finder')
   check(picker ~= nil and picker.layout.opts.preview ~= false and picker.opts.layout.preview ~= false, 'the undo finder shows a preview')
   if picker then picker:close() end
+end
+
+-- Completion behaviour
+do
+  local keymap = require('blink.cmp.config').keymap
+  check(vim.deep_equal(keymap['<Tab>'], { 'select_next', 'snippet_forward', 'fallback' }), 'Tab: menu, then snippet fields, then plain Tab')
+  check(keymap.preset == 'default' and keymap['<C-n>'] == nil and keymap['<C-p>'] == nil, '<C-n> and <C-p> keep the preset meaning (next and previous item)')
+  vim.bo.filetype = 'java'
+  vim.wait(1500, function() return #require('luasnip').get_snippets 'java' > 0 end)
+  check(#require('luasnip').get_snippets 'java' > 0, 'Java snippets are loaded (friendly-snippets)')
 end
 
 -- Every user-visible mapping in normal mode must carry a description for which-key.

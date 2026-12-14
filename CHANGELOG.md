@@ -20,6 +20,12 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (completion behaviour)
+- Keys: `Tab`/`S-Tab` move through the menu, then through snippet fields, then are a plain Tab; `C-n`/`C-p` are next and previous item again (they were snippet jumps); `<CR>` accepts only a picked item.
+- Snippets: `friendly-snippets` is installed (Java `sout`, `psvm`, test and Javadoc templates, and more); they rank below language-server results.
+- Java: static members of JUnit and AssertJ assertions, Mockito, `Collectors` and MockMvc are offered without importing the class first, and method arguments are filled with likely local names (`favoriteStaticMembers`, `guessMethodArguments`).
+- Each menu row ends with a dim source tag (LSP, Path, Snippets, Buffer).
+
 ### Changed (undo history)
 - `<leader>u` opens the undo history in the finder with a diff preview of each change (`<CR>` goes back to that state). The built-in side-window undo tree and its key are removed.
 

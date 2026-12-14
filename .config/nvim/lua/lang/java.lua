@@ -86,6 +86,18 @@ start = function(bufnr)
         completion = {
           filteredTypes = { 'java.awt.*', 'com.sun.*', 'sun.*', 'jdk.*', 'org.graalvm.*', 'io.micrometer.shaded.*' },
           importOrder = { 'java', 'javax', 'com', 'org' },
+          -- Static members offered without importing their class first (assertions, mocks, collectors, MockMvc)
+          favoriteStaticMembers = {
+            'org.junit.jupiter.api.Assertions.*',
+            'org.junit.jupiter.api.Assumptions.*',
+            'org.assertj.core.api.Assertions.*',
+            'org.mockito.Mockito.*',
+            'org.mockito.ArgumentMatchers.*',
+            'java.util.stream.Collectors.*',
+            'org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*',
+            'org.springframework.test.web.servlet.result.MockMvcResultMatchers.*',
+          },
+          guessMethodArguments = true,
         },
         sources = { organizeImports = { starThreshold = 9999, staticStarThreshold = 9999 } },
         signatureHelp = { enabled = true },
