@@ -20,6 +20,10 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (undo history width)
+- The undo history window is a third of the screen wide (at least 50 columns) instead of the built-in 30, and no breadcrumb is shown in it.
+- The undo history buffer is a scratch buffer from the start. The built-in code named a normal buffer "Undo tree for <file>" for a moment, which neo-tree could take for a file and try to reveal (`[Neo-tree ERROR] ENOENT: ... Undo tree for src/main`). I could not reproduce the error headless, so this removes the cause I found rather than a confirmed one.
+
 ### Removed (duplicate finder keys)
 - `<leader>ff` (the same as `<leader><Space>`) and `<leader>fn` (find files in the Neovim config folder) are gone. `<leader><Space>` is the only key for finding files.
 

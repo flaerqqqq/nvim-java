@@ -641,6 +641,26 @@ do
   check(panel == vim.api.nvim_get_hl(0, { name = 'SnacksPickerList', link = false }).bg, 'breadcrumb menu uses the finder panel colour')
 end
 
+-- Undo history window is wide enough to read
+do
+  vim.cmd 'enew'
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'one' })
+  vim.cmd.normal { 'xu', bang = true }
+  local function tree_window()
+    for _, w in ipairs(vim.api.nvim_list_wins()) do
+      if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'nvim-undotree' then return w end
+    end
+  end
+  vim.api.nvim_feedkeys(vim.keycode '<Space>u', 'x', false)
+  local tree = tree_window()
+  check(tree ~= nil and vim.api.nvim_win_get_width(tree) >= 50, 'undo history window is at least 50 columns wide')
+  check(tree ~= nil and vim.bo[vim.api.nvim_win_get_buf(tree)].buftype == 'nofile', 'undo history buffer is a scratch buffer')
+  check(tree ~= nil and vim.api.nvim_get_current_win() == tree, 'undo history window is focused')
+  vim.wait(300) -- the built-in window schedules a redraw that must run before its buffer is wiped
+  vim.api.nvim_feedkeys(vim.keycode '<Space>u', 'x', false)
+  check(tree_window() == nil, '<leader>u closes the undo history again')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
