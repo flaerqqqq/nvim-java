@@ -27,6 +27,8 @@ function M.highlights()
   set('NeoTreeFileNameOpened', { fg = text, bold = true })
   set('NeoTreeRootName', { fg = text, bold = true })
   set('NeoTreeAccent', { fg = theme.fg('CursorLineNr', 'WarningMsg', 'Title') })
+  -- The thin cursor in the tree has the accent colour, like the bar beside the row
+  set('NeoTreeCursor', { bg = theme.fg('CursorLineNr', 'WarningMsg', 'Title'), fg = bg })
   set('NeoTreeCurrentFile', { fg = theme.fg('GitSignsAdd', 'Added', 'String') })
   -- Folders are one hue (the theme's Directory colour); only the weight and tone change: src bold, tests lighter
   local folder = theme.fg('Directory', 'Title') or text

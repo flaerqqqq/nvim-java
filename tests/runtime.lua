@@ -686,7 +686,11 @@ do
   for _, w in ipairs(vim.api.nvim_list_wins()) do
     if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'neo-tree' then vim.api.nvim_set_current_win(w) end
   end
-  check(vim.o.guicursor:find('n-v-c-sm:ver12', 1, true) ~= nil, 'the tree uses a thin cursor')
+  check(vim.o.guicursor:find('n-v-c-sm:ver12-NeoTreeCursor', 1, true) ~= nil, 'the tree uses a thin cursor')
+  check(
+    vim.api.nvim_get_hl(0, { name = 'NeoTreeCursor', link = false }).bg == vim.api.nvim_get_hl(0, { name = 'NeoTreeAccent', link = false }).fg,
+    'the tree cursor has the accent colour'
+  )
   vim.api.nvim_win_set_cursor(0, { 1, 3 })
   vim.cmd 'doautocmd CursorMoved'
   check(vim.api.nvim_win_get_cursor(0)[2] == 0, 'the tree cursor stays on the left edge')

@@ -159,7 +159,7 @@ vim.api.nvim_create_autocmd({ 'WinEnter', 'BufWinEnter', 'BufEnter' }, {
   callback = function()
     if in_tree() then
       saved_cursor = saved_cursor or vim.o.guicursor
-      vim.o.guicursor = 'n-v-c-sm:ver12,i-ci-ve:ver25,r-cr-o:hor20'
+      vim.o.guicursor = 'n-v-c-sm:ver12-NeoTreeCursor,i-ci-ve:ver25-NeoTreeCursor,r-cr-o:hor20-NeoTreeCursor'
     elseif saved_cursor then
       vim.o.guicursor = saved_cursor
       saved_cursor = nil
