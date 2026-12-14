@@ -591,6 +591,39 @@ do
   check(type(missing) == 'table' and missing.code ~= nil, 'an unknown command answers with an error')
 end
 
+-- Autosave
+do
+  local autosave = require 'core.autosave'
+  local dir = vim.fn.tempname()
+  vim.fn.mkdir(dir, 'p')
+  local old = vim.fn.getcwd()
+  vim.cmd.cd(dir)
+  local file = dir .. '/a.txt'
+  vim.fn.writefile({ 'one' }, file)
+  vim.cmd.edit(file)
+  local buf = vim.api.nvim_get_current_buf()
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, { 'two' })
+  check(autosave.can_save(buf), 'autosave accepts a modified file in the project')
+  vim.cmd 'doautocmd InsertLeave'
+  check(vim.fn.readfile(file)[1] == 'two' and not vim.bo[buf].modified, 'autosave writes on InsertLeave')
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, { 'three' })
+  vim.fn.writefile({ 'agent' }, file)
+  vim.uv.fs_utime(file, os.time() + 5, os.time() + 5)
+  check(not autosave.can_save(buf), 'autosave refuses a file changed on disk')
+  vim.cmd 'doautocmd FocusLost'
+  check(vim.fn.readfile(file)[1] == 'agent', 'a changed file is not overwritten')
+  vim.bo[buf].modified = false
+  vim.cmd.cd(old)
+  vim.cmd.edit(file)
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'x' })
+  check(not autosave.can_save(vim.api.nvim_get_current_buf()), 'autosave skips files outside the project')
+  vim.bo.modified = false
+  check(vim.fn.maparg('<Space>ta', 'n') ~= '', 'missing mapping <Space>ta')
+  autosave.toggle()
+  check(not autosave.enabled(), 'autosave toggles off')
+  autosave.toggle()
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

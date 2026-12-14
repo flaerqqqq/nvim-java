@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (autosave)
+- Modified files are saved when you leave insert mode, switch buffer or window, or the editor loses focus (`core/autosave.lua`). Autosave never formats, skips unnamed, read-only, large, outside-project files, commit messages and rebase files, and never overwrites a file that changed on disk since it was read or written. A failed save shows a warning. `<leader>ta` toggles it.
+
 ### Fixed (jdtls client command error on Neovim 0.13)
 - `LSP[jdtls]: SERVER_REQUEST_HANDLER_ERROR ... either a result or an error must be sent` came from nvim-jdtls' `workspace/executeClientCommand` handler, which answers nothing for commands that return no value; Neovim 0.13 rejects that. `lang/java.lua` installs a handler that answers `null` (or an error) before nvim-jdtls loads, so nvim-jdtls keeps ours.
 

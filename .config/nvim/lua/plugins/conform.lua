@@ -8,7 +8,7 @@ vim.g.autoformat = true
 require('conform').setup {
   notify_on_error = false,
   format_on_save = function(bufnr)
-    if not vim.g.autoformat or vim.bo[bufnr].filetype == 'java' then return nil end
+    if not vim.g.autoformat or vim.b[bufnr].autosaving or vim.bo[bufnr].filetype == 'java' then return nil end
     return { timeout_ms = 500 }
   end,
   default_format_opts = {
