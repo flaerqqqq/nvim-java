@@ -95,7 +95,7 @@ A change that needs a new external tool must update section 3 and the README in 
 | `<leader>f` | picker (find) | recent files, symbols, directories, Java classes, help, keymaps, other pickers |
 | `<leader>n` | new | `nj` Java file, `nd` directory, `nf` file |
 | `<leader>j` | Java | `jr` resolve import, `jo` organize imports, `jb` build workspace, `jh` server health, Spring Boot and Maven actions |
-| `<leader>c` | code | actions, rename, format, refactors not owned by LSP defaults |
+| `<leader>c` | code | actions, rename, format, refactors not owned by LSP defaults; `co` outline, `cb` pick a breadcrumb part; `]f` and `[f` jump between symbols |
 | `<leader>b` | buffers | previous, delete, delete others |
 | `<leader>w` | windows | `ws` split below, `wv` split right, `wq` close |
 | `<leader>x` | problems | diagnostics list, quickfix and location lists |

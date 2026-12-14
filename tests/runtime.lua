@@ -624,6 +624,21 @@ do
   autosave.toggle()
 end
 
+-- Outline and breadcrumb
+do
+  for _, key in ipairs { '<Space>co', '<Space>cb', ']f', '[f' } do
+    check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
+  end
+  check(vim.fn.maparg(']s', 'n') == '', ']s stays the built-in spell jump')
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.bo[buf].filetype = 'neo-tree'
+  local win = vim.api.nvim_open_win(buf, false, { split = 'right', win = 0 })
+  check(not require('dropbar.configs').opts.bar.enable(buf, win), 'no breadcrumb in the file tree')
+  vim.api.nvim_win_close(win, true)
+  local panel = vim.api.nvim_get_hl(0, { name = 'DropBarMenuNormalFloat', link = false }).bg
+  check(panel == vim.api.nvim_get_hl(0, { name = 'SnacksPickerList', link = false }).bg, 'breadcrumb menu uses the finder panel colour')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

@@ -20,6 +20,10 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (outline and breadcrumb)
+- `<leader>co` toggles a symbol outline on the right (`aerial.nvim`: classes, interfaces, enums, constructors, methods, fields; no locals). `]f` and `[f` jump to the next and previous symbol. (`]s` and `[s` stay Neovim's spell jumps.)
+- The window bar shows the file path followed by the class and method the cursor is in (`dropbar.nvim`), shortened from the left in narrow windows; hidden in the tree, finders, the outline, help and quickfix. `<leader>cb` picks a part of it to jump to or browse. Colours follow the theme.
+
 ### Added (autosave)
 - Modified files are saved when you leave insert mode, switch buffer or window, or the editor loses focus (`core/autosave.lua`). Autosave never formats, skips unnamed, read-only, large, outside-project files, commit messages and rebase files, and never overwrites a file that changed on disk since it was read or written. A failed save shows a warning. `<leader>ta` toggles it.
 
