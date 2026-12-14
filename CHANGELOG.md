@@ -83,10 +83,10 @@
 - `core/compat.lua` points `vim.F.if_nil` at `vim.nonnil` on Neovim versions that have it. The old name is deprecated and removed in 0.15, and plenary.nvim and telescope-ui-select.nvim (code actions and every other `vim.ui.select` menu) still call it with no upstream fix.
 
 ### Changed (paths start at the project)
-- Finder paths outside the working directory, and the project row of the directory finder, now start at the project's name (`gym-app/../controller`) instead of `~`. Outside any git project they still start at `~`.
+- Finder paths outside the working directory, and the project row of the directory finder, now start at the project's name (`my-app/../controller`) instead of `~`. Outside any git project they still start at `~`.
 
 ### Changed (gradual path shortening)
-- A path that does not fit now loses its middle folders only as far as needed and keeps as many of the last folders as fit (`~/../java/com/gym/controller`), instead of jumping straight to `~/../controller`.
+- A path that does not fit now loses its middle folders only as far as needed and keeps as many of the last folders as fit (`~/../java/com/acme/controller`), instead of jumping straight to `~/../controller`.
 
 ### Fixed (finder width fallback)
 - Rows built before the finder window exists (the directory finder) were measured against a fixed 60 columns; they now use the real dropdown width.
