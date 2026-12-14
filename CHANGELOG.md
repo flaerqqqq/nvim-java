@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Fixed (tree selection edge)
+- The one-cell band beside the file tree is now the editor's colour instead of the tree's. In the tree's colour it sat just right of the selected row's highlight and looked like the last character of the row was not selected.
+
 ### Fixed (Java keys in build files)
 - `<leader>jp` (refresh project), `<leader>jb` (build workspace) and the other Java keys now exist in `pom.xml`, `build.gradle(.kts)` and `settings.gradle(.kts)`, not only in Java files. The Java server attaches to these files too.
 

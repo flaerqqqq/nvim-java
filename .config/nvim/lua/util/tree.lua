@@ -14,7 +14,8 @@ function M.highlights()
     set('NeoTreeNormal', { bg = panel })
     set('NeoTreeNormalNC', { bg = panel })
     set('NeoTreeEndOfBuffer', { fg = panel, bg = panel })
-    set('NeoTreeWinSeparator', { fg = panel, bg = panel })
+    -- The cell beside the tree belongs to the editor: in the panel's colour it looked like the selected row stopped short
+    set('NeoTreeWinSeparator', { fg = bg, bg = bg })
     set('NeoTreeCursorLine', { bg = theme.shade(bg, 1.5), bold = true })
   end
   set('NeoTreeExpander', { fg = dim })

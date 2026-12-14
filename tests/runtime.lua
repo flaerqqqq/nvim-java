@@ -672,6 +672,12 @@ do
   end
 end
 
+-- The cell beside the tree is not the tree's colour
+do
+  local function bg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).bg end
+  check(bg 'NeoTreeWinSeparator' == bg 'Normal' and bg 'NeoTreeWinSeparator' ~= bg 'NeoTreeNormal', 'the band beside the tree uses the editor colour')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
