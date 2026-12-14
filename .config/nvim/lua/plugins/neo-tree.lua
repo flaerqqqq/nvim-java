@@ -9,6 +9,8 @@ vim.pack.add {
   gh 'MunifTanjim/nui.nvim',
 }
 
+local startup_done = false
+
 require('neo-tree').setup {
   close_if_last_window = true,
   sort_function = require('util.tree').sort,
@@ -127,6 +129,16 @@ require('neo-tree').setup {
     },
   },
   window = { position = 'left', width = 40 },
+  event_handlers = {
+    {
+      -- `nvim .` opens the tree with the cursor in it; the first opening during startup hands the cursor to the editor
+      event = 'neo_tree_window_after_open',
+      handler = function()
+        if not startup_done and vim.v.vim_did_enter == 0 then vim.schedule(function() require('util.tree').focus_editor() end) end
+        startup_done = true
+      end,
+    },
+  },
 }
 
 vim.keymap.set('n', '<leader>e', '<cmd>Neotree toggle<CR>', { desc = 'Toggle file tree', silent = true })

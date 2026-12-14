@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (startup focus)
+- Starting Neovim on a folder (`nvim .`) opens the file tree but leaves the cursor in the main editor window, so key maps work straight away. `<leader>e` still focuses the tree when you open it yourself.
+
 ### Changed (tree cursor)
 - In the file tree the cursor is a thin bar in the theme's accent colour at the left edge of the row instead of a block on the name. It is restored when you leave the tree.
 

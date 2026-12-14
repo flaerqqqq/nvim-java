@@ -699,6 +699,18 @@ do
   vim.cmd 'Neotree close'
 end
 
+-- focus_editor leaves the tree for the main window
+do
+  vim.cmd 'Neotree show'
+  vim.wait(1500, function() return vim.bo.filetype == 'neo-tree' end)
+  for _, w in ipairs(vim.api.nvim_list_wins()) do
+    if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'neo-tree' then vim.api.nvim_set_current_win(w) end
+  end
+  check(vim.bo.filetype == 'neo-tree', 'test setup: cursor in the tree')
+  check(require('util.tree').focus_editor() and vim.bo.filetype ~= 'neo-tree', 'focus_editor moves the cursor out of the tree')
+  vim.cmd 'Neotree close'
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
