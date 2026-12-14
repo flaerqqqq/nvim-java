@@ -555,6 +555,21 @@ do
   check(require('blink.cmp.config').completion.menu.border == 'none', 'completion menu has no drawn border')
 end
 
+-- A step opened by the directory finder runs after the finder has closed, not inside its confirm
+do
+  local ran = false
+  require('util.picker').pick_directory { title = 'test', on_select = function() ran = true end }
+  vim.wait(800)
+  local p = Snacks.picker.get()[1]
+  check(p ~= nil, 'directory finder opens')
+  if p then
+    p:action 'confirm'
+    check(not ran, 'on_select must not run inside the finder confirm')
+    vim.wait(300, function() return ran end)
+    check(ran, 'on_select runs once the finder has closed')
+  end
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

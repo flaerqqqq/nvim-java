@@ -87,7 +87,9 @@ function M.pick_directory(opts)
     end,
     confirm = function(picker, item)
       picker:close()
-      if item then opts.on_select(item.file) end
+      -- Closing a picker leaves insert mode a moment later; a picker opened by `on_select` right away would be
+      -- stopped by it and start in normal mode, so the next step waits for the close to finish
+      if item then vim.defer_fn(function() opts.on_select(item.file) end, 40) end
     end,
   }
 end

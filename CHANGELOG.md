@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Fixed (new file flow starts in insert mode)
+- After picking the folder for a new file, the next chooser (Java file type) opened in normal mode, so you had to press `i`. The step after the directory finder now waits for the finder to finish closing.
+
 ### Changed (completion look)
 - The completion menu, its documentation window and the signature help are borderless panels in the same shades as the finder and the explorer: soft selected row, matched letters in the accent colour, dim details. Colours come from the theme (`util/finder_style.lua`).
 
