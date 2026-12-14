@@ -545,6 +545,16 @@ end
 -- Startup stays quiet when the Spring tools are not installed
 check(not vim.fn.execute('messages'):find('Spring Boot LS is not installed', 1, true), 'no Spring warning at startup without the Spring tools')
 
+-- Completion menu shares the finder's panel colours
+do
+  local function bg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).bg end
+  check(
+    bg 'BlinkCmpMenu' == bg 'SnacksPickerList' and bg 'BlinkCmpMenuSelection' == bg 'SnacksPickerListCursorLine',
+    'completion menu uses the finder panel and selection colours'
+  )
+  check(require('blink.cmp.config').completion.menu.border == 'none', 'completion menu has no drawn border')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

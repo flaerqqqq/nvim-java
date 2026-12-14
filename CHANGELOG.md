@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (completion look)
+- The completion menu, its documentation window and the signature help are borderless panels in the same shades as the finder and the explorer: soft selected row, matched letters in the accent colour, dim details. Colours come from the theme (`util/finder_style.lua`).
+
 ### Changed (finder title, quiet Spring start)
 - The finder's title (`Files`, `Grep`, ...) is centred in the prompt bar.
 - The Spring plugin is set up only when the Spring tools are installed. Without them it warned on every start ("Spring Boot LS is not installed") with a hit-enter prompt. After the install offer succeeds, the plugin is set up so `<leader>jR` loads the tools.
