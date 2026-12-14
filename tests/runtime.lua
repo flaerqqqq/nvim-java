@@ -30,7 +30,6 @@ for _, key in ipairs {
   '<Space><Space>',
   '<Space>/',
   '<Space>,',
-  '<Space>ff',
   '<Space>fd',
   '<Space>fr',
   '<Space>fp',
@@ -533,6 +532,9 @@ do
   check(prompt and results and prompt ~= results and results ~= theme.bg 'Normal', 'prompt bar and results are distinct shades of the theme')
   for _, key in ipairs { '<Space><Space>', '<Space>/', '<Space>fd', '<Space>fs' } do
     check(vim.fn.maparg(key, 'n') ~= '', ('finder key %s must exist'):format(key))
+  end
+  for _, key in ipairs { '<Space>ff', '<Space>fn' } do
+    check(vim.fn.maparg(key, 'n') == '', ('removed finder key %s must stay gone'):format(key))
   end
 end
 

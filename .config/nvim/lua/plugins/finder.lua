@@ -9,7 +9,6 @@ vim.keymap.set('n', '<leader>/', picker.grep, { desc = 'Grep in project' })
 vim.keymap.set('n', '<leader>,', function() snacks().buffers { sort_lastused = true } end, { desc = 'Switch buffer' })
 
 -- <leader>f: the rest of the finders
-vim.keymap.set('n', '<leader>ff', picker.files, { desc = '[F]ind [F]iles' })
 vim.keymap.set('n', '<leader>fg', picker.grep, { desc = '[F]ind by [G]rep' })
 vim.keymap.set('n', '<leader>fb', function() snacks().buffers { sort_lastused = true } end, { desc = '[F]ind [B]uffers' })
 vim.keymap.set('n', '<leader>fr', function() snacks().recent() end, { desc = '[F]ind [R]ecent files' })
@@ -22,7 +21,6 @@ vim.keymap.set('n', '<leader>fR', function() snacks().resume() end, { desc = '[F
 vim.keymap.set('n', '<leader>fh', function() snacks().help() end, { desc = '[F]ind [H]elp' })
 vim.keymap.set('n', '<leader>fk', function() snacks().keymaps() end, { desc = '[F]ind [K]eymaps' })
 vim.keymap.set('n', '<leader>fc', function() snacks().commands() end, { desc = '[F]ind [C]ommands' })
-vim.keymap.set('n', '<leader>fn', function() picker.files { cwd = vim.fn.stdpath 'config' } end, { desc = '[F]ind [N]eovim config files' })
 vim.keymap.set('n', '<leader>f/', function() snacks().lines() end, { desc = '[F]ind [/] in current buffer' })
 
 -- Language server finders, set when a server attaches to a buffer
