@@ -48,6 +48,12 @@ vim.keymap.set('n', '<leader>bo', function()
   end
 end, { desc = '[B]uffer: delete [O]thers (keeps unsaved)' })
 
+-- [[ Quit ]]
+-- `:q` only closes one window (and a modified buffer can keep Neovim open). These leave Neovim completely.
+vim.keymap.set('n', '<leader>qq', '<cmd>confirm qall<CR>', { desc = '[Q]uit everything (asks about unsaved files)' })
+vim.keymap.set('n', '<leader>qw', '<cmd>wqall<CR>', { desc = '[Q]uit: [W]rite all, then quit' })
+vim.keymap.set('n', '<leader>qQ', '<cmd>qall!<CR>', { desc = '[Q]uit without saving (discard changes)' })
+
 -- [[ Windows ]]
 vim.keymap.set('n', '<leader>ws', '<cmd>split<CR>', { desc = '[W]indow: [S]plit below' })
 vim.keymap.set('n', '<leader>wv', '<cmd>vsplit<CR>', { desc = '[W]indow: [V]ertical split (right)' })

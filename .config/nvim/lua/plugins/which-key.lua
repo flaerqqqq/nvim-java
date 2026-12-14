@@ -16,7 +16,7 @@ require('which-key').setup {
     { '<leader>j', group = '[J]ava' },
     { '<leader>n', group = '[N]ew' },
     { '<leader>x', group = 'Problems' },
-    { '<leader>q', group = '[Q] Sessions' },
+    { '<leader>q', group = '[Q]uit and sessions' },
     { '<leader>r', group = '[R]est client' },
     { '<leader>s', group = '[S]earch and replace', mode = { 'n', 'x' } },
     { '<leader>b', group = '[B]uffer' },

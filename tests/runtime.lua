@@ -570,6 +570,14 @@ do
   end
 end
 
+-- Quit keys
+do
+  for _, key in ipairs { '<Space>qq', '<Space>qw', '<Space>qQ' } do
+    check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
+  end
+  check(vim.fn.maparg('<Space>qQ', 'n', false, true).rhs == '<cmd>qall!<CR>', 'qQ discards changes')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

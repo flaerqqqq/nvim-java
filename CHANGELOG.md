@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Added (quit keys)
+- `<leader>qq` quits Neovim completely and asks about each unsaved file, `<leader>qw` saves everything and quits, `<leader>qQ` quits and discards unsaved changes. `:q` alone only closes a window, and with a modified buffer and the tree open it could leave Neovim running.
+
 ### Fixed (new file flow starts in insert mode)
 - After picking the folder for a new file, the next chooser (Java file type) opened in normal mode, so you had to press `i`. The step after the directory finder now waits for the finder to finish closing.
 

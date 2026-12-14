@@ -103,7 +103,7 @@ A change that needs a new external tool must update section 3 and the README in 
 | `<leader>y` | yank reference | `yr` copies `@path#L1-9` for an agent, `yp` copies `path:1-9` |
 | `<leader>s` | search and replace | `sr` project-wide replace, `sw` replace current word |
 | `<leader>e` | file tree | toggle |
-| `<leader>q` | sessions | `qs` restore for this directory, `ql` restore last |
+| `<leader>q` | quit and sessions | `qq` quit all (asks), `qw` save all and quit, `qQ` quit without saving; `qs` restore session for this directory, `ql` restore last |
 | `<leader>u` | undo history | browse undo tree |
 | `<leader>r` | HTTP client | send request, environments |
 | `<leader>t` | toggles | `th` inlay hints, `tb` blame line, `tw` wrap, `tW` word diff, `tm` markdown rendering |
