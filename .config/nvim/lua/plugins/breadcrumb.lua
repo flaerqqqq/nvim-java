@@ -10,7 +10,6 @@ local hidden = {
   ['neo-tree'] = true,
   aerial = true,
   help = true,
-  ['nvim-undotree'] = true,
   qf = true,
   snacks_dashboard = true,
   snacks_picker_input = true,

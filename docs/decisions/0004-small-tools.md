@@ -13,7 +13,7 @@
 | Text objects | nvim-treesitter-textobjects (main), mini.ai custom objects | Subword from mini.ai |
 | Problems list | native quickfix and the picker first | No plugin until it hurts |
 | Sessions | persistence.nvim | Per-directory, automatic save, restore on a key |
-| Undo browser | native `nvim.undotree` (`packadd`) | No plugin |
+| Undo browser | `snacks.picker.undo` (was native `nvim.undotree`, replaced 2026-12-14: no diff preview) | No extra plugin |
 | HTTP client | kulala.nvim | IntelliJ `.http` format; rest.nvim needs luarocks |
 | Markdown preview | markdown-preview.nvim | Needs a `PackChanged` hook and node |
 | On-demand language tools | custom FileType autocmd with mason-registry | mason-tool-installer cannot prompt on first open |

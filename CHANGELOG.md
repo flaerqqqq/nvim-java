@@ -21,7 +21,7 @@
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
 ### Changed (undo history)
-- `<leader>u` opens the undo history in the finder with a diff preview of each change (`<CR>` goes back to that state). The built-in side-window tree moved to `<leader>U`.
+- `<leader>u` opens the undo history in the finder with a diff preview of each change (`<CR>` goes back to that state). The built-in side-window undo tree and its key are removed.
 
 ### Changed (key hint popup)
 - The key hint popup (which-key) is a borderless panel in the same shades as the finder, completion menu and explorer: keys in the accent colour, groups bold, separators dim. Colours come from the theme.
@@ -40,10 +40,6 @@
 
 ### Fixed (Java keys in build files)
 - `<leader>jp` (refresh project), `<leader>jb` (build workspace) and the other Java keys now exist in `pom.xml`, `build.gradle(.kts)` and `settings.gradle(.kts)`, not only in Java files. The Java server attaches to these files too.
-
-### Changed (undo history width)
-- The undo history window is a third of the screen wide (at least 50 columns) instead of the built-in 30, and no breadcrumb is shown in it.
-- The undo history buffer is a scratch buffer from the start. The built-in code named a normal buffer "Undo tree for <file>" for a moment, which neo-tree could take for a file and try to reveal (`[Neo-tree ERROR] ENOENT: ... Undo tree for src/main`). I could not reproduce the error headless, so this removes the cause I found rather than a confirmed one.
 
 ### Removed (duplicate finder keys)
 - `<leader>ff` (the same as `<leader><Space>`) and `<leader>fn` (find files in the Neovim config folder) are gone. `<leader><Space>` is the only key for finding files.

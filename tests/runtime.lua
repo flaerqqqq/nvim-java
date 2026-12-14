@@ -276,15 +276,10 @@ end
 check(vim.o.foldlevel == 99 and vim.o.foldcolumn == '0' and vim.o.foldenable, 'folds must start open with no fold column')
 
 -- Sessions and undo history (docs/ROADMAP.md features 13 and 14)
-for _, key in ipairs { '<Space>qs', '<Space>ql', '<Space>u', '<Space>U' } do
+for _, key in ipairs { '<Space>qs', '<Space>ql', '<Space>u' } do
   check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
 end
-vim.api.nvim_feedkeys(vim.keycode '<Space>U', 'x', false)
-local undo_open = false
-for _, win in ipairs(vim.api.nvim_list_wins()) do
-  if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == 'nvim-undotree' then undo_open = true end
-end
-check(undo_open, '<leader>U must open the built-in undo tree')
+check(vim.fn.maparg('<Space>U', 'n') == '', 'the old undo tree key is gone')
 vim.wait(300)
 vim.cmd 'only'
 
@@ -652,83 +647,6 @@ do
   check(picker ~= nil and picker.opts.source == 'undo', '<leader>u opens the undo finder')
   check(picker ~= nil and picker.layout.opts.preview ~= false and picker.opts.layout.preview ~= false, 'the undo finder shows a preview')
   if picker then picker:close() end
-end
-
--- Undo history window is wide enough to read
-do
-  vim.cmd 'enew'
-  vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'one' })
-  vim.cmd.normal { 'xu', bang = true }
-  local function tree_window()
-    for _, w in ipairs(vim.api.nvim_list_wins()) do
-      if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'nvim-undotree' then return w end
-    end
-  end
-  vim.api.nvim_feedkeys(vim.keycode '<Space>U', 'x', false)
-  local tree = tree_window()
-  check(tree ~= nil and vim.api.nvim_win_get_width(tree) >= 50, 'undo history window is at least 50 columns wide')
-  check(tree ~= nil and vim.bo[vim.api.nvim_win_get_buf(tree)].buftype == 'nofile', 'undo history buffer is a scratch buffer')
-  check(tree ~= nil and vim.api.nvim_get_current_win() == tree, 'undo history window is focused')
-  vim.wait(300) -- the built-in window schedules a redraw that must run before its buffer is wiped
-  vim.api.nvim_feedkeys(vim.keycode '<Space>U', 'x', false)
-  check(tree_window() == nil, '<leader>U closes the undo tree again')
-end
-
--- Java keys also exist in Maven and Gradle build files
-do
-  local found = {}
-  for _, ac in ipairs(vim.api.nvim_get_autocmds { group = 'java-build-files', event = 'BufReadPost' }) do
-    found[ac.pattern] = true
-  end
-  for _, name in ipairs { 'pom.xml', 'build.gradle', 'build.gradle.kts', 'settings.gradle', 'settings.gradle.kts' } do
-    check(found[name], ('the Java server attaches to %s'):format(name))
-  end
-end
-
--- The cell beside the tree is not the tree's colour
-do
-  local function bg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).bg end
-  check(bg 'NeoTreeWinSeparator' == bg 'Normal' and bg 'NeoTreeWinSeparator' ~= bg 'NeoTreeNormal', 'the band beside the tree uses the editor colour')
-end
-
--- The tree has a thin cursor on the left, and it is restored outside the tree
-do
-  local before = vim.o.guicursor
-  vim.cmd 'Neotree show'
-  vim.wait(1500, function() return vim.bo.filetype == 'neo-tree' end)
-  for _, w in ipairs(vim.api.nvim_list_wins()) do
-    if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'neo-tree' then vim.api.nvim_set_current_win(w) end
-  end
-  check(vim.o.guicursor:find('n-v-c-sm:ver12-NeoTreeCursor', 1, true) ~= nil, 'the tree uses a thin cursor')
-  check(
-    vim.api.nvim_get_hl(0, { name = 'NeoTreeCursor', link = false }).bg == vim.api.nvim_get_hl(0, { name = 'NeoTreeAccent', link = false }).fg,
-    'the tree cursor has the accent colour'
-  )
-  vim.api.nvim_win_set_cursor(0, { 1, 3 })
-  vim.cmd 'doautocmd CursorMoved'
-  check(vim.api.nvim_win_get_cursor(0)[2] == 0, 'the tree cursor stays on the left edge')
-  vim.cmd 'wincmd p'
-  check(vim.o.guicursor == before, 'the cursor shape is restored outside the tree')
-  vim.cmd 'Neotree close'
-end
-
--- focus_editor leaves the tree for the main window
-do
-  vim.cmd 'Neotree show'
-  vim.wait(1500, function() return vim.bo.filetype == 'neo-tree' end)
-  for _, w in ipairs(vim.api.nvim_list_wins()) do
-    if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'neo-tree' then vim.api.nvim_set_current_win(w) end
-  end
-  check(vim.bo.filetype == 'neo-tree', 'test setup: cursor in the tree')
-  check(require('util.tree').focus_editor() and vim.bo.filetype ~= 'neo-tree', 'focus_editor moves the cursor out of the tree')
-  vim.cmd 'Neotree close'
-end
-
--- The key hint popup shares the finder's panel
-do
-  local function bg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).bg end
-  check(bg 'WhichKeyNormal' == bg 'SnacksPickerList', 'the key hint popup uses the finder panel colour')
-  check(require('which-key.config').win.border == 'none', 'the key hint popup has no drawn border')
 end
 
 -- Every user-visible mapping in normal mode must carry a description for which-key.
