@@ -58,7 +58,17 @@ end
 ---@return table
 function M.options()
   local sources = {}
-  for _, name in ipairs { 'grep', 'grep_word', 'lsp_references', 'lsp_definitions', 'lsp_implementations', 'lsp_type_definitions', 'diagnostics', 'qflist' } do
+  for _, name in ipairs {
+    'grep',
+    'grep_word',
+    'lsp_references',
+    'lsp_definitions',
+    'lsp_implementations',
+    'lsp_type_definitions',
+    'diagnostics',
+    'qflist',
+    'undo',
+  } do
     sources[name] = { layout = 'wide' }
   end
   return {

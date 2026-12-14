@@ -276,15 +276,15 @@ end
 check(vim.o.foldlevel == 99 and vim.o.foldcolumn == '0' and vim.o.foldenable, 'folds must start open with no fold column')
 
 -- Sessions and undo history (docs/ROADMAP.md features 13 and 14)
-for _, key in ipairs { '<Space>qs', '<Space>ql', '<Space>u' } do
+for _, key in ipairs { '<Space>qs', '<Space>ql', '<Space>u', '<Space>U' } do
   check(vim.fn.maparg(key, 'n') ~= '', ('missing mapping %s'):format(key))
 end
-vim.api.nvim_feedkeys(vim.keycode '<Space>u', 'x', false)
+vim.api.nvim_feedkeys(vim.keycode '<Space>U', 'x', false)
 local undo_open = false
 for _, win in ipairs(vim.api.nvim_list_wins()) do
   if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == 'nvim-undotree' then undo_open = true end
 end
-check(undo_open, '<leader>u must open the built-in undo tree')
+check(undo_open, '<leader>U must open the built-in undo tree')
 vim.wait(300)
 vim.cmd 'only'
 
@@ -641,6 +641,19 @@ do
   check(panel == vim.api.nvim_get_hl(0, { name = 'SnacksPickerList', link = false }).bg, 'breadcrumb menu uses the finder panel colour')
 end
 
+-- The undo history finder has a diff preview
+do
+  vim.cmd 'enew'
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'one' })
+  vim.cmd.normal { 'xu', bang = true }
+  vim.api.nvim_feedkeys(vim.keycode '<Space>u', 'x', false)
+  vim.wait(800)
+  local picker = Snacks.picker.get()[1]
+  check(picker ~= nil and picker.opts.source == 'undo', '<leader>u opens the undo finder')
+  check(picker ~= nil and picker.layout.opts.preview ~= false and picker.opts.layout.preview ~= false, 'the undo finder shows a preview')
+  if picker then picker:close() end
+end
+
 -- Undo history window is wide enough to read
 do
   vim.cmd 'enew'
@@ -651,14 +664,14 @@ do
       if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'nvim-undotree' then return w end
     end
   end
-  vim.api.nvim_feedkeys(vim.keycode '<Space>u', 'x', false)
+  vim.api.nvim_feedkeys(vim.keycode '<Space>U', 'x', false)
   local tree = tree_window()
   check(tree ~= nil and vim.api.nvim_win_get_width(tree) >= 50, 'undo history window is at least 50 columns wide')
   check(tree ~= nil and vim.bo[vim.api.nvim_win_get_buf(tree)].buftype == 'nofile', 'undo history buffer is a scratch buffer')
   check(tree ~= nil and vim.api.nvim_get_current_win() == tree, 'undo history window is focused')
   vim.wait(300) -- the built-in window schedules a redraw that must run before its buffer is wiped
-  vim.api.nvim_feedkeys(vim.keycode '<Space>u', 'x', false)
-  check(tree_window() == nil, '<leader>u closes the undo history again')
+  vim.api.nvim_feedkeys(vim.keycode '<Space>U', 'x', false)
+  check(tree_window() == nil, '<leader>U closes the undo tree again')
 end
 
 -- Java keys also exist in Maven and Gradle build files

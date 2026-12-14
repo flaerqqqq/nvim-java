@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (undo history)
+- `<leader>u` opens the undo history in the finder with a diff preview of each change (`<CR>` goes back to that state). The built-in side-window tree moved to `<leader>U`.
+
 ### Changed (key hint popup)
 - The key hint popup (which-key) is a borderless panel in the same shades as the finder, completion menu and explorer: keys in the accent colour, groups bold, separators dim. Colours come from the theme.
 

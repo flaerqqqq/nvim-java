@@ -104,7 +104,7 @@ A change that needs a new external tool must update section 3 and the README in 
 | `<leader>s` | search and replace | `sr` project-wide replace, `sw` replace current word |
 | `<leader>e` | file tree | toggle |
 | `<leader>q` | quit and sessions | `qq` quit all (asks), `qw` save all and quit, `qQ` quit without saving; `qs` restore session for this directory, `ql` restore last |
-| `<leader>u` | undo history | browse undo tree |
+| `<leader>u` | undo history | `u` finder with diff preview, `U` built-in undo tree in a side window |
 | `<leader>r` | HTTP client | send request, environments |
 | `<leader>t` | toggles | `th` inlay hints, `tb` blame line, `tw` wrap, `tW` word diff, `tm` markdown rendering |
 | `<leader>d` | debug (reserved, deferred) | breakpoints, run, continue, step, stop |
