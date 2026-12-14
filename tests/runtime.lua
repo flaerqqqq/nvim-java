@@ -678,6 +678,23 @@ do
   check(bg 'NeoTreeWinSeparator' == bg 'Normal' and bg 'NeoTreeWinSeparator' ~= bg 'NeoTreeNormal', 'the band beside the tree uses the editor colour')
 end
 
+-- The tree has a thin cursor on the left, and it is restored outside the tree
+do
+  local before = vim.o.guicursor
+  vim.cmd 'Neotree show'
+  vim.wait(1500, function() return vim.bo.filetype == 'neo-tree' end)
+  for _, w in ipairs(vim.api.nvim_list_wins()) do
+    if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == 'neo-tree' then vim.api.nvim_set_current_win(w) end
+  end
+  check(vim.o.guicursor:find('n-v-c-sm:ver12', 1, true) ~= nil, 'the tree uses a thin cursor')
+  vim.api.nvim_win_set_cursor(0, { 1, 3 })
+  vim.cmd 'doautocmd CursorMoved'
+  check(vim.api.nvim_win_get_cursor(0)[2] == 0, 'the tree cursor stays on the left edge')
+  vim.cmd 'wincmd p'
+  check(vim.o.guicursor == before, 'the cursor shape is restored outside the tree')
+  vim.cmd 'Neotree close'
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'

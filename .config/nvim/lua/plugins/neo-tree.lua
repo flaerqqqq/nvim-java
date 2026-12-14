@@ -149,6 +149,38 @@ vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
   end,
 })
 
+-- In the tree the cursor is a thin bar at the left edge of the row, next to the accent bar, instead of a block on the name.
+-- guicursor is global, so it is swapped when the cursor enters and leaves the tree window.
+local cursor = vim.api.nvim_create_augroup('tree-cursor', { clear = true })
+local saved_cursor
+local function in_tree() return vim.bo.filetype == 'neo-tree' end
+vim.api.nvim_create_autocmd({ 'WinEnter', 'BufWinEnter', 'BufEnter' }, {
+  group = cursor,
+  callback = function()
+    if in_tree() then
+      saved_cursor = saved_cursor or vim.o.guicursor
+      vim.o.guicursor = 'n-v-c-sm:ver12,i-ci-ve:ver25,r-cr-o:hor20'
+    elseif saved_cursor then
+      vim.o.guicursor = saved_cursor
+      saved_cursor = nil
+    end
+  end,
+})
+vim.api.nvim_create_autocmd('VimLeavePre', {
+  group = cursor,
+  callback = function()
+    if saved_cursor then vim.o.guicursor = saved_cursor end
+  end,
+})
+vim.api.nvim_create_autocmd('CursorMoved', {
+  group = cursor,
+  callback = function(ev)
+    if vim.bo[ev.buf].filetype ~= 'neo-tree' then return end
+    local pos = vim.api.nvim_win_get_cursor(0)
+    if pos[2] ~= 0 then vim.api.nvim_win_set_cursor(0, { pos[1], 0 }) end
+  end,
+})
+
 -- The mark for the file open in the editor follows buffer changes
 vim.api.nvim_create_autocmd('BufEnter', {
   group = group,

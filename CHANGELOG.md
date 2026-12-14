@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (tree cursor)
+- In the file tree the cursor is a thin bar at the left edge of the row instead of a block on the name. It is restored when you leave the tree.
+
 ### Fixed (tree selection edge)
 - The one-cell band beside the file tree is now the editor's colour instead of the tree's. In the tree's colour it sat just right of the selected row's highlight and looked like the last character of the row was not selected.
 
