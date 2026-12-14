@@ -5,7 +5,8 @@ vim.pack.add { gh 'folke/which-key.nvim' }
 require('which-key').setup {
   -- Delay between pressing a key and opening which-key (milliseconds)
   delay = 0,
-  win = { border = require('util.border').nvim() },
+  -- Borderless panel in the finder's shades (util/finder_style.lua)
+  win = { border = 'none', padding = { 1, 2 } },
   icons = { mappings = vim.g.have_nerd_font },
   -- Document existing key chains
   spec = {

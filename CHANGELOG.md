@@ -20,6 +20,12 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Changed (key hint popup)
+- The key hint popup (which-key) is a borderless panel in the same shades as the finder, completion menu and explorer: keys in the accent colour, groups bold, separators dim. Colours come from the theme.
+
+### Fixed (startup focus in a real terminal)
+- The cursor stayed in the tree after `nvim .` in a real terminal (the headless test had passed). The check is now "started on one folder, within the first seconds"; verified in a pseudo-terminal.
+
 ### Changed (startup focus)
 - Starting Neovim on a folder (`nvim .`) opens the file tree but leaves the cursor in the main editor window, so key maps work straight away. `<leader>e` still focuses the tree when you open it yourself.
 

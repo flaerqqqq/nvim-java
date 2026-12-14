@@ -10,6 +10,7 @@ vim.pack.add {
 }
 
 local startup_done = false
+local started = vim.uv.hrtime()
 
 require('neo-tree').setup {
   close_if_last_window = true,
@@ -134,7 +135,9 @@ require('neo-tree').setup {
       -- `nvim .` opens the tree with the cursor in it; the first opening during startup hands the cursor to the editor
       event = 'neo_tree_window_after_open',
       handler = function()
-        if not startup_done and vim.v.vim_did_enter == 0 then vim.schedule(function() require('util.tree').focus_editor() end) end
+        -- Neovim may already count as started when the tree opens in a real terminal, so the check is the argument and the clock
+        local starting = vim.uv.hrtime() - started < 5e9 and vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1
+        if not startup_done and starting then vim.defer_fn(function() require('util.tree').focus_editor() end, 60) end
         startup_done = true
       end,
     },

@@ -711,6 +711,13 @@ do
   vim.cmd 'Neotree close'
 end
 
+-- The key hint popup shares the finder's panel
+do
+  local function bg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).bg end
+  check(bg 'WhichKeyNormal' == bg 'SnacksPickerList', 'the key hint popup uses the finder panel colour')
+  check(require('which-key.config').win.border == 'none', 'the key hint popup has no drawn border')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
