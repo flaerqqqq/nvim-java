@@ -6,6 +6,19 @@ local lombok = require 'lang.java_lombok'
 
 vim.pack.add { gh 'mfussenegger/nvim-jdtls' }
 
+--- Runs a command the server asks the editor to run (`workspace/executeClientCommand`). Installed before nvim-jdtls loads,
+--- which only sets its own handler when none exists: that one answers nothing for commands without a result, and
+--- Neovim 0.13 rejects such a reply ("either a result or an error must be sent").
+---@type lsp.Handler
+vim.lsp.handlers['workspace/executeClientCommand'] = function(_, params, ctx)
+  local client = vim.lsp.get_client_by_id(ctx.client_id)
+  local fn = (client and client.commands or {})[params.command] or vim.lsp.commands[params.command]
+  if not fn then return vim.lsp.rpc_response_error(vim.lsp.protocol.ErrorCodes.MethodNotFound, 'Command ' .. params.command .. ' not supported on client') end
+  local ok, result = pcall(fn, params.arguments, ctx)
+  if not ok then return vim.lsp.rpc_response_error(vim.lsp.protocol.ErrorCodes.InternalError, result) end
+  return result == nil and vim.NIL or result
+end
+
 local root_markers = { 'mvnw', 'gradlew', 'pom.xml', 'build.gradle', 'build.gradle.kts', 'settings.gradle', '.git' }
 local warned = {}
 

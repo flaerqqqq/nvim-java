@@ -20,6 +20,9 @@
 - `docs/decisions/` with a template and ADR 0001 (modular structure, migration pending).
 - `docs/CONVENTIONS.md` section 17: feature lifecycle with a mandatory design-approval gate.
 
+### Fixed (jdtls client command error on Neovim 0.13)
+- `LSP[jdtls]: SERVER_REQUEST_HANDLER_ERROR ... either a result or an error must be sent` came from nvim-jdtls' `workspace/executeClientCommand` handler, which answers nothing for commands that return no value; Neovim 0.13 rejects that. `lang/java.lua` installs a handler that answers `null` (or an error) before nvim-jdtls loads, so nvim-jdtls keeps ours.
+
 ### Added (quit keys)
 - `<leader>qq` quits Neovim completely and asks about each unsaved file, `<leader>qw` saves everything and quits, `<leader>qQ` quits and discards unsaved changes. `:q` alone only closes a window, and with a modified buffer and the tree open it could leave Neovim running.
 

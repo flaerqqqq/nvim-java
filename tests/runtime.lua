@@ -578,6 +578,19 @@ do
   check(vim.fn.maparg('<Space>qQ', 'n', false, true).rhs == '<cmd>qall!<CR>', 'qQ discards changes')
 end
 
+-- jdtls client commands always get an answer (Neovim 0.13 rejects a request answered with nothing)
+do
+  local handler = vim.lsp.handlers['workspace/executeClientCommand']
+  vim.lsp.commands['config.test.nothing'] = function() end
+  vim.lsp.commands['config.test.value'] = function() return 42 end
+  require 'jdtls'
+  check(vim.lsp.handlers['workspace/executeClientCommand'] == handler, 'nvim-jdtls does not replace the client command handler')
+  check(handler(nil, { command = 'config.test.nothing', arguments = {} }, { client_id = -1 }) == vim.NIL, 'a command without a result answers null')
+  check(handler(nil, { command = 'config.test.value', arguments = {} }, { client_id = -1 }) == 42, 'a command with a result answers it')
+  local missing = handler(nil, { command = 'config.test.missing', arguments = {} }, { client_id = -1 })
+  check(type(missing) == 'table' and missing.code ~= nil, 'an unknown command answers with an error')
+end
+
 -- Every user-visible mapping in normal mode must carry a description for which-key.
 -- Mappings from plugins are included on purpose: if a plugin omits desc, add one in its config.
 local leader = vim.keycode '<Space>'
